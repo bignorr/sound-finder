@@ -398,3 +398,7 @@ details.more > summary:focus-visible { outline: 2px solid var(--accent); outline
   .top .btn.sgear { order: 1; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; }
   .top .btn.mode { flex: 0 0 44px; width: 44px; height: 40px; padding: 0; }
 }
+
+/* model picker under a speaker line */
+.partpick { padding-bottom: 6px; }
+.partpick select { width: 100%; min-height: 44px; text-overflow: ellipsis; }

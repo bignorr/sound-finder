@@ -23,6 +23,7 @@
 <script src="images.js"></script>
 <script src="bars.js"></script>
 <script src="bundles.js"></script>
+<script src="arch.js"></script>
 <script src="sales.js"></script>
 </head>
 <body>
@@ -707,7 +708,7 @@
   const SALES = window.SF_SALES;
   const state = { tier: "all", form: "box", series: "klipsch-rp2", fronts: "tower", around: 5, surroundType: "series", heights: 2, heightType: "series", subs: 1, avr: "auto",
     acc: { wire: true, subcable: true, hdmi: true, banana: true, surge: true }, room: "", budget: "all", max: 0, brand: "all",
-    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {} };
+    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {}, parts: {} };
   const ui = { allSeries: false, allAvr: false, arrived: false, swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
   // WiiM streaming amps (bars.js): a 2-channel alternative to a receiver for stereo and 2.1 music rooms.
   const WIIM = (window.SF_WIIM && window.SF_WIIM.amps) || null;
@@ -730,7 +731,7 @@
   // Packages that fit the build on screen: series, speaker count, heights, subs, fronts, surround and height type all have to agree.
   // A package's amp is power-checked on the speakers it ships with (b.load when it has one, otherwise the series' own load).
   function bundlesFor(s) {
-    if (!s || s.bar) return [];
+    if (!s || s.bar || hasParts(s)) return []; // a package is priced for the models it names, so a changed model takes it off the table
     const ctx = { series: s.id, around: state.around, heights: state.heights, subs: state.subs, fronts: state.fronts, surroundType: surroundType(), heightType: s.height ? state.heightType : "inceiling" };
     const out = BUNDLES.filter(function (b) { return b.covers && Object.keys(b.covers).every(function (k) { return b.covers[k].indexOf(ctx[k]) >= 0; }) && (!b.amp || powerOk(b.load ? Object.assign({}, s, { load: b.load }) : s, b.amp, chanCount(s))); });
     const c = customBundle(); if (c && (!c.amp || powerOk(s, c.amp, chanCount(s)))) out.unshift(c);
@@ -772,6 +773,7 @@
     if (typeof state.avrPick !== "string") state.avrPick = "";
     if (typeof state.avrBrand !== "string") state.avrBrand = "all";
     if (!state.accPick || typeof state.accPick !== "object") state.accPick = {};
+    if (!state.parts || typeof state.parts !== "object" || Array.isArray(state.parts)) state.parts = {};
     if (!state.swaps || typeof state.swaps !== "object" || Array.isArray(state.swaps)) state.swaps = {};
     if (state.accPick.hdmi === "AudioQuest Forest 48 HDMI cable") state.accPick.hdmi = "AudioQuest Forest 48 in-wall HDMI cable, 4.9 ft"; // the name changed when the other lengths were added
     if (state.form !== "arch") state.form = "box"; // physical is the default; an old "all" setting is read as physical
@@ -907,6 +909,93 @@
   $("avrAuto").addEventListener("click", function (e) {
     if (e.target.closest("#bundleOff")) { state.bundle = ""; persist(); render(); return; }
     if (e.target.closest("#avrReset")) { state.avr = "auto"; state.avrPick = ""; persist(); render(); return; }
+  });
+
+  // ---------- Model picks ----------
+  // Every speaker line can take another model of the same brand: the family's own second tower, the extra models below, and the in-wall and in-ceiling catalog (arch.js).
+  // FRONT_MORE: sold by norrito, regular price, looked up Dec 29, 2026. load = the maker's own figures where the model is harder to drive than the family it sits in.
+  const FRONT_MORE = {
+    "klipsch-ref": { tower: [{ m: "R-600F", pair: 1050, note: "Dual 6.5 in; the smaller Reference tower" }] },
+    "klipsch-rp2": { tower: [{ m: "RP-5000F II", pair: 1200, note: "Dual 5.25 in; the slim Reference Premiere tower" }], bookshelf: [{ m: "RP-500M II", pair: 550, note: "5.25 in; the smaller Reference Premiere bookshelf", load: { ohm: 8, sens: 92 } }] },
+    "kef-q": { bookshelf: [{ m: "Q1 Meta", pair: 700, note: "5.25 in Uni-Q; the smaller Q Series bookshelf", load: { ohm: 4, min: 3.2, sens: 86 } }] },
+    "kef-r": { tower: [{ m: "R11 Meta", pair: 7000, note: "Four 6.5 in woofers; the largest R Series tower" }], bookshelf: [{ m: "LS50 Meta", pair: 1600, note: "KEF's compact monitor, outside the R Series", load: { ohm: 8, min: 3.5, sens: 85 } }] },
+    "bw-600": { bookshelf: [{ m: "607 S3", pair: 1000, note: "5 in; the smaller 600 S3 bookshelf", load: { ohm: 8, min: 3.0, sens: 84 } }] },
+    "bw-700": { tower: [{ m: "702 S3", pair: 7900, note: "Tweeter on top and three 6.5 in woofers; the 700 S3 flagship" }] },
+    "ml-foundation": { tower: [{ m: "Motion F10", pair: 2800, note: "Motion Series, the step above Foundation" }, { m: "Motion F20", pair: 3800, note: "Motion Series flagship tower" }],
+      bookshelf: [{ m: "Motion Foundation B1", pair: 700, note: "5.5 in; the smaller Foundation bookshelf", load: { ohm: 5, sens: 89 } }, { m: "Motion B10", pair: 1300, note: "Motion Series bookshelf" }] },
+    "ml-20i": { bookshelf: [{ m: "Motion Foundation B1", pair: 700, note: "5.5 in; the smaller Foundation bookshelf", load: { ohm: 5, sens: 89 } }] },
+  };
+  // Sold by norrito, but the maker's ohms and sensitivity are not on file yet. Choosing one opens the swap form with everything else filled in; it goes in once the two figures are typed and the amp clears it.
+  const NEEDS_SPEC = {
+    "bw-700": { bookshelf: [{ m: "705 S3", price: 3800, basis: "pair", sku: "6517797" }, { m: "707 S3", price: 2000, basis: "pair", sku: "6517791" }] },
+    "svs-prime": { tower: [{ m: "Prime Pinnacle", price: 999.99, basis: "each", sku: "6346722" }] },
+    "svs-ultra": { tower: [{ m: "Ultra Evolution Titan", price: 1999.99, basis: "each", sku: "6580377" }, { m: "Ultra Evolution Pinnacle", price: 2499.99, basis: "each", sku: "6580385" }] },
+    "jbl-stage2": { tower: [{ m: "Stage 2 260F", price: 549.95, basis: "each", sku: "6584063" }], bookshelf: [{ m: "Stage 2 240B", price: 329.95, basis: "pair", sku: "6584078" }] },
+    "polk-es": { tower: [{ m: "Monitor XT70", price: 349, basis: "each", sku: "6477934" }, { m: "Monitor XT60", price: 229, basis: "each", sku: "6477931" }] },
+    "polk-reserve": { tower: [{ m: "Reserve R500", price: 699, basis: "each", sku: "" }] },
+  };
+  const ARCH = (window.SF_ARCH && window.SF_ARCH.picks) || {};
+  function worstLoad(a, b) { if (!a || !b) return a || b; const lo = function (x) { return x.min != null ? x.min : x.ohm; }; return { ohm: Math.min(a.ohm, b.ohm), min: Math.min(lo(a), lo(b)), sens: Math.min(a.sens, b.sens) }; }
+  SERIES.forEach(function (s) { s.load0 = s.load; });
+  // An in-wall or in-ceiling model's load: the figure on file for the family that names it, otherwise the toughest on file for that brand's in-wall and in-ceiling families.
+  function archLoad(brand, m) {
+    const fams = SERIES.filter(function (s) { return s.arch && s.brand === brand; });
+    const tok = m.split(/[ /]+/).filter(function (w) { return /\d/.test(w); }).sort(function (a, b) { return b.length - a.length; })[0] || m;
+    const named = fams.filter(function (s) { return JSON.stringify([s.tower, s.bookshelf, s.center, s.surround, s.inceiling, s.kit]).indexOf(tok) >= 0; });
+    return (named.length ? named : fams).map(function (s) { return s.load0; }).reduce(worstLoad, null);
+  }
+  function sameModel(full, m) { const n = function (x) { return x.toLowerCase().replace(/(\d) d\b/g, "$1d"); }; const f = n(full), p = n(m); return f === p || f.indexOf(p + " ") === 0; }
+  function partDefault(s, slot) { return slot === "sur" ? (s.surround || s.bookshelf) : slot === "h" ? (s.inceiling || null) : s[slot]; }
+  // The choices for one slot, the app's own pick first, then by price.
+  function partOptions(s, slot) {
+    const def = partDefault(s, slot); if (!def || s.bar || s.lcr) return [];
+    const out = []; const add = function (o) { if (!sameModel(def.m, o.m) && !out.some(function (x) { return x.m === o.m; })) out.push(o); };
+    if (s.arch || slot === "h") {
+      const label = slot === "tower" && s.frontLabels ? s.frontLabels[0] : slot === "bookshelf" && s.frontLabels ? s.frontLabels[1] : "";
+      const ceil = slot === "h" || (slot !== "center" && (/ceiling/i.test(def.m + " " + label) || (slot === "bookshelf" && !s.frontLabels)));
+      (ARCH[s.brand] || []).forEach(function (p) {
+        if (slot === "sur" ? !(p.wall || p.ceil) : ceil ? !p.ceil : !p.wall) return;
+        add({ m: p.m, pair: p.pair, each: p.pair / 2, note: p.d + (p.soldPair ? "; sold in pairs" : ""), load: s.arch ? archLoad(s.brand, p.m) : null });
+      });
+    } else if (slot === "tower" || slot === "bookshelf") {
+      if (slot === "tower" && s.towerAlt) add({ m: s.towerAlt.m, pair: s.towerAlt.pair, note: s.towerAlt.note || "The smaller tower in this family" });
+      ((FRONT_MORE[s.id] || {})[slot] || []).forEach(add);
+    }
+    return out.sort(function (a, b) { return (a.pair || a.each * 2) - (b.pair || b.each * 2); });
+  }
+  function part(s, slot) { const k = (state.parts[s.id] || {})[slot]; return (k && partOptions(s, slot).find(function (o) { return o.m === k; })) || partDefault(s, slot); }
+  function hasParts(s) { const p = state.parts[s.id]; return !!p && Object.keys(p).length > 0; }
+  // The load every receiver check reads: the family's own, tightened by any picked model that is harder to drive. A pick never loosens it.
+  function applyLoads() {
+    SERIES.forEach(function (s) {
+      s.load = s.load0; if (!hasParts(s)) return;
+      const slots = [state.fronts === "tower" ? "tower" : "bookshelf"]; if (s.arch) { if (state.around >= 3) slots.push("center"); if (state.around >= 5) slots.push("sur"); if (state.heights) slots.push("h"); }
+      slots.forEach(function (k) { const p = part(s, k); if (p && p !== partDefault(s, k) && p.load) s.load = worstLoad(s.load, p.load); });
+    });
+  }
+  function partPickHtml(l) {
+    if (!l.slot || l.keyed) return "";
+    const s = currentSeries(), def = partDefault(s, l.slot), cur = part(s, l.slot), opts = partOptions(s, l.slot);
+    const need = !s.arch ? ((NEEDS_SPEC[s.id] || {})[l.slot] || []) : [];
+    if (!opts.length && !need.length) return "";
+    const one = l.slot === "center"; const price = function (o) { return one ? money(o.each) + " each" : money(o.pair) + " pair"; };
+    const opt = function (o, v) { return "<option value='" + esc(v) + "'" + (o === cur || o.m === cur.m ? " selected" : "") + ">" + esc(o.m) + " · " + price(o) + "</option>"; };
+    return "<label class='accpick partpick'><span class='muted small'>Model, " + (opts.length + need.length + 1) + " to pick from</span><select data-part='" + l.slot + "' data-partkey='" + esc(l.swapKey || "") + "' aria-label='" + esc(l.role) + " model'>" + opt(def, "") + opts.map(function (o) { return opt(o, o.m); }).join("") +
+      (need.length ? "<optgroup label='Type ohms and dB from the spec sheet first'>" + need.map(function (o) { return "<option value='?" + esc(o.m) + "'>" + esc(o.m) + " · " + money(o.price) + " " + o.basis + "</option>"; }).join("") + "</optgroup>" : "") + "</select></label>";
+  }
+  $("lines").addEventListener("change", function (e) {
+    const sel = e.target.closest("select[data-part]"); if (!sel) return;
+    const s = currentSeries(), slot = sel.dataset.part, v = sel.value;
+    if (v.charAt(0) === "?") {
+      const o = NEEDS_SPEC[s.id][slot].find(function (x) { return x.m === v.slice(1); });
+      ui.swapOpen = sel.dataset.partkey; ui.swapErr = ""; ui.swapDraft = { sku: o.sku, name: s.brand + " " + o.m, price: String(o.price), basis: o.basis, sens: "", ohm: "" };
+      render(); const f = $("lines").querySelector("[data-swapf='sens']"); if (f) f.focus(); return;
+    }
+    const before = JSON.stringify(state.parts[s.id] || {}); const p = JSON.parse(before); if (v) p[slot] = v; else delete p[slot];
+    const set = function (x) { if (Object.keys(x).length) state.parts[s.id] = x; else delete state.parts[s.id]; applyLoads(); };
+    set(p);
+    if (state.avr !== "none" && !poweredAt(s)) { set(JSON.parse(before)); render(); toast("Not picked: no receiver here can power the " + v + " at this size"); return; }
+    persist(); render();
   });
 
   // ---------- Short lists ----------
@@ -1099,15 +1188,15 @@
     }
     // fronts
     if (s.arch) {
-      const f = state.fronts === "tower" ? s.tower : s.bookshelf;
-      add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || (state.fronts === "tower" && !s.frontLabels ? "In-wall, flanking the screen; installer-mounted" : "In-ceiling above the screen wall; aim the tweeters at the seats"), "arch");
-    } else if (state.fronts === "tower") add("Front left + right", s.brand, s.tower.m, 2, s.tower.pair / 2, s.towerAlt ? "Smaller room: " + s.towerAlt.m + " (" + money(s.towerAlt.pair) + " pair)" : "", "tower");
-    else add("Front left + right", s.brand, s.bookshelf.m, 2, s.bookshelf.pair / 2, s.bookshelf.note || "On the console or a shelf flanking the screen", s.frontLabels ? "tower" : "bookshelf");
+      const f = part(s, state.fronts === "tower" ? "tower" : "bookshelf");
+      add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || (state.fronts === "tower" && !s.frontLabels ? "In-wall, flanking the screen; installer-mounted" : "In-ceiling above the screen wall; aim the tweeters at the seats"), "arch", { slot: state.fronts === "tower" ? "tower" : "bookshelf" });
+    } else if (state.fronts === "tower") { const f = part(s, "tower"); add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || "", "tower", { slot: "tower" }); }
+    else { const f = part(s, "bookshelf"); add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || "On the console or a shelf flanking the screen", s.frontLabels ? "tower" : "bookshelf", { slot: "bookshelf" }); }
     // center
-    if (state.around >= 3) add("Center", s.brand, s.center.m, 1, s.center.each, s.center.note || (s.arch ? "In-wall LCR under or above the screen; same driver as the fronts" : "Same series as the fronts so dialog matches"), s.arch ? "arch" : "center");
+    if (state.around >= 3) add("Center", s.brand, part(s, "center").m, 1, part(s, "center").each, part(s, "center").note || (s.arch ? "In-wall LCR under or above the screen; same driver as the fronts" : "Same series as the fronts so dialog matches"), s.arch ? "arch" : "center", { slot: "center" });
     // surrounds: the series' own, or the brand's in-wall / in-ceiling (a Klipsch swap when the brand has none at norrito)
     const surType = s.arch ? "arch" : surroundType();
-    let sur = s.surround || s.bookshelf, rear = s.arch ? sur : s.bookshelf, surBrand = s.brand, surKind = s.arch ? "arch" : "bookshelf";
+    let sur = s.arch ? part(s, "sur") : s.surround || s.bookshelf, rear = s.arch ? sur : s.bookshelf, surBrand = s.brand, surKind = s.arch ? "arch" : "bookshelf";
     let sideNote = s.arch ? "In-ceiling or in-wall beside the seats" : (s.surround ? "Dedicated surround model" : "Bookshelf beside the seats, on wall brackets or a shelf");
     let rearNote = s.arch ? "In-ceiling behind the seats" : "Bookshelf behind the seats";
     if (surType === "inwall" || surType === "inceiling") {
@@ -1120,17 +1209,17 @@
       rearNote = where + " behind the seats" + (own && own.note ? "" : extra);
     }
     if (surType === "series" && !s.arch && s.surround && s.surround.note) sideNote += "; " + s.surround.note;
-    if (state.around >= 5) add("Surrounds (sides)", surBrand, sur.m, 2, sur.pair / 2, sideNote, surKind);
+    if (state.around >= 5) add("Surrounds (sides)", surBrand, sur.m, 2, sur.pair / 2, sideNote, surKind, s.arch ? { slot: "sur" } : {});
     if (state.around >= 7) add("Surrounds (rear)", surBrand, rear.m, 2, rear.pair / 2, rearNote, surKind);
     if (state.around >= 9) add("Surrounds (front wide)", surBrand, sur.m, 2, sur.pair / 2, "Front wides between the front speakers and the sides; the same speaker as the surrounds", surKind);
     // heights
     if (state.heights > 0) {
       const useCeil = state.heightType === "inceiling" || !s.height;
-      const h = useCeil ? (s.inceiling || INCEIL_FALLBACK) : s.height;
+      const h = useCeil ? (s.inceiling ? part(s, "h") : INCEIL_FALLBACK) : s.height;
       const hb = useCeil && !s.inceiling ? INCEIL_FALLBACK.brand : s.brand;
       const roleName = state.heights === 4 ? "Heights (front + rear pairs)" : "Heights (front pair)";
-      const note = useCeil ? ("In-ceiling, installer-mounted" + (s.inceiling ? (s.inceiling.note ? "; " + s.inceiling.note : "") : "; " + INCEIL_FALLBACK.note)) : ((s.height.kind === "module" ? "Atmos modules that sit on the fronts" + (state.heights === 4 ? " and surrounds" : "") : "Height speakers, wall-mounted") + (s.height.note ? "; " + s.height.note : ""));
-      add(roleName, hb, h.m, state.heights, h.pair / 2, note, useCeil ? "arch" : "module");
+      const note = useCeil ? ("In-ceiling, installer-mounted" + (s.inceiling ? (h.note ? "; " + h.note : "") : "; " + INCEIL_FALLBACK.note)) : ((s.height.kind === "module" ? "Atmos modules that sit on the fronts" + (state.heights === 4 ? " and surrounds" : "") : "Height speakers, wall-mounted") + (s.height.note ? "; " + s.height.note : ""));
+      add(roleName, hb, h.m, state.heights, h.pair / 2, note, useCeil ? "arch" : "module", useCeil && s.inceiling ? { slot: "h" } : {});
     }
     // subs
     if (state.subs > 0) {
@@ -1634,7 +1723,7 @@
   // A swap form whose slot has left the screen closes, so it does not reopen unasked on a later build of that slot.
   function swapLinesHtml(r) {
     if (ui.swapOpen && !r.lines.some(function (l) { return l.swapKey === ui.swapOpen; })) { ui.swapOpen = ""; ui.swapDraft = null; ui.swapErr = ""; }
-    return r.lines.map(function (l) { return lineHtml(l) + swapHtml(l); }).join("");
+    return r.lines.map(function (l) { return lineHtml(l) + (isBar() || r.bundle ? "" : partPickHtml(l)) + swapHtml(l); }).join("");
   }
   function saveSwap(key, sub) {
     const d = ui.swapDraft || {};
@@ -1820,6 +1909,7 @@
     if (state.max > 0 && String($("budgetMax").value) !== String(state.max)) $("budgetMax").value = state.max;
     $("kindChips").querySelector("[data-v='bar']").disabled = !BARS.length;
     const bar = isBar();
+    applyLoads();
     if (ui.arrived) { ui.arrived = false; reseatFamily(); } // from the Finder: a family left over from the last customer moves when it is over this budget
     $("sizeSec").hidden = bar; $("barSec").hidden = !bar; $("formCtl").hidden = bar; $("avrCard").hidden = bar;
     renderSeries();
@@ -2018,7 +2108,7 @@
   if (CMP && (!CMP.a || typeof CMP.a !== "object")) CMP = null;
   function saveCmp() { try { if (CMP) localStorage.setItem(CMP_KEY, JSON.stringify(CMP)); else localStorage.removeItem(CMP_KEY); } catch (e) {} }
   function snapshot() { return JSON.parse(JSON.stringify(state)); }
-  function applyState(snap) { Object.assign(state, JSON.parse(JSON.stringify(snap))); }
+  function applyState(snap) { Object.assign(state, { parts: {} }, JSON.parse(JSON.stringify(snap))); applyLoads(); }
   function withState(snap, fn) { const keep = snapshot(); applyState(snap); try { return fn(); } finally { applyState(keep); } }
   function summarize() {
     const s = currentSeries(); const base = build(s); const r = asShown(base); const rc = receiver(); const acc = accessories(base, rc); const accSum = accTotal(acc);

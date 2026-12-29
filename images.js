@@ -76,7 +76,7 @@
     ["enhanced-performance in-ceiling", 10884916], ["all-purpose in-ceiling", 10884996],
     // Reference tier (Nov 15, 2026)
     ["803 d4", 6476396], ["804 d4", 6476369], ["805 d4", 6476384], ["db1d", 5796778], ["db3d", 5796780], ["ccm8.5 d", 5799119], ["cwm8.5 d", 5799118], ["cwm8.3 d", 5799117],
-    ["702 s3 signature", 6579873], ["705 s3 signature", 6579872],
+    ["702 s3 signature", 6579873], ["702 s3", 6517783], ["607 s3", 6553110], ["q1 meta", 6590376], ["motion b10", 6531265], ["motion foundation b1", 6548311], ["705 s3 signature", 6579872],
     ["reference 5 meta", 6502482], ["reference 3 meta", 6502484], ["reference 1 meta", 6502481], ["reference 4 meta", 6502506], ["reference 2 meta", 6502495], ["kc92", 6576949], ["reference 8b", 5838577],
     ["blade one meta", 6502467], ["blade two meta", 6502469], ["ls60", 6563191], ["ls50 meta", 6434268], ["ci5160refm-thx", 6539077],
     ["renaissance esl 15a", 5657348], ["expression esl 13a", 5657278], ["impression esl 11a", 5657303], ["illusion esl c34a", 5657280], ["focus esl c18", 5657353], ["electromotion esl x", 5194101], ["electromotion esl c", 5801801], ["depth 212", 6664661],
