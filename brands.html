@@ -62,7 +62,7 @@
     <h2>Every in-wall and in-ceiling, line by line.</h2>
     <p class="muted">For each brand in the app, the in-wall and in-ceiling models norrito itself sells and ships, with the prices norrito showed when pulled (Nov 12 and 13, 2026; every open item re-checked on the product page Nov 13). Marketplace listings, discontinued models and anything norrito does not carry are left out entirely. Promo prices move weekly, so confirm before you quote.</p>
     <div class="jump">
-      <a href="#klipsch">Klipsch</a><a href="#polk">Polk</a><a href="#kef">KEF</a><a href="#martinlogan">MartinLogan</a><a href="#deftech">Definitive Technology</a><a href="#bw">Bowers &amp; Wilkins</a><a href="#jbl">JBL</a><a href="#sonance">Sonance</a><a href="#yamaha">Yamaha</a><a href="#sonos">Sonos</a><a href="#russound">Russound</a><a href="#rel">REL</a><a href="#rotel">Rotel</a><a href="#arcam">Arcam</a><a href="#wiim">WiiM</a><a href="#soundbars">Soundbars</a>
+      <a href="#klipsch">Klipsch</a><a href="#polk">Polk</a><a href="#kef">KEF</a><a href="#martinlogan">MartinLogan</a><a href="#deftech">Definitive Technology</a><a href="#bw">Bowers &amp; Wilkins</a><a href="#jbl">JBL</a><a href="#sonance">Sonance</a><a href="#yamaha">Yamaha</a><a href="#sonos">Sonos</a><a href="#rel">REL</a><a href="#rotel">Rotel</a><a href="#arcam">Arcam</a><a href="#wiim">WiiM</a><a href="#soundbars">Soundbars</a>
     </div>
     <div class="use">
       <div><b>Reading the sheets</b><span>Every row is a model norrito itself sells and ships. "Verify" or "price in cart" means norrito lists it but the price was not on the page when pulled; a maker's price fills the gap where the note says so. Third-party marketplace listings on norrito are not here at all.</span></div>
@@ -118,7 +118,7 @@
     <h2>Sonance, line by line.</h2>
     <p class="muted">norrito lists about 270 Sonance items; most are finish and quantity variants, brackets and enclosures. Mag Series prices move with promos.</p>
     <div class="jump">
-      <a href="#when">When to sell it</a><a href="#mag">Mag</a><a href="#vx">Visual Experience</a><a href="#vp">Visual Performance</a><a href="#is">Invisible</a><a href="#out">Outdoor</a><a href="#subs">Subs</a><a href="#bars">Soundbars</a><a href="#amps">Amps</a>
+      <a href="#when">When to sell it</a><a href="#mag">Mag</a><a href="#vx">Visual Experience</a><a href="#vp">Visual Performance</a><a href="#is">Invisible</a><a href="#out">Outdoor</a><a href="#subs">Subs</a><a href="#amps">Amps</a>
     </div>
   </section>
 
@@ -156,10 +156,6 @@
     <h3>Subwoofers</h3>
     <div class="card"><div class="tbl" id="subs-t"></div></div>
   </section>
-  <section class="sec" id="bars">
-    <h3>Passive soundbars</h3>
-    <div class="card"><div class="tbl" id="bars-t"></div></div>
-  </section>
   <section class="sec" id="amps">
     <h3>Amplifiers and packages</h3>
     <div class="card"><div class="tbl" id="amps-t"></div></div>
@@ -177,12 +173,6 @@
     <h2>Sonos Architectural by Sonance.</h2>
     <p class="muted">Passive speakers built by Sonance and tuned by Sonos Amp with Trueplay. Every pair needs an Amp, so quote them together. norrito sells the two in-ceilings and the outdoor pair; the in-wall pair is marketplace only now.</p>
     <div class="card"><div class="tbl" id="sonos-t"></div></div>
-  </section>
-  <section class="sec" id="russound">
-    <p class="eyebrow">Russound</p>
-    <h2>Russound in-ceiling and Acclaim.</h2>
-    <p class="muted">Ceilings sold as singles. Whole-home audio pieces that pair with Russound or Sonance amplifiers.</p>
-    <div class="card"><div class="tbl" id="russ-t"></div></div>
   </section>
 
   <section class="sec" id="rel">
@@ -233,14 +223,14 @@
 
 <script>
 (function () {
-  const BRAND = { "yam-t": "Yamaha", "sonos-t": "Sonos", "russ-t": "Russound",
+  const BRAND = { "yam-t": "Yamaha", "sonos-t": "Sonos",
     "klipsch-t": "Klipsch", "polk-t": "Polk Audio", "kef-t": "KEF", "ml-t": "MartinLogan", "deftech-t": "Definitive Technology", "bw-t": "Bowers & Wilkins", "jbl-t": "JBL" };
   function bby(q, id) { return "https://www.bestbuy.com/site/searchpage.jsp?st=" + encodeURIComponent((BRAND[id] || "Sonance") + " " + q); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
   // [model, description, price, comp/notes]. Every row is sold and shipped by norrito; marketplace, discontinued and not-carried models are not listed.
   const T = window.SF_ARCH.sheets; // arch.js, shared with the builder
   // silhouette per table when the model name alone does not say what it is
-  const HINT = { "mag-t": "arch", "vx-t": "arch", "vp-t": "arch", "is-t": "arch", "out-t": "bookshelf", "subs-t": "sub", "bars-t": "bar", "amps-t": "amp",
+  const HINT = { "mag-t": "arch", "vx-t": "arch", "vp-t": "arch", "is-t": "arch", "out-t": "bookshelf", "subs-t": "sub", "amps-t": "amp",
     "klipsch-t": "arch", "polk-t": "arch", "kef-t": "arch", "ml-t": "arch", "deftech-t": "arch", "bw-t": "arch", "jbl-t": "arch" };
   // The product page and its SKU when one is on file, a search when it is not.
   function skuLink(name, search) { const k = window.SF_SALES.sku(name); return k ? "<a href='https://www.bestbuy.com/site/" + k + ".p' target='_blank' rel='noopener'>Open on norrito</a> <span class='muted'>SKU " + esc(k) + "</span>" : "<a href='" + search + "' target='_blank' rel='noopener'>Find on norrito</a> <span class='muted'>no SKU on file</span>"; }

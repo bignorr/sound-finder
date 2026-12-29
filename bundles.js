@@ -46,7 +46,7 @@
         replaces: ["Fronts", "Center", "Side surrounds", "Heights", "Subwoofer"],
         amp: { brand: "Onkyo", m: "TX-NR5100 7.2-ch receiver", why: "80 W x 2 into 8 ohms (no 7-channel rating published), Dolby Atmos and DTS:X, 8K HDMI; it comes in the package in place of the Sony or Denon" },
         includes: "Onkyo TX-NR5100, two R-800F towers, R-30C center, R-50M surround pair, R-121SW 12 in sub and the R-40SA height pair",
-        note: "norrito package price, save $1,500. The center in the box is the R-30C, not the R-50C on the line-by-line list." },
+        note: "norrito package price, save $1,500." },
       { id: "yam-klipsch", kind: "package", brand: "Klipsch", name: "Yamaha R-S202 stereo receiver + Klipsch R-50M pair", price: 499.98, comp: 644.94, thumb: "amp",
         covers: { series: ["klipsch-ref"], around: [2], heights: [0], subs: [0], fronts: ["bookshelf"] }, replaces: ["Fronts"],
         amp: { brand: "Yamaha", m: "R-S202 2-ch stereo receiver", sku: "5037100", why: "100 W x 2 into 8 ohms, Bluetooth, A/B speaker outputs; music only, no HDMI" },

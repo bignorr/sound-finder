@@ -278,3 +278,13 @@ console.log(JSON.stringify({
   examples: examples
 }, null, 2));
 process.exitCode = failing === 0 ? 0 : 1;
+
+// No marketplace sellers: norrito's own SKUs have 7 digits, marketplace listings have 8.
+(function () {
+  const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
+  const hits = [];
+  fs.readdirSync(root).filter(function (f) { return /\.(js|html)$/.test(f); }).forEach(function (f) {
+    fs.readFileSync(path.join(root, f), "utf8").split("\n").forEach(function (l, i) { (l.match(/\b1\d{7}\b/g) || []).forEach(function (k) { hits.push(f + ":" + (i + 1) + " " + k); }); });
+  });
+  if (hits.length) { console.error("Marketplace (8-digit) SKUs found:\n" + hits.join("\n")); process.exitCode = 1; } else console.log("No marketplace (8-digit) SKUs");
+})();

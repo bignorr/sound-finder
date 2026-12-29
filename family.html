@@ -327,7 +327,7 @@
       inwall: { m: "Stage 260W in-wall", pair: 420, note: "$209.95 each; Studio 6 6IW ($609.95) is the step up" },
       sub: { m: "Stage 2 220P", each: 400 } },
     { id: "klipsch-ref", brand: "Klipsch", series: "Reference", tier: "value", load: { ohm: 8, sens: 92 },
-      tower: { m: "R-800F", pair: 1100 }, bookshelf: { m: "R-50M", pair: 450 }, center: { m: "R-50C", each: 250 },
+      tower: { m: "R-800F", pair: 1100 }, bookshelf: { m: "R-50M", pair: 450 }, center: { m: "R-30C", each: 525, note: "Often on sale around $350 to $370" },
       height: { m: "R-40SA", pair: 300, kind: "module" }, inceiling: { m: "CDT-5650-C II in-ceiling", pair: 322, note: "$160.99 each (comp $429.99)" },
       inwall: { m: "R-5502-W II in-wall LCR", pair: 440, note: "$219.99 each" },
       sub: { m: "R-121SW", each: 500 }, subAlt: { m: "R-101SW", each: 300 } },
@@ -349,7 +349,7 @@
       inwall: { m: "Installer Series IW6 in-wall", pair: 560, note: "$279.99 each; Motion CI MW6 ($599.99 each) adds the Folded Motion tweeter" },
       sub: { m: "Dynamo 600X", each: 700 } },
     { id: "klipsch-rp2", brand: "Klipsch", series: "Reference Premiere II", tier: "mid", load: { ohm: 8, sens: 94 },
-      tower: { m: "RP-8000F II", pair: 2400 }, towerAlt: { m: "RP-6000F II", pair: 1800 }, bookshelf: { m: "RP-600M II", pair: 750 }, center: { m: "RP-504C II", each: 1000 },
+      tower: { m: "RP-8000F II", pair: 1600, note: "Ebony; the walnut listing is a marketplace seller" }, towerAlt: { m: "RP-6000F II", pair: 1800 }, bookshelf: { m: "RP-600M II", pair: 750 }, center: { m: "RP-504C II", each: 1000 },
       surround: { m: "RP-502S II", pair: 1000 }, height: { m: "RP-500SA II", pair: 700, kind: "module" }, inceiling: { m: "CDT-5650-C II in-ceiling", pair: 322, note: "$160.99 each; CDT-5800-C II 8 in is $199.99 each for a big room" },
       inwall: { m: "R-5502-W II in-wall LCR", pair: 440, note: "$219.99 each; the only Reference in-wall norrito sells" },
       sub: { m: "RP-1200SW", each: 1300 }, subAlt: { m: "RP-1000SW", each: 900 } },
@@ -433,7 +433,7 @@
       sub: { m: "Depth 212 dual 12 in", each: 5500, note: "BalancedForce technology; the BalancedForce 212 and 210 showed no longer available" }, subAlt: { m: "Dynamo 800X", each: 1000 },
       kit: "The electrostatic panel is a film the thickness of a hair driven across its whole surface: no cone, no breakup, dialogue that sounds like a person in the room. Each tower has a powered woofer section with ARC room correction. Classic ESL 9 showed no longer available Nov 15." },
     // Architectural (in-wall / in-ceiling) families. "tower" = in-wall fronts, "bookshelf" = in-ceiling fronts.
-    // load on these families = the lowest sensitivity and lowest minimum impedance among the models the app names, from maker sheets (Sonos, Sonance, Russound, Polk, KEF, JBL, MartinLogan, Klipsch, B&W, DefTech). Named models without a sourced figure are listed as open items.
+    // load on these families = the lowest sensitivity and lowest minimum impedance among the models the app names, from maker sheets (Sonos, Sonance, Polk, KEF, JBL, MartinLogan, Klipsch, B&W, DefTech). Named models without a sourced figure are listed as open items.
     // Every model below is sold and shipped by norrito; prices are what norrito showed on Nov 13, 2026, each unless the model says pair.
     { id: "jbl-ci", brand: "JBL", series: "Stage Architectural", tier: "value", arch: true, load: { ohm: 8, sens: 87 },
       tower: { m: "Stage 250WL dual 5.25 in in-wall LCR", pair: 700, note: "$349.95 each; left, center or right. Stage 260W 6.5 in in-wall ($209.95) if the budget is tight" }, bookshelf: { m: "Stage 260C 6.5 in in-ceiling", pair: 420, note: "$209.95 each; 260CSA angled is the same price and aims at the seats" },
@@ -545,17 +545,7 @@
       surround: { m: "In-Ceiling 6 in (pair)", pair: 679 }, inceiling: { m: "In-Ceiling 6 in (pair)", pair: 679 },
       sub: { m: "Sub (Gen 3), wireless", each: 799, brand: "Sonos" }, subAlt: { m: "Sub Mini", each: 429 },
       kit: "Made by Sonance, tuned with Sonos Trueplay. norrito sells the 6 in ceiling pair ($679), the 8 in ceiling pair ($1,099) and the outdoor pair ($899); the in-wall pair has gone to marketplace sellers. Every pair needs a Sonos Amp ($699), so a 2.1 is about $2,150 and most buyers stop at stereo or 2.1 per room." },
-    { id: "russound", brand: "Russound", series: "In-Ceiling", tier: "value", arch: true, load: { ohm: 8, sens: 88 }, frontLabels: ["6.5 in enhanced", "6.5 in all-purpose"],
-      tower: { m: "6.5 in enhanced-performance in-ceiling (each)", pair: 798, note: "$399 each at norrito; toolless install, paintable grille" }, bookshelf: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436, note: "$218 each; pivoting silk tweeter" },
-      center: { m: "6.5 in all-purpose in-ceiling (each)", each: 218 },
-      surround: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 }, inceiling: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 },
-      sub: { m: "SB-1000 Pro", each: 600, brand: "SVS" }, subAlt: { m: "MS10SUB", each: 429, brand: "Sonance" },
-      kit: "Sold as singles ($218, $229 and $399 each at norrito). Russound also lists Acclaim 5 Outback indoor/outdoor bookshelf speakers. No Russound sub at norrito; pair with SVS or the Sonance MS10SUB. Best fit: whole-home audio on Russound or Sonance amps." },
   ];
-  // Passive LCR speakers (bars.js SF_LCR): no amp inside, so they are the front three of a speaker system, not a soundbar. Shown at the 3-channel size only.
-  (window.SF_LCR || []).forEach(function (b) {
-    SERIES.push({ id: b.id, brand: b.brand, series: b.name, tier: b.tier, lcr: true, passive: true, cfg: b.cfg, load: b.load || null, lcrModel: b.m, price: b.price, sku: b.sku, comp: b.comp, tech: b.tech });
-  });
   // Subwoofers by brand and price level, for the Subwoofer brand chips (norrito prices; REL rows filled Nov 15, 2026).
   const SUBS = {
     svs: { label: "SVS", value: { m: "SB-1000 Pro", each: 600, sku: "6455214" }, mid: { m: "PB-2000 Pro", each: 1000, sku: "6394985" }, premium: { m: "PB-3000 R|Evolution", each: 1800, sku: "6668997" }, reference: { m: "PB17-Ultra R|Evolution", each: 3000, sku: "6603477" } },
@@ -696,7 +686,7 @@
   // Sonos Architectural speakers run on one Sonos Amp per pair (two channels each).
   const SONOS_AMP = { pk: "Sonos Amp", brand: "Sonos", m: "Amp", price: 699, why: "125 W per channel at 8 ohms. Sonos Architectural speakers run on Sonos Amp, one Amp per pair; it tunes them with Trueplay and the Sonos Sub pairs wirelessly" };
 
-  const BRAND_PAGES = { Sonance: "sonance", Sonos: "sonos", Russound: "russound",
+  const BRAND_PAGES = { Sonance: "sonance", Sonos: "sonos",
     Klipsch: "klipsch", "Polk Audio": "polk", KEF: "kef", MartinLogan: "martinlogan", "Definitive Technology": "deftech", "Bowers & Wilkins": "bw", JBL: "jbl" };
   const $ = function (id) { return document.getElementById(id); };
   const IMG = window.SF_IMG;
@@ -1191,7 +1181,7 @@
       else if (state.barSub && s.sub) add("Subwoofer", s.brand, s.sub.m, 1, s.sub.price, "Brand's wireless sub; pairs in the app", "sub", { sku: s.sub.sku });
       if (s.rearsIn) add("Rear speakers", s.brand, "Wireless rears, in the box", 1, 0, "Ship with the bar", "bookshelf", { included: true, nosku: true });
       else if (state.barRears && s.rears) add("Rear speakers", s.brand, s.rears.m, 1, s.rears.price, "Brand's wireless rear pair; power outlet needed at each", "bookshelf", { sku: s.rears.sku });
-      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Sanus", s.bracket ? s.bracket.m : "Universal Extendable Soundbar Wall Mount", 1, s.bracket ? s.bracket.price : 69.99, "Under the TV; confirm the TV mount leaves room", "stand", s.bracket ? { sku: s.bracket.sku } : { sku: "10287606" });
+      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Essentials", s.bracket ? s.bracket.m : "Rear/Bottom Soundbar Wall Mount (BE-SBM114)", 1, s.bracket ? s.bracket.price : 24.99, "Under the TV; holds up to 15 lb, so a heavier bar needs its maker's own mount", "stand", s.bracket ? { sku: s.bracket.sku } : { sku: "6477974" });
       return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
     }
     // passive LCR: the front three in one cabinet; the amp is its own line (rawReceiver) and the sub is priced here

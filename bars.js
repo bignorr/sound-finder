@@ -3,8 +3,7 @@
 // price = the bar as sold. subIn / rearsIn = ships in the box. sub / rears = the brand's own wireless add-on when it does not.
 // hdmi = number of HDMI inputs on the bar (0 = eARC only, sources stay on the TV; left out = not confirmed, check the spec sheet).
 // Not sold new at norrito on Nov 15: Bowers & Wilkins Panorama 3, Denon Home 550 / DHT bars, Polk MagniFi Max AX, Yamaha True X 40A, Marantz (no bar), Bang & Olufsen.
-// Passive LCR speakers (MartinLogan Motion 3.0, Sonance SB46-85 / SB46L / SB46M) moved to window.SF_LCR below: they have no amplifier inside, so the builder treats them as the front three of a speaker system, not as soundbars.
-// Passive LCR checked on norrito Nov 17, 2026. KEF HTF8003 (SKU 5767384) and Klipsch RP-440D-SB (norrito only) are left out until their passive status and US listing are confirmed.
+// Passive soundbars (MartinLogan Motion 3.0, Sonance SB46, KEF HTF, Klipsch RP-440D) are left out on purpose: every bar here has its own amplifier.
 // Nakamichi Dragon and Shockwafe showed "Unavailable from this seller" on 8-digit marketplace-style listings, so they are out until norrito shows a norrito SKU.
 window.SF_BARS = [
   // ---- TV brands ----
@@ -49,11 +48,11 @@ window.SF_BARS = [
   // ---- audio brands ----
   { id: "bose-lifestyle-ultra", brand: "Bose", m: "Lifestyle Ultra Soundbar", tier: "premium", price: 899, comp: "Verify today's price; reg. $1,099", sku: "6667620",
     cfg: "5.1.2", atmos: true, subIn: false, rearsIn: false, hdmi: 0,
-    rears: { m: "Lifestyle Ultra Home Speaker (pair, $349 each)", price: 698, sku: "12624616" }, sub: { m: "Lifestyle Ultra Wireless Subwoofer", price: 849, sku: "12646154" },
+    rears: { m: "Lifestyle Ultra Home Speaker (pair, $299 each)", price: 598, sku: "6667543" }, sub: { m: "Lifestyle Ultra Wireless Subwoofer, White Smoke", price: 899, sku: "6667616" },
     tech: "Bose's new top bar: TrueSpatial processing, CleanBass, AirPlay and Google Cast. Rears are the Lifestyle Ultra Home Speakers, which double as music speakers around the house." },
-  { id: "bose-smart-ultra", brand: "Bose", m: "Smart Ultra Soundbar", tier: "mid", price: 649, comp: "Holiday $649; reg. $999", sku: "12333037",
+  { id: "bose-smart-ultra", brand: "Bose", m: "Smart Ultra Soundbar", tier: "mid", price: 649, comp: "Holiday $649; reg. $999", sku: "6550611",
     cfg: "5.1.2", atmos: true, subIn: false, rearsIn: false, hdmi: 0,
-    rears: { m: "Bose Surround Speakers (pair)", price: 399, sku: "12333035" }, sub: { m: "Bass Module 700", price: 899, sku: "6280563" },
+    sub: { m: "Bass Module 700", price: 899, sku: "6280563" },
     tech: "TrueSpace upmixing, A.I. Dialogue Mode, ADAPTiQ room calibration. The Bose badge at the lowest price it comes with Atmos." },
   { id: "sonos-arc-ultra", brand: "Sonos", m: "Arc Ultra", tier: "premium", price: 1099, sku: "6597167",
     cfg: "9.1.4", atmos: true, subIn: false, rearsIn: false, hdmi: 0,
@@ -69,13 +68,9 @@ window.SF_BARS = [
   { id: "jbl-bar1000", brand: "JBL", m: "Bar 1000MK2 7.1.4", tier: "mid", price: 900, comp: "Reg. $1,199.95", sku: "6643308",
     cfg: "7.1.4", atmos: true, subIn: true, rearsIn: true,
     tech: "Same detachable battery rears and MultiBeam as the 1300, 10 in sub, four fewer channels." },
-  { id: "klipsch-core300", brand: "Klipsch", m: "Flexus Core 300 5.1.2", tier: "premium", price: 1199, sku: "12186013",
-    cfg: "5.1.2", atmos: true, subIn: false, rearsIn: false,
-    rears: { m: "Flexus SURR 200 (pair)", price: 400, sku: "11519492" }, sub: { m: "Flexus SUB 200 12 in", price: 599, sku: "12167989" },
-    tech: "Klipsch horn tweeters in a bar, built with Onkyo electronics. Add the 12 in SUB 200 and it has the punch of a small speaker system; the SURR 200 rears can also be wired to a receiver later." },
   { id: "klipsch-core200", brand: "Klipsch", m: "Flexus Core 200 3.1.2", tier: "value", price: 450, comp: "Reg. $574.99", sku: "6580304",
     cfg: "3.1.2", atmos: true, subIn: false, rearsIn: false,
-    rears: { m: "Flexus SURR 200 (pair)", price: 400, sku: "11519492" }, sub: { m: "Flexus SUB 200 12 in", price: 599, sku: "12167989" },
+    rears: { m: "Flexus SURR 100 (pair)", price: 250, sku: "6580315" }, sub: { m: "Flexus SUB 100 10 in", price: 350, sku: "6580303" },
     tech: "Dual 4 in woofers built in, so it holds its own without a sub; same Flexus sub and rears bolt on as the budget grows." },
   { id: "sennheiser-ambeo-max", brand: "Sennheiser", m: "AMBEO Soundbar Max", tier: "premium", price: 2999, sku: "6401975",
     cfg: "5.1.4", atmos: true, subIn: false, rearsIn: false,
@@ -88,28 +83,8 @@ window.SF_BARS = [
   { id: "devialet-dione", brand: "Devialet", m: "Dione", tier: "reference", price: 2399, sku: "6505720",
     cfg: "5.1.2", atmos: true, subIn: false, rearsIn: false, hdmi: 0,
     tech: "Seventeen drivers including eight woofers in one sealed bar, a center sphere that rotates so it works on a console or on the wall, and Devialet's SAM bass processing. No sub, no rears offered: it is the whole system, and the most expensive bar norrito sells." },
-  { id: "yamaha-x50a", brand: "Yamaha", m: "True X Bar 50A", tier: "value", price: 500, sku: "10110808",
-    cfg: "4.1.2 with sub", atmos: true, subIn: true, rearsIn: false,
-    tech: "Sub in the box and Yamaha's Clear Voice; the battery True X rear speaker is no longer sold new at norrito, so quote it bar and sub." },
 ];
 
-// Passive LCR speakers (passive: true): no amplifier inside, so they are not soundbars. The builder lists them as the front three (left, center, right), adds a priced amp that matches their load, and quotes a sub and the accessories separately.
-// Prices are what norrito showed on Nov 17, 2026, and do not include the amp, sub or cables.
-// Loads: "ohm" is the nominal impedance, "min" the lowest impedance, "sens" the sensitivity in dB at 2.83 V / 1 m. Motion 3.0 is norrito model MOTSLMX3, the MartinLogan SLM X3 (4 ohm, 93 dB). The Sonance SB46 M and L data sheet gives 8 ohm nominal, 6 ohm minimum and 88 dB; the SB46-85 page gives 88 dB and no impedance, so the family values are used for it (flagged in the report).
-window.SF_LCR = [
-  { id: "martinlogan-motion3", brand: "MartinLogan", name: "Motion 3.0", m: "Motion 3.0-Channel Soundbar (passive)", tier: "mid", price: 1040, sku: "6031100", comp: "Comp. $1,299.99; the page's price field conflicts with its Save $260 line, verify in norrito",
-    cfg: "3.0 LCR passive", atmos: false, subIn: false, rearsIn: false, passive: true, load: { ohm: 4, sens: 93 },
-    tech: "Passive: no amplifier inside. MartinLogan rates this model (MOTSLMX3, the SLM X3) at 4 ohms and 93 dB, with 20 to 140 W recommended amplifier power; it works with amps rated for 4, 6 or 8 ohms. Three Folded Motion tweeters and six 4 in woofers make a stereo and center stage. The build adds the amp and a sub; neither is in this price." },
-  { id: "sonance-sb46-85", brand: "Sonance", name: "SB46-85 85 in", m: "SB46-85 3.0 fixed width, 85 in TV (passive)", tier: "premium", price: 2420, sku: "6341801",
-    cfg: "3.0 LCR passive", atmos: false, subIn: false, rearsIn: false, passive: true, load: { ohm: 8, min: 6, sens: 88 },
-    tech: "Passive LCR cut to the width of an 85 in TV: three 1 in aluminum domes and three 4 in woofers. It needs external amplification, and norrito's own answer recommends a sub with it. The build adds the amp and a sub; neither is in this price." },
-  { id: "sonance-sb46l", brand: "Sonance", name: "SB46L 70 to 80 in", m: "SB46L 3.0 adjustable, 70 to 80 in TV (passive)", tier: "premium", price: 2420, sku: "5683586",
-    cfg: "3.0 LCR passive", atmos: false, subIn: false, rearsIn: false, passive: true, load: { ohm: 8, min: 6, sens: 88 },
-    tech: "The same passive Sonance LCR with an adjustable width for 70 to 80 in TVs. External amplification required; the build adds the amp and a sub, neither in this price." },
-  { id: "sonance-sb46m", brand: "Sonance", name: "SB46M 50 to 65 in", m: "SB46M 3.0 adjustable, 50 to 65 in TV (passive)", tier: "premium", price: 2120, sku: "5683431",
-    cfg: "3.0 LCR passive", atmos: false, subIn: false, rearsIn: false, passive: true, load: { ohm: 8, min: 6, sens: 88 },
-    tech: "Passive LCR with an adjustable width for 50 to 65 in TVs, the smallest of the Sonance bars. External amplification required; the build adds the amp and a sub, neither in this price." },
-];
 
 // WiiM at norrito (norrito, Nov 15, 2026). The two amps the builder offers as a 2-channel alternative to a receiver, then the rest of the line.
 // Not on norrito US that day (Canada only): Amp Pro, Vibelink Amp, the WiiM Bar soundbar, Sub Pro. Add them here when norrito shows a US SKU.
@@ -183,7 +158,6 @@ window.SF_EXTRA = {
     { m: "AVA15 12-ch AV amplifier", price: 4500, sku: "6679268", why: "85 W x 2 and 65 W x 9 into 8 ohms; 12 channels of processing, seven HDMI 2.1 inputs; the new one-box for 5.2.4." },
     { m: "AVP45 16-ch processor", price: 6000, sku: "6679207", why: "Arcam's new 16-channel processor; pair with the AVA15 or power amps." },
     { m: "PA240 stereo power amplifier", price: 1799, sku: "6391969", why: "225 W x 2 into 8 ohms (380 W x 2 into 4), Class G; the front-channel amp behind an Arcam receiver. norrito's 760 W is the two 4-ohm channels added together." },
-    { m: "Radia A5+ integrated", price: 1200, sku: "12972876", why: "50 W x 2 into 8 ohms, Class AB; the entry Radia." },
     { m: "Radia A15+ integrated", price: 1500, sku: "6642223", why: "80 W x 2 into 8 ohms, Class AB with DAC and phono." },
     { m: "Radia A25+ integrated", price: 2000, sku: "6642221", why: "100 W x 2 into 8 ohms, Class G." },
     { m: "Radia SA35 integrated", price: 3300, sku: "6622110", why: "120 W x 2 into 8 ohms (200 W x 2 into 4 at 1 kHz), Class G, with two sub outs." },
@@ -203,7 +177,6 @@ window.SF_POWER = {
   "Arcam AVR21": { w8: 110, w4: 175, m8: 90, m4: 110, mMax: 7, src: "Arcam AVR21 spec sheet V1: 2 ch 110 W at 8 ohm and 175 W at 4 ohm (20-20k); 7 ch 90 W at 8 ohm and 110 W at 4 ohm (1 kHz, 0.2%). Class AB, not Class G." },
   "Arcam AVR31": { w8: 120, w4: 200, m8: 100, m4: 180, mMax: 7, src: "ListenUp table and Audioholics: 2 ch 120 W at 8 ohm and 200 W at 4 ohm; 7 ch 100 W at 8 ohm and 180 W at 4 ohm. Class G." },
   "Arcam AVA15": { w8: 85, w4: 150, m8: 65, m4: 65, mMax: 9, src: "Arcam UK spec sheet v1.1 gives the 4-ohm and 9-channel figures; the 2-ch 85 W at 8 ohm comes from Arcam US and Audiolab. UK 100 W is not used; norrito's 9 x 100 W is retailer-only." },
-  "Arcam Radia A5+": { w8: 50, w4: 75, mMax: 2, src: "Arcam spec via Music Direct and ListenUp: 50 W at 8 ohm (20-20k, 0.5%); 75 W at 4 ohm (1 kHz)." },
   "Arcam Radia A15+": { w8: 80, w4: 120, mMax: 2, src: "Arcam spec via ListenUp and Audioholics: 80 W at 8 ohm, continuous (20-20k, 0.5%); 120 W at 4 ohm (2 ch, 1 kHz)." },
   "Arcam Radia A25+": { w8: 100, w4: 165, mMax: 2, src: "Arcam spec copies: 100 W at 8 ohm, continuous (0.5%); 165 W at 4 ohm (1 kHz). Class G." },
   "Arcam Radia SA35": { w8: 120, w4: 200, mMax: 2, src: "Arcam spec copies: 120 W at 8 ohm (2 ch, 20-20k, 0.5%); 200 W at 4 ohm (1 kHz). Class G." },
