@@ -50,7 +50,7 @@
 .cmpgrid .track i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .cmpgrid .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
 .cmpgrid .n.top { color: var(--accent); font-weight: 700; }
-.rank .btn.cmp { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.rank .btn.cmp { justify-content: center; min-height: 36px; padding: 6px 12px; font-size: 14px; }
 .rank .btn.cmp[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 </style>
 </head>
@@ -68,7 +68,7 @@
   <section>
     <p class="eyebrow">Series guide</p>
     <h2>Every family in the builder, ranked.</h2>
-    <p class="muted">Ranked on sound and engineering with price set aside, so the order is roughly what your ears would say in a blind demo. Each family is scored 1 to 5 on five qualities; sort by any of them, filter by type, and tap Compare on two or three to see them side by side. Every family now carries a one-line "what you're paying for" and a "how long it lasts" line (materials and the maker's warranty, checked Nov 15, 2026). The <a href="brands.html">Brands</a> page has every line with norrito prices.</p>
+    <p class="muted">Ranked on sound and engineering, price set aside. Tap a family for the full story, or Compare on two or three to see them side by side. The <a href="brands.html">Brands</a> page has every in-wall and in-ceiling model.</p>
   </section>
 
   <section>
@@ -108,6 +108,7 @@
 
   <section>
     <div class="card" id="list"></div>
+    <button class="btn seeall" type="button" id="guideAll" hidden></button>
   </section>
   <div class="sticky-bar" id="cmpBar" hidden>
     <button class="btn primary" type="button" id="showCmp">Compare</button>
@@ -148,10 +149,6 @@
       tech: "Folded Motion XT tweeter: a pleated film that squeezes air out like an accordion, 40% larger than the standard version. Aluminum-cone woofers. Same DNA as their electrostatic panels.",
       sound: "Fast, airy, effortless detail at high volume. Big, open rooms are where it shines.",
       pitch: "That tweeter moves air ten times faster than a dome; you hear it in cymbals and dialogue." },
-    { id: "dali-opticon", pn: 4000, brand: "DALI", series: "Opticon Mk2", tier: "Premium", price: "$4,000 towers",
-      tech: "Soft Magnetic Compound magnet system that cuts the distortion normal iron magnets add. Wood-fibre cones. Hybrid tweeter on the 6 and 8: a soft dome plus a ribbon for the top octave.",
-      sound: "Warm, big and easy to drive. More musical than clinical. Made in Denmark.",
-      pitch: "Danish-built, and you hear the wood-fibre cone in how natural voices sound." },
     { id: "svs-ultra", pn: 3600, brand: "SVS", series: "Ultra Evolution", tier: "Premium", price: "$3,600 towers",
       tech: "Diamond-coated aluminum dome tweeter, time-aligned sloped baffle so every driver's sound reaches you at the same instant, glass-fiber cones, and deep cabinets from a company that lives on subwoofers.",
       sound: "Dynamics and bass weight above its price. Pairs with SVS subs in the same voice.",
@@ -180,7 +177,7 @@
       tech: "BDSS (Balanced Double Surround) drivers, aluminum dome tweeter, and on the DM70 and DM60 towers a built-in powered subwoofer with Intelligent Bass Control.",
       sound: "Towers that make real bass on their own; a 3.0 Dymension set plays like 3.1.",
       pitch: "Each tower has its own powered sub inside, so you may not need a separate one." },
-    { id: "dali-oberon", pn: 1700, brand: "DALI", series: "Oberon", tier: "Mid", price: "$1,700 towers",
+    { id: "dali-oberon", pn: 2000, brand: "DALI", series: "Oberon", tier: "Mid", price: "$2,000 towers",
       tech: "Soft Magnetic Compound woofer magnet trickled down from Opticon, wood-fibre cones, oversized 29 mm soft-dome tweeter for wide dispersion. Easy load on any receiver.",
       sound: "Warm and wide; the music-first choice in the mid tier.",
       pitch: "Danish design, and it sounds good even when you're not sitting in the sweet spot." },
@@ -294,7 +291,6 @@
     "bw-700":        { pay: "Carbon Dome tweeter and Continuum woven cone, the same parts as the 800 Series Diamond studios buy, in furniture-grade cabinets.", lasts: "B&W: 5-year warranty on passive speakers, 2 years on powered subs. Woven composite and carbon: no paper to soften, no foam to rot." },
     "kef-r":         { pay: "All-aluminum Uni-Q with MAT: metal cones that hold their shape, one driver doing the work of two.", lasts: "KEF: 5 years on drivers, 2 on electronics. Metal cones with rubber surrounds; nothing in the driver ages." },
     "ml-xt":         { pay: "The XT Folded Motion tweeter, a pleated film 40% larger than the standard one, over aluminum woofers.", lasts: "MartinLogan: 5-year warranty on passive speakers, 3 on subs. The film tweeter has no dome to crack; aluminum cones do not fatigue." },
-    "dali-opticon":  { pay: "SMC magnet system, wood-fibre cones and a hybrid dome-plus-ribbon tweeter, built in Denmark.", lasts: "DALI: 5-year warranty (per the US dealer listing). Wood-fibre is paper-based but stiffened; rubber surrounds." },
     "svs-ultra":     { pay: "Diamond-coated aluminum tweeter, glass-fiber cones and a time-aligned sloped baffle.", lasts: "SVS: 5-year unconditional warranty on speakers and subs, the strongest terms on the floor." },
     "kef-q":         { pay: "The same aluminum Uni-Q and MAT as the R Series in a simpler cabinet.", lasts: "KEF: 5 years on drivers, 2 on electronics. Metal cones, nothing to sag." },
     "bw-600":        { pay: "Titanium Dome tweeter from the 700 S3, Continuum midrange on the 603 tower.", lasts: "B&W: 5-year warranty. Titanium and composite; no paper, no foam." },
@@ -343,10 +339,13 @@
     return "<div class='scores'>" + QK.map(function (k) { return "<small>" + k[1] + "</small><span class='track'><i style='width:" + (q[k[0]] * 20) + "%'></i></span><span class='n'>" + q[k[0]] + "</span>"; }).join("") + "</div>";
   }
   function fmt(n) { return "$" + n.toLocaleString("en-US"); }
+  let showAll = false; const openIds = {}; // not saved: each visit starts on the short list
   function render() {
     let rows = S.filter(function (x) { return (st.form === "all" || x.q.form === st.form) && (st.tier === "all" || x.tier === st.tier); });
     if (st.sort === "price") rows = rows.slice().sort(function (a, b) { return a.pn - b.pn; });
     else if (st.sort !== "rank") rows = rows.slice().sort(function (a, b) { return (b.q[st.sort] - a.q[st.sort]) || (a.rank - b.rank); });
+    const total = rows.length; if (!showAll) rows = rows.slice(0, 8);
+    $("guideAll").hidden = total <= 8; $("guideAll").textContent = showAll ? "Back to the top 8" : "See all " + total + " families";
     $("list").innerHTML = rows.length ? rows.map(function (x) {
       const on = st.cmp.indexOf(x.id) >= 0;
       return "<div class='rank reveal' data-id='" + x.id + "'>" +
@@ -354,12 +353,14 @@
         "<div class='head'><b>" + esc(x.brand) + " " + esc(x.series) + "</b><span class='chip'>" + esc(x.tier) + "</span><span class='chip quiet'>" + (x.q.form === "arch" ? "In-wall / in-ceiling" : "Towers and bookshelf") + "</span><span class='price'>" + esc(x.price) + "</span></div>" +
         "<div class='body'>" + bars(x.q) +
         "<div class='tags'>" + x.q.best.map(function (t) { return "<span class='chip quiet'>" + esc(t) + "</span>"; }).join("") + "</div>" +
-        "<dl><dt>Paying for</dt><dd>" + esc(x.pay) + "</dd><dt>Stands out</dt><dd>" + esc(x.tech) + "</dd><dt>Sounds like</dt><dd>" + esc(x.sound) + "</dd><dt>Lasts</dt><dd>" + esc(x.lasts) + "</dd><dt class='coach'>Pitch</dt><dd class='coach'>" + esc(x.pitch) + "</dd></dl>" +
+        "<p class='small'>" + esc(x.sound) + "</p><details class='more' data-more='" + x.id + "'" + (openIds[x.id] ? " open" : "") + "><summary>Full story and pitch</summary><dl><dt>Paying for</dt><dd>" + esc(x.pay) + "</dd><dt>Stands out</dt><dd>" + esc(x.tech) + "</dd><dt>Lasts</dt><dd>" + esc(x.lasts) + "</dd><dt class='coach'>Pitch</dt><dd class='coach'>" + esc(x.pitch) + "</dd></dl></details>" +
         "<div class='row'><button type='button' class='btn cmp' data-id='" + x.id + "' aria-pressed='" + on + "'>" + (on ? "In comparison" : "Compare") + "</button></div>" +
         "</div></div>";
     }).join("") : "<p class='muted'>Nothing matches both filters.</p>";
     renderCompare();
   }
+  $("guideAll").addEventListener("click", function () { showAll = !showAll; render(); if (!showAll) $("list").scrollIntoView({ block: "start" }); });
+  $("list").addEventListener("toggle", function (e) { const d = e.target; if (d.dataset && d.dataset.more) openIds[d.dataset.more] = d.open; }, true);
   $("list").addEventListener("click", function (e) {
     const b = e.target.closest("button.cmp"); if (!b) return;
     const id = b.dataset.id; const i = st.cmp.indexOf(id);

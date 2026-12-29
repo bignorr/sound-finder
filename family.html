@@ -23,6 +23,8 @@
 <script src="images.js"></script>
 <script src="bars.js"></script>
 <script src="bundles.js"></script>
+<script src="arch.js"></script>
+<script src="subs.js"></script>
 <script src="sales.js"></script>
 </head>
 <body>
@@ -39,7 +41,7 @@
   <section>
     <p class="eyebrow">Speaker family builder</p>
     <h2>Budget, build size, brand. Pull the set.</h2>
-    <p class="muted">Speakers with a receiver, or a soundbar system. Start with what the customer wants to spend, size the build, and the app shows which brands can do it for the money, with the system total on every card. Every piece comes from one family so the voices match. Surrounds and heights can go in the wall or ceiling from the same brand, and every in-wall and in-ceiling here is sold and shipped by norrito. Prices are approximate list; the Find links open the norrito search for that model so you can confirm today's price and stock.</p>
+    <p class="muted">Set what they want to spend and the size of the build. You get a short list to pick from; every other option is one tap away. Prices are approximate list, so confirm today's price and stock.</p>
   </section>
 
   <section>
@@ -91,6 +93,14 @@
         <button type="button" data-v="inceiling" aria-pressed="false">In-ceiling</button>
       </div>
     </div>
+    <div class="ctl">
+      <span>Subwoofers</span>
+      <div class="chips" id="subsChips">
+        <button type="button" data-v="0" aria-pressed="false">None</button>
+        <button type="button" data-v="1" aria-pressed="true">1</button>
+        <button type="button" data-v="2" aria-pressed="false">2</button>
+      </div>
+    </div>
     <div class="ctl" id="heightsCtl">
       <span>Height channels</span>
       <div class="chips" id="heightsChips">
@@ -99,19 +109,12 @@
         <button type="button" data-v="4" aria-pressed="false">4</button>
       </div>
     </div>
+    <details class="more" id="sizeMore"><summary>Height and sub options <span class="muted small" id="sizeMoreNow"></span></summary>
     <div class="ctl" id="heightTypeCtl">
       <span>Height speakers</span>
       <div class="chips" id="heightTypeChips">
         <button type="button" data-v="series" aria-pressed="true">Series heights</button>
         <button type="button" data-v="inceiling" aria-pressed="false">In-ceiling</button>
-      </div>
-    </div>
-    <div class="ctl">
-      <span>Subwoofers</span>
-      <div class="chips" id="subsChips">
-        <button type="button" data-v="0" aria-pressed="false">None</button>
-        <button type="button" data-v="1" aria-pressed="true">1</button>
-        <button type="button" data-v="2" aria-pressed="false">2</button>
       </div>
     </div>
     <div class="ctl" id="subBrandCtl">
@@ -123,6 +126,7 @@
         <button type="button" data-v="ml" aria-pressed="false">MartinLogan</button>
       </div>
     </div>
+    </details>
   </section>
 
   <section id="barSec" hidden>
@@ -151,6 +155,7 @@
   </section>
 
   <section>
+    <details class="more" id="filterMore"><summary>Filter by brand or price level <span class="muted small" id="filterNow"></span></summary>
     <div class="ctl" id="brandCtl" hidden>
       <span>Brands that build it for the money</span>
       <div class="chips" id="brandChips"></div>
@@ -165,16 +170,19 @@
         <button type="button" data-v="reference" aria-pressed="false">Reference</button>
       </div>
     </div>
+    </details>
     <div class="ctl" id="formCtl">
-      <span>Physical or architectural</span>
+      <span>In the room, or in the wall</span>
       <div class="chips" id="formChips">
-        <button type="button" data-v="box" aria-pressed="true">Physical: towers and bookshelf</button>
-        <button type="button" data-v="arch" aria-pressed="false">Architectural: in-wall and in-ceiling</button>
+        <button type="button" data-v="box" aria-pressed="true">Towers and bookshelf</button>
+        <button type="button" data-v="arch" aria-pressed="false">In-wall and in-ceiling</button>
       </div>
     </div>
     <div class="ctl">
       <span id="seriesLabel">Series</span>
+      <div class="card alt ideas" id="fitIdeas" hidden></div>
       <div class="series" id="seriesList"></div>
+      <button class="btn seeall" type="button" id="seriesAll" hidden></button>
       <p class="muted small" id="overNote" hidden></p>
       <p class="muted small" id="unofferedNote" hidden></p>
     </div>
@@ -235,7 +243,7 @@
         <p class="eyebrow">Cables and accessories</p>
         <span class="muted small coach">Tap to leave one off</span>
       </div>
-      <p class="muted small">Every cable the install needs, sized to this build. Prices are typical norrito house-brand; swap in the exact SKU at the register.</p>
+      <p class="muted small">Every cable the install needs, sized to this build, with the SKU to ring up.</p>
       <div class="lines" id="accLines"></div>
       <div class="total"><span class="muted">Accessories subtotal</span><strong id="accTotal"></strong></div>
     </div>
@@ -250,6 +258,7 @@
       <div id="sumFin"></div>
       <div class="inst"><span>Install, labor only <span class="muted small coach" id="instKind"></span></span><b id="sumInst"></b></div>
       <p class="muted small" id="sumNote"></p>
+      <button class="btn link" type="button" id="bbyBtn">Open series on norrito</button>
       <div class="cmpbar" id="cmpBar">
         <p class="small" id="cmpInfo"></p>
         <div class="row">
@@ -287,10 +296,10 @@
       </div>
     </div>
     <div class="sticky-bar">
-      <button class="btn primary" type="button" id="copyBtn">Copy finalized list</button>
-      <button class="btn coach" type="button" id="skuBtn">Copy SKUs</button>
-      <button class="btn coach" type="button" id="sowBtn">Draft SOW</button>
-      <button class="btn" type="button" id="bbyBtn">Open series on norrito</button>
+      <div class="bt"><small>System</small><b id="barTotal"></b></div>
+      <button class="btn primary" type="button" id="copyBtn" aria-label="Copy finalized list">Copy list</button>
+      <button class="btn coach" type="button" id="skuBtn" aria-label="Copy SKUs">SKUs</button>
+      <button class="btn coach" type="button" id="sowBtn" aria-label="Draft SOW">SOW</button>
     </div>
   </section>
 
@@ -324,9 +333,9 @@
       sub: { m: "R-121SW", each: 500 }, subAlt: { m: "R-101SW", each: 300 } },
     { id: "polk-es", brand: "Polk Audio", series: "Signature Elite", tier: "value", load: { ohm: 8, sens: 86 },
       tower: { m: "ES60", pair: 1000 }, bookshelf: { m: "ES20", pair: 400 }, center: { m: "ES35", each: 400 },
-      height: { m: "ES90", pair: 450, kind: "module", note: "Not found on norrito Nov 15; verify in norrito, or use 70-RT in-ceilings" }, inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; the old RC80i rounds are gone from norrito" },
+      inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; the old RC80i rounds are gone from norrito" },
       inwall: { m: "265-RT dual 6.5 in in-wall", pair: 448, note: "$223.99 each" },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "HTS 10", each: 400 } },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT10", each: 349 } },
     { id: "svs-prime", brand: "SVS", series: "Prime", tier: "value", load: { ohm: 8, sens: 87 },
       tower: { m: "Prime Tower", pair: 1200 }, bookshelf: { m: "Prime Bookshelf", pair: 650 }, center: { m: "Prime Center", each: 450 },
       surround: { m: "Prime Satellite", pair: 300 }, height: { m: "Prime Elevation", pair: 500, kind: "speaker" },
@@ -348,17 +357,16 @@
       tower: { m: "R700", pair: 2500 }, towerAlt: { m: "R600", pair: 1800 }, bookshelf: { m: "R200", pair: 800 }, center: { m: "R400", each: 900 },
       height: { m: "R900", pair: 500, kind: "module" }, inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; 90-RT 9 in is $299 each" },
       inwall: { m: "265-LS 6.5 in 3-way in-wall", pair: 758, note: "$379 each; 265-RT saves $155 each" },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "MXT12", each: 500 } },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT12", each: 399 } },
     { id: "kef-q", brand: "KEF", series: "Q Series Meta", tier: "mid", load: { ohm: 4, min: 3.2, sens: 87 },
       tower: { m: "Q11 Meta", pair: 2000 }, towerAlt: { m: "Q7 Meta", pair: 1500 }, bookshelf: { m: "Q3 Meta", pair: 800 }, center: { m: "Q6 Meta", each: 700 },
       surround: { m: "Q8 Meta", pair: 1000 }, height: { m: "Q8 Meta", pair: 1000, kind: "module" }, inceiling: { m: "Ci160QR Uni-Q in-ceiling", pair: 1000, note: "$499.99 each, the Q Series ceiling; Ci160ES is $399.99 a pair if the budget is tight" },
       inwall: { m: "Ci160QL Uni-Q in-wall", pair: 1000, note: "$499.99 each; Ci160QS square is the same price" },
       sub: { m: "Kube 12 MIE", each: 900 }, subAlt: { m: "Kube 10 MIE", each: 700 } },
     { id: "dali-oberon", brand: "DALI", series: "Oberon", tier: "mid", load: { ohm: 6, sens: 87 },
-      tower: { m: "Oberon 7", pair: 1700 }, towerAlt: { m: "Oberon 5", pair: 1200 }, bookshelf: { m: "Oberon 3", pair: 700 }, center: { m: "Oberon Vokal", each: 500 },
-      surround: { m: "Oberon On-Wall", pair: 700 }, height: { m: "Alteco C-1", pair: 600, kind: "module" },
-      sub: { m: "Sub E-12 F", each: 900 }, subAlt: { m: "Sub E-9 F", each: 700 },
-      kit: "Verify in norrito before quoting: a Nov 15, 2026 check found only Oberon 1, 3, 5, 7 and Vokal on norrito; the On-Wall, Alteco C-1 and Sub E series did not come up. Swap in Oberon 1 surrounds, Klipsch CDT ceilings and an SVS sub if they are gone." },
+      tower: { m: "Oberon 7", pair: 2000 }, towerAlt: { m: "Oberon 5", pair: 1500 }, bookshelf: { m: "Oberon 3", pair: 950 }, center: { m: "Oberon Vokal", each: 750 },
+      surround: { m: "Oberon 1", pair: 750 }, sub: { brand: "SVS", m: "PB-2000 Pro", each: 1000 }, subAlt: { m: "SB-1000 Pro", each: 600, brand: "SVS" },
+      kit: "norrito sells the Oberon 1, 3, 5, 7 and Vokal. DALI has no height speaker or sub there, so heights are Klipsch CDT in-ceilings and the sub is SVS." },
     { id: "ml-foundation", brand: "MartinLogan", series: "Motion Foundation", tier: "mid", load: { ohm: 4, sens: 90 },
       tower: { m: "Motion Foundation F2", pair: 2300 }, towerAlt: { m: "Motion Foundation F1", pair: 1700 }, bookshelf: { m: "Motion Foundation B2", pair: 900 }, center: { m: "Motion Foundation C1", each: 550, note: "Confirmed at norrito ($439.99 on promo); the bigger C2 if it is stocked" },
       inceiling: { m: "Installer Series IC6 in-ceiling", pair: 500, note: "$249.99 each; Motion CI MC6 ($499.99 each) adds the Folded Motion tweeter" },
@@ -376,9 +384,9 @@
       sub: { m: "ASW610", each: 900 }, subAlt: { m: "ASW608", each: 700 } },
     { id: "ml-xt", brand: "MartinLogan", series: "Motion XT", tier: "premium", load: { ohm: 4, sens: 92 },
       tower: { m: "Motion XT F200", pair: 4000 }, towerAlt: { m: "Motion XT F100", pair: 3000 }, bookshelf: { m: "Motion XT B100", pair: 1500 }, center: { m: "Motion XT C100", each: 1300 },
-      surround: { m: "Motion XT FX100", pair: 1700, note: "Not found on norrito Nov 15; verify in norrito, or use B100 bookshelves" }, inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000, note: "$499.99 each with the Folded Motion tweeter; XT CI XTC8 is $1,099.99 each" },
+      inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000, note: "$499.99 each with the Folded Motion tweeter; XT CI XTC8 is $1,099.99 each" },
       inwall: { m: "Motion XT CI XTW6 in-wall", pair: 1800, note: "$899.99 each; Motion CI MW6 saves $300 each" },
-      sub: { m: "Dynamo 800X", each: 1000 }, subAlt: { m: "Dynamo 1100X", each: 1300, note: "showed as no longer available new on norrito Nov 15" } },
+      sub: { m: "Dynamo 800X", each: 1000 }, subAlt: { m: "Dynamo 1100X", each: 1300 } },
     { id: "kef-r", brand: "KEF", series: "R Series Meta", tier: "premium", load: { ohm: 4, min: 3.2, sens: 87 },
       tower: { m: "R7 Meta", pair: 5000 }, towerAlt: { m: "R5 Meta", pair: 3500 }, bookshelf: { m: "R3 Meta", pair: 2200 }, center: { m: "R6 Meta", each: 1800 },
       height: { m: "R8 Meta", pair: 1300, kind: "module" }, inceiling: { m: "Ci160RR-THX in-ceiling", pair: 2000, note: "$999.99 each; Ci200RR-THX 8 in is $1,199.99 each, Ci160QR saves $500 each" },
@@ -389,15 +397,10 @@
       inceiling: { m: "CI700 S2 CCM7.5 S2 in-ceiling", pair: 2500, note: "$1,250 each, Carbon Dome tweeter; CI600 CCM664 ($475 each) if heights only" },
       inwall: { m: "CI700 S2 CWM7.5 S2 in-wall", pair: 2700, note: "$1,350 each" },
       sub: { m: "DB4S", each: 2500 }, subAlt: { m: "ASW610", each: 900 } },
-    { id: "dali-opticon", brand: "DALI", series: "Opticon Mk2", tier: "premium", load: { ohm: 4, sens: 86.5 },
-      tower: { m: "Opticon 8 Mk2", pair: 4000 }, towerAlt: { m: "Opticon 6 Mk2", pair: 2800 }, bookshelf: { m: "Opticon 2 Mk2", pair: 1500 }, center: { m: "Opticon Vokal Mk2", each: 1000 },
-      height: { m: "Alteco C-1", pair: 600, kind: "module" },
-      sub: { m: "Sub E-12 F", each: 900 },
-      kit: "Verify in norrito before quoting: a Nov 15, 2026 check could not find Opticon Mk2, Alteco C-1 or the Sub E series on norrito (only the Oberon line came up). If they are gone, Oberon is the DALI to quote." },
     { id: "svs-ultra", brand: "SVS", series: "Ultra Evolution", tier: "premium", load: { ohm: 6, sens: 87 },
       tower: { m: "Ultra Evolution Tower", pair: 3600 }, bookshelf: { m: "Ultra Evolution Bookshelf", pair: 1600 }, center: { m: "Ultra Evolution Center", each: 1000 },
       surround: { m: "Ultra Evolution Nano", pair: 700 }, height: { m: "Ultra Evolution Elevation", pair: 800, kind: "speaker" },
-      sub: { m: "SB-3000", each: 1100 }, subAlt: { m: "PB-3000", each: 1500 } },
+      sub: { m: "SB-3000 R|Evolution", each: 1300 }, subAlt: { m: "PB-3000 R|Evolution", each: 1800 } },
     // Reference tier: the best norrito itself sells (norrito, Nov 15, 2026; list prices from the product pages). Models that showed
     // "no longer available in new condition" that day are left out: B&W 801/802 D4 and HTM81/82 D4, ML Classic ESL 9 and BalancedForce subs, KEF KF92.
     { id: "bw-800", brand: "Bowers & Wilkins", series: "800 Series Diamond", tier: "reference", load: { ohm: 8, min: 3.0, sens: 88 },
@@ -448,7 +451,7 @@
       tower: { m: "265-RT dual 6.5 in 3-way in-wall", pair: 448, note: "$223.99 each; thin paintable bezel. 265-LS ($379 each) is the step-up in-wall" }, bookshelf: { m: "70-RT 7 in 3-way in-ceiling", pair: 398, note: "$199 each; angled mid and tweeter. 90-RT 9 in is $299 each" },
       center: { m: "265-RT in-wall (horizontal)", each: 224, note: "Same speaker as the fronts, mounted sideways under the screen" },
       surround: { m: "70-RT in-ceiling", pair: 398 }, inceiling: { m: "70-RT in-ceiling", pair: 398 },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "HTS 10", each: 400 },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT10", each: 349 },
       kit: "RC6s single-stereo ceiling for a hallway ($149 list, price shows in cart). The RC80i / RC60i / RC85i rounds are gone from norrito and the V-series never came, so this is the Polk architectural line." },
     { id: "deftech-ci", brand: "Definitive Technology", series: "Dymension CI", tier: "mid", arch: true, load: { ohm: 4, sens: 84 },
       tower: { m: "Dymension CI DW-65 MAX 6.5 in in-wall", pair: 958, note: "$479 each; DW-65 PRO ($379 each) saves $200 a pair" }, bookshelf: { m: "Dymension CI DC-65 MAX 6.5 in in-ceiling", pair: 958, note: "$479 each; DC-65 PRO is $379 each" },
@@ -472,7 +475,7 @@
       tower: { m: "Motion XT CI XTW6 6.5 in in-wall", pair: 1800, note: "$899.99 each with the XT Folded Motion tweeter" }, bookshelf: { m: "Motion XT CI XTC8 8 in in-ceiling", pair: 2200, note: "$1,099.99 each" },
       center: { m: "Motion XT CI XTW5LCR in-wall", each: 1200, note: "Dual 5.25 in LCR; XTW6LCR dual 6.5 in is $1,699.99 for a big screen wall" },
       surround: { m: "Motion XT CI XTC8 in-ceiling", pair: 2200 }, inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000 },
-      sub: { m: "Dynamo 1000X", each: 1300 }, subAlt: { m: "Dynamo 800X", each: 1000 },
+      sub: { m: "Dynamo 12", each: 1600 }, subAlt: { m: "Dynamo 800X", each: 1000 },
       kit: "Heights drop to Motion CI MC6 ($499.99 each) because overhead channels do not need the XT tweeter; swap to XTC8 if the customer wants it all XT. Icon 3XW $2,199.99 and Tribute 5XW $3,499.99 are the in-wall flagships above this." },
     { id: "bw-ci600", brand: "Bowers & Wilkins", series: "CI600", tier: "mid", arch: true, load: { ohm: 8, min: 4, sens: 82 },
       tower: { m: "CI600 CWM664 in-wall (pair)", pair: 900, note: "Sold in pairs; 6 in 2-way with aluminum tweeter" }, bookshelf: { m: "CI600 CCM664 in-ceiling", pair: 950, note: "$475 each; CCM665 pair is $750" },
@@ -509,7 +512,7 @@
       tower: { m: "Reference R2 3-way in-wall", pair: 6600, note: "$3,300 each, Sonance's flagship in-wall" }, bookshelf: { m: "Reference R1 3-way in-wall", pair: 3300, note: "$1,650 each" },
       center: { m: "Reference R1 in-wall", each: 1650 },
       surround: { m: "Reference R1 in-wall (R1SUR is the dedicated surround; price in norrito)", pair: 3300 }, inceiling: { m: "Reference R1C-SUR in-ceiling (price in norrito)", pair: 3300, note: "Listed at norrito without a rendered price; verify" },
-      sub: { m: "SVS PB17-Ultra R|Evolution", each: 3000, brand: "SVS" }, subAlt: { m: "REL Carbon Special", each: 4999, brand: "REL" },
+      sub: { m: "PB17-Ultra R|Evolution", each: 3000, brand: "SVS" }, subAlt: { m: "Carbon Special", each: 4999, brand: "REL" },
       kit: "The Sonance line above Visual Performance: 3-way in-walls built as a front stage, not a ceiling speaker. No Sonance reference sub at norrito; pair with SVS or REL." },
     // Sonance. Prices are what norrito showed on Nov 12, 2026 (Mag Series runs on deep promo; comp values in notes).
     { id: "sonance-mag", brand: "Sonance", series: "Mag Series", tier: "value", arch: true, load: { ohm: 8, min: 6, sens: 89 }, frontLabels: ["8 in ceiling", "6.5 in ceiling"],
@@ -546,7 +549,7 @@
       tower: { m: "6.5 in enhanced-performance in-ceiling (each)", pair: 798, note: "$399 each at norrito; toolless install, paintable grille" }, bookshelf: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436, note: "$218 each; pivoting silk tweeter" },
       center: { m: "6.5 in all-purpose in-ceiling (each)", each: 218 },
       surround: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 }, inceiling: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 },
-      sub: { m: "SB-1000 Pro", each: 600, brand: "SVS" }, subAlt: { m: "Sonance MS10SUB", each: 429 },
+      sub: { m: "SB-1000 Pro", each: 600, brand: "SVS" }, subAlt: { m: "MS10SUB", each: 429, brand: "Sonance" },
       kit: "Sold as singles ($218, $229 and $399 each at norrito). Russound also lists Acclaim 5 Outback indoor/outdoor bookshelf speakers. No Russound sub at norrito; pair with SVS or the Sonance MS10SUB. Best fit: whole-home audio on Russound or Sonance amps." },
   ];
   // Passive LCR speakers (bars.js SF_LCR): no amp inside, so they are the front three of a speaker system, not a soundbar. Shown at the 3-channel size only.
@@ -555,7 +558,7 @@
   });
   // Subwoofers by brand and price level, for the Subwoofer brand chips (norrito prices; REL rows filled Nov 15, 2026).
   const SUBS = {
-    svs: { label: "SVS", value: { m: "SB-1000 Pro", each: 600, sku: "6455214" }, mid: { m: "PB-2000 Pro", each: 1000, sku: "6394985" }, premium: { m: "PB-3000", each: 1500, sku: "6315938" }, reference: { m: "PB17-Ultra R|Evolution", each: 3000, sku: "6603477" } },
+    svs: { label: "SVS", value: { m: "SB-1000 Pro", each: 600, sku: "6455214" }, mid: { m: "PB-2000 Pro", each: 1000, sku: "6394985" }, premium: { m: "PB-3000 R|Evolution", each: 1800, sku: "6668997" }, reference: { m: "PB17-Ultra R|Evolution", each: 3000, sku: "6603477" } },
     // REL: the HT line is sealed Class D for theater; the T/x line (down-firing passive radiator) is the music pick at each level.
     rel: { label: "REL",
       value: { m: "HT/1003 MKII 10 in", each: 700, sku: "6525869", note: "theater line; T/5x ($799) or T/Zero MKIII ($599) for a music room" },
@@ -700,8 +703,8 @@
   const SALES = window.SF_SALES;
   const state = { tier: "all", form: "box", series: "klipsch-rp2", fronts: "tower", around: 5, surroundType: "series", heights: 2, heightType: "series", subs: 1, avr: "auto",
     acc: { wire: true, subcable: true, hdmi: true, banana: true, surge: true }, room: "", budget: "all", max: 0, brand: "all",
-    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {} };
-  const ui = { swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
+    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {}, parts: {}, subPick: "" };
+  const ui = { allSeries: false, allAvr: false, arrived: false, swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
   // WiiM streaming amps (bars.js): a 2-channel alternative to a receiver for stereo and 2.1 music rooms.
   const WIIM = (window.SF_WIIM && window.SF_WIIM.amps) || null;
   // Package deals (bundles.js): a complete system or a receiver-plus-speakers package that prices lower than the lines add up to.
@@ -723,7 +726,7 @@
   // Packages that fit the build on screen: series, speaker count, heights, subs, fronts, surround and height type all have to agree.
   // A package's amp is power-checked on the speakers it ships with (b.load when it has one, otherwise the series' own load).
   function bundlesFor(s) {
-    if (!s || s.bar) return [];
+    if (!s || s.bar || hasParts(s) || subPicked(s)) return []; // a package is priced for the models it names, so a changed model takes it off the table
     const ctx = { series: s.id, around: state.around, heights: state.heights, subs: state.subs, fronts: state.fronts, surroundType: surroundType(), heightType: s.height ? state.heightType : "inceiling" };
     const out = BUNDLES.filter(function (b) { return b.covers && Object.keys(b.covers).every(function (k) { return b.covers[k].indexOf(ctx[k]) >= 0; }) && (!b.amp || powerOk(b.load ? Object.assign({}, s, { load: b.load }) : s, b.amp, chanCount(s))); });
     const c = customBundle(); if (c && (!c.amp || powerOk(s, c.amp, chanCount(s)))) out.unshift(c);
@@ -765,10 +768,12 @@
     if (typeof state.avrPick !== "string") state.avrPick = "";
     if (typeof state.avrBrand !== "string") state.avrBrand = "all";
     if (!state.accPick || typeof state.accPick !== "object") state.accPick = {};
+    if (!state.parts || typeof state.parts !== "object" || Array.isArray(state.parts)) state.parts = {};
     if (!state.swaps || typeof state.swaps !== "object" || Array.isArray(state.swaps)) state.swaps = {};
     if (state.accPick.hdmi === "AudioQuest Forest 48 HDMI cable") state.accPick.hdmi = "AudioQuest Forest 48 in-wall HDMI cable, 4.9 ft"; // the name changed when the other lengths were added
     if (state.form !== "arch") state.form = "box"; // physical is the default; an old "all" setting is read as physical
     const q = new URLSearchParams(location.search);
+    if (!SERIES.some(function (s) { return s.id === state.series; })) state.series = "klipsch-rp2"; // a family since removed
     const cfg = (q.get("cfg") || "").split(".");
     if (cfg.length >= 2) {
       const around = parseInt(cfg[0], 10), subs = parseInt(cfg[1], 10), heights = parseInt(cfg[2] || "0", 10);
@@ -779,7 +784,7 @@
     if (q.get("kind") === "bar") { state.kind = "bar"; state.brand = "all"; }
     if (q.get("rears") === "0" || q.get("rears") === "1") state.barRears = parseInt(q.get("rears"), 10);
     const bq = q.get("budget");
-    if (bq && (bq === "all" || BUDGETS[bq])) { state.budget = bq; state.max = 0; state.brand = "all"; }
+    if (bq && (bq === "all" || BUDGETS[bq])) { state.budget = bq; state.max = 0; state.brand = "all"; ui.arrived = true; }
     const tier = q.get("tier");
     if (bq && BUDGETS[bq]) state.tier = "all"; // a real ceiling does the filtering; every price level that fits should show
     else if (tier && ["value", "mid", "premium", "reference"].indexOf(tier) >= 0) {
@@ -886,6 +891,7 @@
   const avrBtns = $("avrChips").querySelectorAll("button");
   // The picker: a tap takes that unit; a tap on the unit already picked goes back to Auto.
   $("avrTiers").addEventListener("click", function (e) {
+    if (e.target.closest("#avrAll")) { ui.allAvr = !ui.allAvr; if (!ui.allAvr) state.avrBrand = "all"; render(); if (!ui.allAvr) $("avrTiers").scrollIntoView({ block: "center" }); return; }
     const bb = e.target.closest("button[data-brand]"); if (bb) { state.avrBrand = bb.dataset.brand; persist(); render(); return; }
     const b = e.target.closest("button[data-pick]"); if (!b) return;
     state.avr = "auto"; state.avrPick = state.avrPick === b.dataset.pick ? "" : b.dataset.pick; persist(); render();
@@ -900,6 +906,184 @@
     if (e.target.closest("#bundleOff")) { state.bundle = ""; persist(); render(); return; }
     if (e.target.closest("#avrReset")) { state.avr = "auto"; state.avrPick = ""; persist(); render(); return; }
   });
+
+  // ---------- Model picks ----------
+  // Every speaker line can take another model of the same brand: the family's own second tower, the extra models below, and the in-wall and in-ceiling catalog (arch.js).
+  // FRONT_MORE: norrito listings, regular price, looked up Dec 29, 2026. The seller line was seen for Q1 Meta, LS50 Meta, R11 Meta, 702 S3 and Motion B10; confirm it for R-600F, RP-5000F II, RP-500M II, 607 S3, Motion F10, F20 and Foundation B1. load = the maker's own figures where the model is harder to drive than the family it sits in.
+  const FRONT_MORE = {
+    "klipsch-ref": { tower: [{ m: "R-600F", pair: 1050, note: "Dual 6.5 in; the smaller Reference tower" }] },
+    "klipsch-rp2": { tower: [{ m: "RP-5000F II", pair: 1200, note: "Dual 5.25 in; the slim Reference Premiere tower" }], bookshelf: [{ m: "RP-500M II", pair: 550, note: "5.25 in; the smaller Reference Premiere bookshelf", load: { ohm: 8, sens: 92 } }] },
+    "kef-q": { bookshelf: [{ m: "Q1 Meta", pair: 700, note: "5.25 in Uni-Q; the smaller Q Series bookshelf", load: { ohm: 4, min: 3.2, sens: 86 } }] },
+    "kef-r": { tower: [{ m: "R11 Meta", pair: 7000, note: "Four 6.5 in woofers; the largest R Series tower" }], bookshelf: [{ m: "LS50 Meta", pair: 1600, note: "KEF's compact monitor, outside the R Series", load: { ohm: 8, min: 3.5, sens: 85 } }] },
+    "bw-600": { bookshelf: [{ m: "607 S3", pair: 1000, note: "5 in; the smaller 600 S3 bookshelf", load: { ohm: 8, min: 3.0, sens: 84 } }] },
+    "bw-700": { tower: [{ m: "702 S3", pair: 7900, note: "Tweeter on top and three 6.5 in woofers; the 700 S3 flagship" }] },
+    "ml-foundation": { tower: [{ m: "Motion F10", pair: 2800, note: "Motion Series, the step above Foundation" }, { m: "Motion F20", pair: 3800, note: "Motion Series flagship tower" }],
+      bookshelf: [{ m: "Motion Foundation B1", pair: 700, note: "5.5 in; the smaller Foundation bookshelf", load: { ohm: 5, sens: 89 } }, { m: "Motion B10", pair: 1300, note: "Motion Series bookshelf" }] },
+    "ml-20i": { bookshelf: [{ m: "Motion Foundation B1", pair: 700, note: "5.5 in; the smaller Foundation bookshelf", load: { ohm: 5, sens: 89 } }] },
+  };
+  // Sold by norrito, but the maker's ohms and sensitivity are not on file yet. Choosing one opens the swap form with everything else filled in; it goes in once the two figures are typed and the amp clears it.
+  const NEEDS_SPEC = {
+    "bw-700": { bookshelf: [{ m: "705 S3", price: 3800, basis: "pair", sku: "6517797" }, { m: "707 S3", price: 2000, basis: "pair", sku: "6517791" }] },
+    "svs-prime": { tower: [{ m: "Prime Pinnacle", price: 999.99, basis: "each", sku: "6346722" }] },
+    "svs-ultra": { tower: [{ m: "Ultra Evolution Titan", price: 1999.99, basis: "each", sku: "6580377" }, { m: "Ultra Evolution Pinnacle", price: 2499.99, basis: "each", sku: "6580385" }] },
+    "jbl-stage2": { tower: [{ m: "Stage 2 260F", price: 549.95, basis: "each", sku: "6584063" }], bookshelf: [{ m: "Stage 2 240B", price: 329.95, basis: "pair", sku: "6584078" }] },
+    "polk-es": { tower: [{ m: "Monitor XT70", price: 349, basis: "each", sku: "6477934" }, { m: "Monitor XT60", price: 229, basis: "each", sku: "6477931" }] },
+    "polk-reserve": { tower: [{ m: "Reserve R500", price: 699, basis: "each", sku: "6465724" }] },
+  };
+  // Any subwoofer norrito sells (subs.js) can go in any build. The pick is not tied to a family: it stays while the speakers change, and a tap on a sub brand chip clears it.
+  const ALL_SUBS = window.SF_SUBS || [];
+  function subKey(o) { return o.brand + "|" + o.m; }
+  function subPicked(s) { const o = state.subPick && state.subs > 0 ? ALL_SUBS.find(function (x) { return subKey(x) === state.subPick; }) : null; return o && (o.brand !== "Sonos" || (s && s.brand === "Sonos")) ? o : null; }
+  // One price per sub: the families' own subs and the brand chips read theirs from the catalog.
+  (function syncSubs() {
+    const fix = function (o, brand) { if (!o) return; const hit = ALL_SUBS.find(function (x) { return x.brand === brand && sameModel(o.m, x.m); }); if (hit) { o.each = hit.each; o.sku = hit.sku; } };
+    SERIES.forEach(function (s) { ["sub", "subAlt"].forEach(function (k) { fix(s[k], (s[k] && s[k].brand) || s.brand); }); });
+    Object.keys(SUBS).forEach(function (b) { ["value", "mid", "premium", "reference"].forEach(function (l) { fix(SUBS[b][l], SUBS[b].label); }); });
+  })();
+  function subPickHtml(l) {
+    if (l.kind !== "sub" || l.keyed || isBar()) return "";
+    const s = currentSeries(), cur = subPicked(s), list = ALL_SUBS.filter(function (o) { return o.brand !== "Sonos" || s.brand === "Sonos"; });
+    const brands = []; list.forEach(function (o) { if (brands.indexOf(o.brand) < 0) brands.push(o.brand); });
+    brands.sort(function (a, b) { return (b === s.brand) - (a === s.brand) || (a < b ? -1 : 1); }); // this family's brand first
+    return "<label class='accpick partpick'><span class='muted small'>Subwoofer, " + list.length + " to pick from</span><select data-subpick='1' aria-label='Subwoofer model'>" +
+      "<option value=''" + (cur ? "" : " selected") + ">" + (cur ? "Back to the app's pick" : esc("App's pick: " + l.brand + " " + l.model + " · " + money(l.each)) + skuTxt(lineSku(l))) + "</option>" +
+      brands.map(function (b) { return "<optgroup label='" + esc(b) + "'>" + list.filter(function (o) { return o.brand === b; }).sort(function (x, y) { return x.each - y.each; }).map(function (o) {
+        return "<option value='" + esc(subKey(o)) + "'" + (o === cur ? " selected" : "") + ">" + esc(b + " " + o.m) + " · " + money(o.each) + " each" + skuTxt(o.sku) + "</option>"; }).join("") + "</optgroup>"; }).join("") + "</select></label>";
+  }
+  $("lines").addEventListener("change", function (e) { const sel = e.target.closest("select[data-subpick]"); if (!sel) return; state.subPick = sel.value; persist(); render(); });
+  $("subBrandChips").addEventListener("click", function (e) { if (e.target.closest("button") && state.subPick) { state.subPick = ""; persist(); render(); } });
+  const ARCH = (window.SF_ARCH && window.SF_ARCH.picks) || {};
+  function worstLoad(a, b) { if (!a || !b) return a || b; const lo = function (x) { return x.min != null ? x.min : x.ohm; }; return { ohm: Math.min(a.ohm, b.ohm), min: Math.min(lo(a), lo(b)), sens: Math.min(a.sens, b.sens) }; }
+  SERIES.forEach(function (s) { s.load0 = s.load; });
+  // An in-wall or in-ceiling model's load: the figure on file for the family that names it, otherwise the toughest on file for that brand's in-wall and in-ceiling families.
+  function archLoad(brand, m) {
+    const fams = SERIES.filter(function (s) { return s.arch && s.brand === brand; });
+    const tok = m.split(/[ /]+/).filter(function (w) { return /\d/.test(w); }).sort(function (a, b) { return b.length - a.length; })[0] || m;
+    const named = fams.filter(function (s) { return JSON.stringify([s.tower, s.bookshelf, s.center, s.surround, s.inceiling, s.kit]).indexOf(tok) >= 0; });
+    return (named.length ? named : fams).map(function (s) { return s.load0; }).reduce(worstLoad, null);
+  }
+  function sameModel(full, m) { const n = function (x) { return x.toLowerCase().replace(/(\d) d\b/g, "$1d"); }; const f = n(full), p = n(m); return f === p || f.indexOf(p + " ") === 0; }
+  function partDefault(s, slot) { return slot === "sur" ? (s.surround || s.bookshelf) : slot === "h" ? (s.inceiling || null) : s[slot]; }
+  // The choices for one slot, the app's own pick first, then by price.
+  function partOptions(s, slot) {
+    const def = partDefault(s, slot); if (!def || s.bar || s.lcr) return [];
+    const out = []; const add = function (o) { if (!sameModel(def.m, o.m) && !out.some(function (x) { return x.m === o.m; })) out.push(o); };
+    if (s.arch || slot === "h") {
+      const label = slot === "tower" && s.frontLabels ? s.frontLabels[0] : slot === "bookshelf" && s.frontLabels ? s.frontLabels[1] : "";
+      const ceil = slot === "h" || (slot !== "center" && (/ceiling/i.test(def.m + " " + label) || (slot === "bookshelf" && !s.frontLabels)));
+      (ARCH[s.brand] || []).forEach(function (p) {
+        if (slot === "sur" ? !(p.wall || p.ceil) : ceil ? !p.ceil : !p.wall) return;
+        add({ m: p.m, pair: p.pair, each: p.pair / 2, note: p.d + (p.soldPair ? "; sold in pairs" : ""), load: s.arch ? archLoad(s.brand, p.m) : null });
+      });
+    } else if (slot === "tower" || slot === "bookshelf") {
+      if (slot === "tower" && s.towerAlt) add({ m: s.towerAlt.m, pair: s.towerAlt.pair, note: s.towerAlt.note || "The smaller tower in this family" });
+      ((FRONT_MORE[s.id] || {})[slot] || []).forEach(add);
+    }
+    return out.sort(function (a, b) { return (a.pair || a.each * 2) - (b.pair || b.each * 2); });
+  }
+  function part(s, slot) { const k = (state.parts[s.id] || {})[slot]; return (k && partOptions(s, slot).find(function (o) { return o.m === k; })) || partDefault(s, slot); }
+  function hasParts(s) { const p = state.parts[s.id]; return !!p && Object.keys(p).length > 0; }
+  // The load every receiver check reads: the family's own, tightened by any picked model that is harder to drive. A pick never loosens it.
+  function applyLoads() {
+    SERIES.forEach(function (s) {
+      s.load = s.load0; if (!hasParts(s)) return;
+      const slots = [state.fronts === "tower" ? "tower" : "bookshelf"]; if (s.arch) { if (state.around >= 3) slots.push("center"); if (state.around >= 5) slots.push("sur"); if (state.heights) slots.push("h"); }
+      slots.forEach(function (k) { const p = part(s, k); if (p && p !== partDefault(s, k) && p.load) s.load = worstLoad(s.load, p.load); });
+    });
+  }
+  function partPickHtml(l) {
+    if (!l.slot || l.keyed) return "";
+    const s = currentSeries(), def = partDefault(s, l.slot), cur = part(s, l.slot), opts = partOptions(s, l.slot);
+    const need = !s.arch ? ((NEEDS_SPEC[s.id] || {})[l.slot] || []) : [];
+    if (!opts.length && !need.length) return "";
+    const one = l.slot === "center"; const price = function (o) { return one ? money(o.each) + " each" : money(o.pair) + " pair"; };
+    const opt = function (o, v) { return "<option value='" + esc(v) + "'" + (o === cur || o.m === cur.m ? " selected" : "") + ">" + esc(o.m) + " · " + price(o) + skuTxt(SALES.sku(s.brand + " " + o.m)) + "</option>"; };
+    return "<label class='accpick partpick'><span class='muted small'>Model, " + (opts.length + need.length + 1) + " to pick from</span><select data-part='" + l.slot + "' data-partkey='" + esc(l.swapKey || "") + "' aria-label='" + esc(l.role) + " model'>" + opt(def, "") + opts.map(function (o) { return opt(o, o.m); }).join("") +
+      (need.length ? "<optgroup label='Type ohms and dB from the spec sheet first'>" + need.map(function (o) { return "<option value='?" + esc(o.m) + "'>" + esc(o.m) + " · " + money(o.price) + " " + o.basis + skuTxt(o.sku) + "</option>"; }).join("") + "</optgroup>" : "") + "</select></label>";
+  }
+  $("lines").addEventListener("change", function (e) {
+    const sel = e.target.closest("select[data-part]"); if (!sel) return;
+    const s = currentSeries(), slot = sel.dataset.part, v = sel.value;
+    if (v.charAt(0) === "?") {
+      const o = NEEDS_SPEC[s.id][slot].find(function (x) { return x.m === v.slice(1); });
+      ui.swapOpen = sel.dataset.partkey; ui.swapErr = ""; ui.swapDraft = { sku: o.sku, name: s.brand + " " + o.m, price: String(o.price), basis: o.basis, sens: "", ohm: "" };
+      render(); const f = $("lines").querySelector("[data-swapf='sens']"); if (f) f.focus(); return;
+    }
+    const before = JSON.stringify(state.parts[s.id] || {}); const p = JSON.parse(before); if (v) p[slot] = v; else delete p[slot];
+    const set = function (x) { if (Object.keys(x).length) state.parts[s.id] = x; else delete state.parts[s.id]; applyLoads(); };
+    set(p);
+    if (state.avr !== "none" && !poweredAt(s)) { set(JSON.parse(before)); render(); toast("Not picked: no receiver here can power the " + v + " at this size"); return; }
+    persist(); render();
+  });
+
+  // ---------- Short lists ----------
+  // The builder leads with a few picks, each with the reason it is there; "See all" opens the full list. Nothing is dropped from the full list.
+  // Best sound: the highest Guide score (out of 25). Best value: the highest score among the cheaper half. Ties go to the lower price.
+  function soundScore(s) { const q = (window.SF_QUAL || {})[s.id]; return q ? q.detail + q.bass + q.dyn + q.imaging + q.build : 0; }
+  function shortSeries(list, cap) {
+    if (list.length <= 4) return null;
+    const out = []; const add = function (s, why) { if (!s) return; const hit = out.find(function (x) { return x.s === s; }); if (hit) hit.why.push(why); else out.push({ s: s, why: [why] }); };
+    const byPrice = list.slice().sort(function (a, b) { return a.sys - b.sys; });
+    const top = byPrice[byPrice.length - 1];
+    if (isBar()) {
+      add(top, cap ? "Fills the budget" : "Top of the line");
+      add(byPrice.find(function (s) { return s.subIn && s.rearsIn; }), "Sub and rears in the box");
+      add(byPrice[0], "Lowest price");
+    } else {
+      const best = function (pool) { return pool.filter(soundScore).sort(function (a, b) { return soundScore(b) - soundScore(a) || a.sys - b.sys; })[0]; };
+      if (cap) add(top, "Fills the budget");
+      add(best(list), "Best sound");
+      add(best(byPrice.slice(0, Math.ceil(byPrice.length / 2))), "Best value");
+      add(byPrice[0], "Lowest price");
+    }
+    const id = isBar() ? state.bar : state.series; const cur = list.find(function (s) { return s.id === id; });
+    if (cur && !out.some(function (x) { return x.s === cur; })) out.unshift({ s: cur, why: ["On screen now"] });
+    return out;
+  }
+  // Nothing builds this size for the money: the closest sizes that do, most speakers first, each checked against the same totals. Never bigger than what was asked for.
+  function sizeText(l) { return (l.around + "." + l.subs + (l.heights ? "." + l.heights : "")) + (l.fronts === state.fronts ? "" : l.fronts === "bookshelf" ? " with bookshelves" : " with towers"); }
+  function fitIdeas(cap) {
+    const all = [];
+    [9, 7, 5, 3, 2].forEach(function (around) { if (around > state.around) return;
+      [4, 2, 0].forEach(function (heights) { if (heights > state.heights || (around < 5 && heights)) return;
+        [2, 1, 0].forEach(function (subs) { if (subs > state.subs || (state.subs && !subs)) return;
+          ["tower", "bookshelf"].forEach(function (fronts) { if (state.fronts === "bookshelf" && fronts === "tower") return;
+            all.push({ around: around, heights: heights, subs: subs, fronts: fronts, w: around * 10 + heights * 4 + subs * 3 + (fronts === state.fronts ? 1 : 0) }); }); }); }); });
+    all.sort(function (a, b) { return b.w - a.w; });
+    const pool = SERIES.filter(function (s) { return !s.lcr && (state.tier === "all" || s.tier === state.tier) && (state.form === "arch") === !!s.arch; });
+    const out = [];
+    for (let i = 0; i < all.length && out.length < 3; i++) {
+      const l = all[i]; if (out.some(function (x) { return x.l.around === l.around && x.l.heights === l.heights; })) continue; // three different layouts, not three versions of one
+      const n = withState(Object.assign(snapshot(), { around: l.around, heights: l.heights, subs: l.subs, fronts: l.fronts }), function () { return pool.filter(function (s) { return poweredAt(s) && systemTotal(s) <= cap; }).length; });
+      if (n) out.push({ l: l, n: n });
+    }
+    return out;
+  }
+  // The size they asked for, kept, on a receiver Auto will not choose by itself: one whose all-channel figure is not published, or rated below the family's level.
+  // An estimated figure drops with every channel driven, so it has to show at least twice the watts the speakers need, and the most headroom wins; the button and the receiver card both say there is a caveat.
+  function caveatIdea(cap) {
+    let best = null;
+    SERIES.filter(function (s) { return !s.lcr && (state.tier === "all" || s.tier === state.tier) && (state.form === "arch") === !!s.arch && poweredAt(s); }).forEach(function (s) {
+      avrChoices(s).forEach(function (x) { if (x.fits && x.p.ok && x.p.ratio >= 2 && !x.p.low && (!best || x.p.ratio > best.x.p.ratio || (x.p.ratio === best.x.p.ratio && x.total < best.x.total))) best = { s: s, x: x }; });
+    });
+    return best;
+  }
+  function barsThatFit(cap) { return withState(Object.assign(snapshot(), { kind: "bar" }), function () { return BARS.filter(function (s) { return systemTotal(s) <= cap; }).length; }); }
+  function renderIdeas(cap, none) {
+    const el = $("fitIdeas"); el.hidden = !(none && cap && !isBar()); if (el.hidden) { el.innerHTML = ""; return; }
+    const ideas = fitIdeas(cap), bars = barsThatFit(cap), cv = caveatIdea(cap);
+    el.innerHTML = "<p><b>Nothing at " + esc(configString()) + " fits " + money(cap) + (cv ? " with a receiver Auto will vouch for" : "") + ".</b>" + (cv ? "</p><p class='small'>Keep the size: <b>" + esc(cv.s.brand + " " + cv.s.series) + " with the " + esc(cv.x.c.a.brand + " " + (cv.x.c.a.short || cv.x.c.a.m)) + ", " + money(cv.x.total) + "</b>. Caveat: " + esc(cv.x.v.notes.join("; ")) + ". It gives " + Math.round(cv.x.p.cap) + " W and the speakers need " + Math.round(cv.x.p.need) + " W.</p><div class='chips'><button type='button' data-cv-s='" + esc(cv.s.id) + "' data-cv-a='" + esc(cv.x.c.a.brand + " " + cv.x.c.a.m) + "'>Use this build</button></div><p>" : " ") + (ideas.length || bars ? (cv ? "Or change the build:" : "These do:") : "Raise the ceiling to build it.") + "</p><div class='chips'>" +
+      ideas.map(function (x) { return "<button type='button' data-size='" + esc(JSON.stringify([x.l.around, x.l.subs, x.l.heights, x.l.fronts])) + "'>" + esc(sizeText(x.l)) + " (" + x.n + ")</button>"; }).join("") +
+      (bars ? "<button type='button' data-tobar='1'>Soundbar systems (" + bars + ")</button>" : "") + "</div>";
+  }
+  $("fitIdeas").addEventListener("click", function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cvS) { state.series = b.dataset.cvS; state.avr = "auto"; state.avrPick = b.dataset.cvA; }
+    else if (b.dataset.tobar) { state.kind = "bar"; state.brand = "all"; state.tier = "all"; state.bar = ""; }
+    else { const v = JSON.parse(b.dataset.size); state.around = v[0]; state.subs = v[1]; state.heights = v[2]; state.fronts = v[3]; reseatFamily(); }
+    persist(); render();
+  });
+  $("seriesAll").addEventListener("click", function () { ui.allSeries = !ui.allSeries; render(); if (!ui.allSeries) $("seriesLabel").scrollIntoView({ block: "center" }); });
 
   function renderSeries() {
     const list = $("seriesList");
@@ -928,50 +1112,58 @@
     const what = isBar() ? "soundbar systems" : "families";
     $("seriesLabel").textContent = isBar() ? (cap ? "Bars that fit, closest to the budget first" : "Soundbar systems") : (cap ? "Series that fit, closest to the budget first" : "Series");
     $("budgetNote").textContent = cap
-      ? fits.length + " of " + pool.length + " " + what + " come in at " + money(cap) + " or less" + (fits.length ? "." : (isBar() ? ". Try the bar without rears, or a higher ceiling." : ". Try bookshelf fronts, fewer speakers, one sub, or a higher ceiling."))
+      ? fits.length + " of " + pool.length + " " + what + " come in at " + money(cap) + " or less" + (fits.length ? "." : (isBar() ? ". Try the bar without rears, or a higher ceiling." : ". See what does below."))
       : (isBar() ? "Bar, sub, rears and the cables below, as you set them next." : "Speakers, the matched receiver and the cables below, for the build size you pick next.");
     $("overNote").hidden = !(cap && over.length);
     $("overNote").innerHTML = cap && over.length ? "Just over: " + over.map(function (s) { return "<button type='button' class='btn link' data-pick='" + s.id + "'>" + esc(s.brand + " " + s.series) + " " + money(s.sys) + "</button>"; }).join(" · ") : "";
     $("unofferedNote").hidden = !unpowered.length;
     $("unofferedNote").innerHTML = unpowered.length ? "Not offered at this size, because no amp in the line can power them to spec: " + unpowered.map(function (s) { return esc(s.brand + " " + s.series) + " (" + esc(offerReason(s)) + ")"; }).join("; ") + "." : "";
+    const now = []; if (state.brand !== "all") now.push(state.brand); if (state.tier !== "all") now.push(state.tier); $("filterNow").textContent = now.length ? "· " + now.join(", ") : "";
+    renderIdeas(cap, !fits.length);
+    $("seriesAll").hidden = true;
     if (!shown.length) {
       // Nothing builds at this size and ceiling. A selection this size's list does not hold (a passive front three left over from a 3.0 build, say) moves to the cheapest family it does hold; that one is flagged over.
       if (!isBar() && !pool.some(function (s) { return s.id === state.series; })) { const next = over[0] || pool[0] || SERIES.find(function (s) { return !s.lcr && (state.form === "arch") === !!s.arch; }); if (next) state.series = next.id; }
-      list.innerHTML = "<p class='muted small'>" + (cap ? "Nothing builds this size for " + money(cap) + ". Change the size above or raise the ceiling." : "No families match both filters.") + "</p>";
+      list.innerHTML = "<p class='muted small'>" + (cap && !isBar() ? "" : cap ? "Nothing builds this size for " + money(cap) + ". Change the size above or raise the ceiling." : "No families match both filters.") + "</p>";
       return;
     }
     if (isBar()) { if (!shown.some(function (s) { return s.id === state.bar; })) state.bar = shown[0].id; }
     // A family the customer tapped from "Just over" stays on screen, marked over, while the ceiling is on.
     else if (!shown.some(function (s) { return s.id === state.series; }) && !(cap && pool.some(function (s) { return s.id === state.series; }))) state.series = shown[0].id;
-    list.innerHTML = shown.map(function (s) {
+    const short = shortSeries(shown, cap);
+    const why = function (s) { const x = short && !ui.allSeries && short.find(function (y) { return y.s === s; }); return x ? "<span class='why'>" + esc(x.why.join(" · ")) + "</span>" : ""; };
+    $("seriesAll").hidden = !short;
+    $("seriesAll").textContent = ui.allSeries ? "Back to the short list" : "See all " + shown.length + " " + what;
+    if (short && !ui.allSeries) $("seriesLabel").textContent = isBar() ? "Short list: soundbar systems" : "Short list: speaker families";
+    list.innerHTML = (short && !ui.allSeries ? short.map(function (x) { return x.s; }) : shown).map(function (s) {
       if (s.bar) {
         const room = cap ? cap - s.sys : 0;
         const inBox = [s.subIn ? "sub" : null, s.rearsIn ? "rears" : null].filter(Boolean);
         return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.bar) + "'>" +
-          (IMG ? IMG.thumb(s.brand + " " + s.m, "bar") : "") + "<span class='txt'>" +
+          (IMG ? IMG.thumb(s.brand + " " + s.m, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · " + esc(s.cfg) + (s.atmos ? " · Atmos" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.m) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (room >= 300 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
-          "<span>Bar " + money(s.price) + (inBox.length ? " with " + inBox.join(" and ") + " in the box" : "") + (!s.subIn && s.sub ? " · sub +" + money(s.sub.price) : "") + (!s.rearsIn && s.rears ? " · rears +" + money(s.rears.price) : "") + "</span>" +
+          "<span class='coach'>SKU " + esc(s.sku || "not on file") + "</span><span>Bar " + money(s.price) + (inBox.length ? " with " + inBox.join(" and ") + " in the box" : "") + (!s.subIn && s.sub ? " · sub +" + money(s.sub.price) : "") + (!s.rearsIn && s.rears ? " · rears +" + money(s.rears.price) : "") + "</span>" +
           (s.tv ? "<span class='mini'><span>Pairs with</span><span>" + esc(s.tv) + "</span></span>" : "") +
           "</span></button>";
       }
       if (s.lcr) {
         const roomL = cap ? cap - s.sys : 0;
         return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.series) + "'>" +
-          (IMG ? IMG.thumb(s.brand + " " + s.lcrModel, "bar") : "") + "<span class='txt'>" +
+          (IMG ? IMG.thumb(s.brand + " " + s.lcrModel, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · 3.0 LCR passive</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (roomL >= 500 ? " · " + money(roomL) + " under" : " · fits") : "") + "</span>" +
-          "<span>Speakers " + money(s.price) + " · amp " + money(passiveOptions(s)[0].price) + " and up</span></span></button>";
+          "<span class='coach'>SKU " + esc(s.sku || "not on file") + "</span><span>Speakers " + money(s.price) + " · amp " + money(passiveOptions(s)[0].price) + " and up</span></span></button>";
       }
       const q = (window.SF_QUAL || {})[s.id];
       const dots =function (n) { let o = "<span class='dots'>"; for (let i = 1; i <= 5; i++) o += "<i class='" + (i <= n ? "on" : "") + "'></i>"; return o + "</span>"; };
       const mini = q ? "<span class='mini'><span>Detail</span>" + dots(q.detail) + "<span>Bass</span>" + dots(q.bass) + "<span>Dynamics</span>" + dots(q.dyn) + "</span>" : "";
       const room = cap ? cap - s.sys : 0;
       return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.series) + "'>" +
-        (IMG ? IMG.lead(s.id) : "") + "<span class='txt'>" +
+        (IMG ? IMG.lead(s.id) : "") + "<span class='txt'>" + why(s) +
         "<span class='tier'>" + esc(s.tier) + (s.arch ? " · in-wall / in-ceiling" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
         "<span class='sys'>System " + money(s.sys) + " · " + configString() + (cap ? (room >= 500 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
-        "<span>" + (s.frontLabels ? s.frontLabels[0] : s.arch ? "In-wall" : "Towers") + " " + money(s.tower.pair) + " pair · " + (s.frontLabels ? s.frontLabels[1] : s.arch ? "In-ceiling" : "Bookshelf") + " " + money(s.bookshelf.pair) + " pair</span>" + mini + "</span></button>";
+        [["tower", s.frontLabels ? s.frontLabels[0] : s.arch ? "In-wall" : "Towers"], ["bookshelf", s.frontLabels ? s.frontLabels[1] : s.arch ? "In-ceiling" : "Bookshelf"]].map(function (x) { const p = part(s, x[0]); return "<span>" + x[1] + " " + money(p.pair) + " pair<span class='coach'>" + skuTxt(SALES.sku(s.brand + " " + p.m)) + "</span></span>"; }).join("") + mini + "</span></button>";
     }).join("");
   }
   $("overNote").addEventListener("click", function (e) {
@@ -999,30 +1191,30 @@
       else if (state.barSub && s.sub) add("Subwoofer", s.brand, s.sub.m, 1, s.sub.price, "Brand's wireless sub; pairs in the app", "sub", { sku: s.sub.sku });
       if (s.rearsIn) add("Rear speakers", s.brand, "Wireless rears, in the box", 1, 0, "Ship with the bar", "bookshelf", { included: true, nosku: true });
       else if (state.barRears && s.rears) add("Rear speakers", s.brand, s.rears.m, 1, s.rears.price, "Brand's wireless rear pair; power outlet needed at each", "bookshelf", { sku: s.rears.sku });
-      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Sanus", s.bracket ? s.bracket.m : "Universal soundbar wall mount", 1, s.bracket ? s.bracket.price : 40, "Under the TV; confirm the TV mount leaves room", "stand", s.bracket ? { sku: s.bracket.sku } : {});
+      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Sanus", s.bracket ? s.bracket.m : "Universal Extendable Soundbar Wall Mount", 1, s.bracket ? s.bracket.price : 69.99, "Under the TV; confirm the TV mount leaves room", "stand", s.bracket ? { sku: s.bracket.sku } : { sku: "10287606" });
       return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
     }
     // passive LCR: the front three in one cabinet; the amp is its own line (rawReceiver) and the sub is priced here
     if (s.lcr) {
       add("Front left, center, right", s.brand, s.lcrModel, 1, s.price, "Passive: no amp inside, so the amp is the next line" + (s.comp ? " · " + s.comp : ""), "bar", { sku: s.sku });
       if (state.subs > 0) {
-        const pick = (state.subBrand !== "series" && subFor(state.subBrand, s.tier)) || subFor("svs", s.tier);
+        const own = subPicked(s); const pick = own ? Object.assign({ level: s.tier }, own) : (state.subBrand !== "series" && subFor(state.subBrand, s.tier)) || subFor("svs", s.tier);
         add(state.subs === 2 ? "Subwoofers (pair)" : "Subwoofer", pick.brand, pick.m, state.subs, pick.each,
-          "Not in the speaker price; " + (state.subBrand === "series" ? "SVS is the default sub for passive LCR" : "the sub brand you picked") + (pick.level !== s.tier ? "; the closest " + pick.brand + " sub to this level" : ""), "sub", { sku: pick.sku });
+          "Not in the speaker price; " + (own ? own.d : state.subBrand === "series" ? "SVS is the default sub for passive LCR" : "the sub brand you picked") + (pick.level !== s.tier ? "; the closest " + pick.brand + " sub to this level" : ""), "sub", { sku: pick.sku });
       }
       return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
     }
     // fronts
     if (s.arch) {
-      const f = state.fronts === "tower" ? s.tower : s.bookshelf;
-      add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || (state.fronts === "tower" && !s.frontLabels ? "In-wall, flanking the screen; installer-mounted" : "In-ceiling above the screen wall; aim the tweeters at the seats"), "arch");
-    } else if (state.fronts === "tower") add("Front left + right", s.brand, s.tower.m, 2, s.tower.pair / 2, s.towerAlt ? "Smaller room: " + s.towerAlt.m + " (" + money(s.towerAlt.pair) + " pair)" : "", "tower");
-    else add("Front left + right", s.brand, s.bookshelf.m, 2, s.bookshelf.pair / 2, s.bookshelf.note || "On the console or a shelf flanking the screen", s.frontLabels ? "tower" : "bookshelf");
+      const f = part(s, state.fronts === "tower" ? "tower" : "bookshelf");
+      add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || (state.fronts === "tower" && !s.frontLabels ? "In-wall, flanking the screen; installer-mounted" : "In-ceiling above the screen wall; aim the tweeters at the seats"), "arch", { slot: state.fronts === "tower" ? "tower" : "bookshelf" });
+    } else if (state.fronts === "tower") { const f = part(s, "tower"); add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || "", "tower", { slot: "tower" }); }
+    else { const f = part(s, "bookshelf"); add("Front left + right", s.brand, f.m, 2, f.pair / 2, f.note || "On the console or a shelf flanking the screen", s.frontLabels ? "tower" : "bookshelf", { slot: "bookshelf" }); }
     // center
-    if (state.around >= 3) add("Center", s.brand, s.center.m, 1, s.center.each, s.center.note || (s.arch ? "In-wall LCR under or above the screen; same driver as the fronts" : "Same series as the fronts so dialog matches"), s.arch ? "arch" : "center");
+    if (state.around >= 3) add("Center", s.brand, part(s, "center").m, 1, part(s, "center").each, part(s, "center").note || (s.arch ? "In-wall LCR under or above the screen; same driver as the fronts" : "Same series as the fronts so dialog matches"), s.arch ? "arch" : "center", { slot: "center" });
     // surrounds: the series' own, or the brand's in-wall / in-ceiling (a Klipsch swap when the brand has none at norrito)
     const surType = s.arch ? "arch" : surroundType();
-    let sur = s.surround || s.bookshelf, rear = s.arch ? sur : s.bookshelf, surBrand = s.brand, surKind = s.arch ? "arch" : "bookshelf";
+    let sur = s.arch ? part(s, "sur") : s.surround || s.bookshelf, rear = s.arch ? sur : s.bookshelf, surBrand = s.brand, surKind = s.arch ? "arch" : "bookshelf";
     let sideNote = s.arch ? "In-ceiling or in-wall beside the seats" : (s.surround ? "Dedicated surround model" : "Bookshelf beside the seats, on wall brackets or a shelf");
     let rearNote = s.arch ? "In-ceiling behind the seats" : "Bookshelf behind the seats";
     if (surType === "inwall" || surType === "inceiling") {
@@ -1035,25 +1227,27 @@
       rearNote = where + " behind the seats" + (own && own.note ? "" : extra);
     }
     if (surType === "series" && !s.arch && s.surround && s.surround.note) sideNote += "; " + s.surround.note;
-    if (state.around >= 5) add("Surrounds (sides)", surBrand, sur.m, 2, sur.pair / 2, sideNote, surKind);
+    if (state.around >= 5) add("Surrounds (sides)", surBrand, sur.m, 2, sur.pair / 2, sideNote, surKind, s.arch ? { slot: "sur" } : {});
     if (state.around >= 7) add("Surrounds (rear)", surBrand, rear.m, 2, rear.pair / 2, rearNote, surKind);
     if (state.around >= 9) add("Surrounds (front wide)", surBrand, sur.m, 2, sur.pair / 2, "Front wides between the front speakers and the sides; the same speaker as the surrounds", surKind);
     // heights
     if (state.heights > 0) {
       const useCeil = state.heightType === "inceiling" || !s.height;
-      const h = useCeil ? (s.inceiling || INCEIL_FALLBACK) : s.height;
+      const h = useCeil ? (s.inceiling ? part(s, "h") : INCEIL_FALLBACK) : s.height;
       const hb = useCeil && !s.inceiling ? INCEIL_FALLBACK.brand : s.brand;
       const roleName = state.heights === 4 ? "Heights (front + rear pairs)" : "Heights (front pair)";
-      const note = useCeil ? ("In-ceiling, installer-mounted" + (s.inceiling ? (s.inceiling.note ? "; " + s.inceiling.note : "") : "; " + INCEIL_FALLBACK.note)) : ((s.height.kind === "module" ? "Atmos modules that sit on the fronts" + (state.heights === 4 ? " and surrounds" : "") : "Height speakers, wall-mounted") + (s.height.note ? "; " + s.height.note : ""));
-      add(roleName, hb, h.m, state.heights, h.pair / 2, note, useCeil ? "arch" : "module");
+      const note = useCeil ? ("In-ceiling, installer-mounted" + (s.inceiling ? (h.note ? "; " + h.note : "") : "; " + INCEIL_FALLBACK.note)) : ((s.height.kind === "module" ? "Atmos modules that sit on the fronts" + (state.heights === 4 ? " and surrounds" : "") : "Height speakers, wall-mounted") + (s.height.note ? "; " + s.height.note : ""));
+      add(roleName, hb, h.m, state.heights, h.pair / 2, note, useCeil ? "arch" : "module", useCeil && s.inceiling ? { slot: "h" } : {});
     }
     // subs
     if (state.subs > 0) {
       const role = state.subs === 2 ? "Subwoofers (pair)" : "Subwoofer";
       const chosen = state.subBrand !== "series" ? subFor(state.subBrand, s.tier) : null;
-      if (chosen) add(role, chosen.brand, chosen.m, state.subs, chosen.each, "Instead of the series sub, " + (s.sub.brand || s.brand) + " " + s.sub.m + " (" + money(s.sub.each) + ")" + (chosen.level !== s.tier ? "; " + chosen.brand + "'s " + chosen.level + "-level sub, the closest it makes" : "") + (chosen.note ? "; " + chosen.note : ""), "sub", { sku: chosen.sku });
+      const own = subPicked(s);
+      if (own) add(role, own.brand, own.m, state.subs, own.each, own.d, "sub", { sku: own.sku });
+      else if (chosen) add(role, chosen.brand, chosen.m, state.subs, chosen.each, "Instead of the series sub, " + (s.sub.brand || s.brand) + " " + s.sub.m + " (" + money(s.sub.each) + ")" + (chosen.level !== s.tier ? "; " + chosen.brand + "'s " + chosen.level + "-level sub, the closest it makes" : "") + (chosen.note ? "; " + chosen.note : ""), "sub", { sku: chosen.sku });
       else add(role, s.sub.brand || s.brand, s.sub.m, state.subs, s.sub.each,
-        (s.subAlt ? "Series alternative: " + s.subAlt.m + " (" + money(s.subAlt.each) + (s.subAlt.note ? "; " + s.subAlt.note : "") + "). " : "") + "Or tap a brand above: " + subAlts(s.tier).map(function (p) { return p.brand + " " + p.m + " (" + money(p.each) + ")"; }).join(", "), "sub");
+        s.sub.note || "The app's match for this family; every other sub is in the list below", "sub", { sku: s.sub.sku });
     }
     return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
   }
@@ -1332,7 +1526,7 @@
   }
   // One pick row: the unit, its verdict for these speakers, its power figures, the channels it leaves spare for more speakers, its whole-system
   // total with a budget on, and the pick button.
-  function pickRowHtml(x, rc, cap) {
+  function pickRowHtml(x, rc, cap, why) {
     const a = x.c.a; const key = a.brand + " " + a.m; const short = a.short || a.m.replace(/ \d+\.\d-ch.*$/, "");
     const on = !!rc && rc.brand + " " + rc.model === key; const picked = on && !!rc.picked;
     const p = x.p; const f1 = function (v) { return String(Math.round(v * 10) / 10); };
@@ -1341,12 +1535,33 @@
     const spare = x.spare ? "room for " + x.spare + " more speaker" + (x.spare > 1 ? "s" : "") : "";
     const meta = [verdict, esc(power), esc(spare), cap > 0 ? "system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "", picked ? "your pick" : on ? "in use" : ""].filter(Boolean).join(" · ");
     const act = "<button type='button' class='btn' data-pick='" + esc(key) + "'>" + (picked ? "Unpick" : x.fits ? "Pick" : "Pick over budget") + "</button>";
-    return "<div class='pickrow" + (on ? " on" : "") + "'><div><div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small'>" + meta + "</div></div>" +
+    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small coach'>" + skuTxt(unitSkus(a)).slice(3) + "</div><div class='muted small'>" + meta + "</div></div>" +
       "<div class='price'>" + money(a.price) + "</div>" + act + "</div>";
   }
   // The picker: a brand filter, then one group per tier rating, cheapest first. With a budget on, the units that fit come first; the rest of the tier
   // follows, flagged with the amount over. Those can be picked too: the build then shows the whole-system amount over the budget.
+  // The receiver short list: the one in use, the cheapest clean match, the cheapest clean match with channels to spare, and the cheapest clean match a level up.
+  // Clean = "Good match". Over-budget units are left to the full list, unless nothing fits.
+  function shortAvr(choices, rc) {
+    if (choices.length <= 4) return null;
+    const out = []; const add = function (x, why) { if (!x) return; const hit = out.find(function (y) { return y.x === x; }); if (hit) hit.why.push(why); else out.push({ x: x, why: [why] }); };
+    const inUse = rc && choices.find(function (x) { return x.c.a.brand + " " + x.c.a.m === rc.brand + " " + rc.model; });
+    add(inUse, rc && rc.picked ? "Your pick" : "Auto pick");
+    const price = function (a, b) { return a.c.a.price - b.c.a.price; };
+    let pool = choices.filter(function (x) { return x.fits && x.v.kind === "good"; });
+    if (!pool.length) pool = choices.filter(function (x) { return x.v.kind === "good"; });
+    pool.sort(price);
+    add(pool[0], "Lowest price, clean match");
+    add(choices.filter(function (x) { return x.v.kind === "soft" && x.p.ratio >= 2 && !x.p.low && x.fits && (!pool[0] || x.c.a.price < pool[0].c.a.price); }).sort(price)[0], "Lowest price, with a caveat");
+    add(pool.find(function (x) { return x.spare >= 2; }), "Room to add speakers");
+    const lvl = inUse ? TIER_ORDER.indexOf(inUse.c.lvl) : -1;
+    add(pool.find(function (x) { return TIER_ORDER.indexOf(x.c.lvl) > lvl; }), "Step up");
+    return out;
+  }
   function tierListHtml(choices, rc, cap) {
+    const short = shortAvr(choices, rc);
+    const toggle = short ? "<button type='button' class='btn seeall' id='avrAll'>" + (ui.allAvr ? "Back to the short list" : "See all " + choices.length + " receivers and amps") + "</button>" : "";
+    if (short && !ui.allAvr) return "<p class='eyebrow'>Short list</p>" + short.map(function (y) { return pickRowHtml(y.x, rc, cap, y.why.join(" · ")); }).join("") + toggle;
     const brands = [];
     choices.forEach(function (x) { if (brands.indexOf(x.c.a.brand) < 0) brands.push(x.c.a.brand); });
     brands.sort();
@@ -1365,7 +1580,7 @@
       const overRows = over.length ? "<p class='muted small'>Over " + money(cap) + ": these still work with your speakers. Picking one takes the whole system over the budget by the amount shown.</p>" + over.map(function (x) { return pickRowHtml(x, rc, cap); }).join("") : "";
       return "<div class='tier'><div class='tier-h'><b>" + esc(label) + "</b><span class='muted small'>" + count + "</span></div>" + rows + overRows + "</div>";
     }).join("");
-    return "<p class='eyebrow'>Pick one" + (cap > 0 ? " · fits " + money(cap) : "") + "</p>" + brandChips + groups;
+    return "<p class='eyebrow'>Every receiver and amp</p>" + toggle + brandChips + groups;
   }
   // Budget on Auto: the strongest unit that still fits once the speakers and the cables that suit it are paid for.
   // If nothing fits, the least expensive floor unit, flagged over budget.
@@ -1439,9 +1654,21 @@
   }
 
   // A package line carries its own SKU: the name lookup would match the amp inside its name (the WiiM Amp) and send the link to the amp.
+  // " · SKU 1234567" for an option in a list; "no SKU on file" when there is none.
+  function skuTxt(k) { return k ? " · SKU " + esc(k) : " · no SKU on file"; }
+  // Every box in a unit with its own SKU: a processor-and-amps combo prints one per box, with the count.
+  function unitSkus(a) {
+    if (!a.parts || !a.parts.length) return a.sku || SALES.sku(a.brand + " " + a.m) || null;
+    const one = function (n) { return PART_SKU[n] || SALES.sku(n + " ") || null; };
+    const counts = {}, order = []; boxesFor(a).forEach(function (b) { if (!counts[b.name]) { counts[b.name] = 0; order.push(b.name); } counts[b.name]++; });
+    const list = a.m.indexOf(" + ") >= 0 ? [SALES.sku(a.brand + " " + a.m.split(" + ")[0]) || "?"] : [];
+    order.forEach(function (n) { list.push((one(n) || "?") + (counts[n] > 1 ? " ×" + counts[n] : "")); });
+    return list.join(" + ");
+  }
   function lineSku(l) { if (l.keyed) return l.sku || null; if (l.nosku) return null; if (l.bundle) return l.sku || null; return SALES.sku(l.brand + " " + l.model) || l.sku || null; }
   function skuHtml(l) {
     if (l.nosku || l.keyed) return "";
+    if (l.unit && l.unit.parts && l.unit.parts.length) return "<span class='sku coach'>SKU " + esc(unitSkus(l.unit)) + "</span>";
     const key = l.brand + " " + l.model;
     const k = lineSku(l);
     return "<span class='sku coach'>" + (k ? "SKU " + esc(k) : "no SKU on file") + " <button type='button' data-skukey='" + esc(key) + "'>" + (k ? "edit" : "add") + "</button></span>";
@@ -1528,7 +1755,7 @@
   // A swap form whose slot has left the screen closes, so it does not reopen unasked on a later build of that slot.
   function swapLinesHtml(r) {
     if (ui.swapOpen && !r.lines.some(function (l) { return l.swapKey === ui.swapOpen; })) { ui.swapOpen = ""; ui.swapDraft = null; ui.swapErr = ""; }
-    return r.lines.map(function (l) { return lineHtml(l) + swapHtml(l); }).join("");
+    return r.lines.map(function (l) { return lineHtml(l) + (isBar() || r.bundle ? "" : partPickHtml(l)) + subPickHtml(l) + swapHtml(l); }).join("");
   }
   function saveSwap(key, sub) {
     const d = ui.swapDraft || {};
@@ -1593,7 +1820,7 @@
   const AQ_HDMI = { brand: "AudioQuest", model: "Forest 48 in-wall HDMI cable, 4.9 ft", each: 129.95, sku: "6428720" };
   const AQ_SUB = { brand: "AudioQuest", model: "Black Lab RCA subwoofer cable, 26.2 ft", each: 119.95, sku: "2877518" };
   const ACC_KIT = {
-    value: { hdmi: { brand: "Rocketfish", model: "Ultra High Speed HDMI 2.1 cable, 6 ft", each: 25 }, sub: { brand: "Rocketfish", model: "Subwoofer RCA cable, 25 ft", each: 25 }, surge: true },
+    value: { hdmi: { brand: "Rocketfish", model: "8K Ultra High Speed HDMI 2.1 cable, 8 ft", each: 54.99, sku: "6430950" }, sub: { brand: "Rocketfish", model: "Subwoofer cable, 12 ft", each: 22.99, sku: "9807361" }, surge: true },
     mid: { hdmi: AQ_HDMI, sub: AQ_SUB, surge: true },
     premium: { hdmi: AQ_HDMI, sub: AQ_SUB, power: { brand: "PowerQuest", model: "303 power conditioner", each: 529.95, sku: "6559369" },
       streamer: { brand: "WiiM", model: "Pro Plus streamer", each: 249, sku: "6685646", defOn: false },
@@ -1637,8 +1864,8 @@
   const AQ_FIREBIRD_7 = { brand: "AudioQuest", model: "FireBird 48 HDMI cable, 7.4 ft", each: 2450, sku: "6428771" };
   // The cable choices in price order, which is the order the picker lists them.
   const HDMI_OPTS = [ACC_KIT.value.hdmi, AQ_PEARL_2, AQ_PEARL, AQ_PEARL_7, AQ_PEARL_9, AQ_FOREST_2, AQ_HDMI, AQ_CINNAMON_2, AQ_FOREST_9, AQ_CINNAMON, AQ_CINNAMON_7, AQ_PEARL_16, AQ_CINNAMON_9, AQ_CARBON_2, AQ_CARBON, AQ_FOREST_16, AQ_CARBON_7, AQ_CINNAMON_16, AQ_VODKA_2, AQ_VODKA, AQ_VODKA_7, AQ_VODKA_9, AQ_THUNDERBIRD_2, AQ_THUNDERBIRD_4, AQ_THUNDERBIRD_7, AQ_THUNDERBIRD, AQ_FIREBIRD_7, AQ_FIREBIRD, AQ_DRAGON];
-  const SURGE8 = { brand: "Rocketfish", model: "8-outlet surge protector", each: 60 };
-  const SURGE6 = { brand: "Rocketfish", model: "6-outlet surge protector", each: 40 };
+  const SURGE8 = { brand: "Rocketfish", model: "12-outlet surge protector, USB-C", each: 69.99, sku: "6670960" };
+  const SURGE6 = { brand: "Rocketfish", model: "6-outlet surge protector, USB-C", each: 39.99, sku: "6670965" };
   const PQ2 = { brand: "PowerQuest", model: "2 6-outlet surge protector", each: 279.95, sku: "6320328" };
   const POWER_RECEIVER_OPTS = [SURGE8, PQ2, ACC_KIT.premium.power, ACC_KIT.reference.power];
   const POWER_BAR_OPTS = [SURGE6, PQ2, ACC_KIT.premium.power, ACC_KIT.reference.power];
@@ -1648,7 +1875,7 @@
     const s = r.series; const kit = ACC_KIT[kitLevel(s, rc)] || ACC_KIT.value; const out = [];
     const add = function (id, role, a, qty, note, defOn) {
       const saved = state.acc[id];
-      out.push({ id: id, role: role, brand: a.brand, model: a.model, qty: qty, each: a.each, sku: a.sku || null, note: note || "", total: qty * a.each, on: saved === undefined ? defOn !== false : saved !== false,
+      out.push({ id: id, role: role, brand: a.brand, model: a.model, qty: qty, each: a.each, sku: a.sku || SALES.sku(a.brand + " " + a.model) || null, note: note || "", total: qty * a.each, on: saved === undefined ? defOn !== false : saved !== false,
         pick: id === "hdmi" ? "hdmi" : id === "subcable" ? "sub" : id === "surge" || id === "conditioner" ? "power" : null, ref: a.brand + " " + a.model });
     };
     if (s.bar) {
@@ -1672,16 +1899,17 @@
     const longest = Math.max(20, state.around >= 3 ? 10 : 0, state.around >= 5 ? 40 : 0, state.around >= 7 ? 50 : 0, state.around >= 9 ? 40 : 0, hRun);
     const demand = !!demanding(s) || !!s.lcr;
     const thick = arch || (demand && longest > 25) || longest > 50;
-    const spools = Math.ceil(ft / 100);
-    const wire = thick ? { m: "14 AWG CL2/CL3 in-wall speaker wire, 100 ft", each: 60 } : { m: "16 AWG speaker wire, 100 ft", each: 40 };
-    add("wire", "Speaker wire", { brand: "Rocketfish", model: wire.m, each: wire.each }, spools, "about " + ft + " ft of runs, longest " + longest + " ft" + (arch ? "; in-wall rated where it goes inside a wall or ceiling" : thick ? (demand ? "; 14 gauge for a 4-ohm load" : "; 14 gauge for runs over 50 ft") : ""));
+    const heavyWire = (demand && longest > 25) || longest > 50; // 14 gauge; otherwise an in-wall job takes the CL2-rated 16 gauge
+    const wire = heavyWire ? { m: "14 AWG CL2/CL3 in-wall speaker wire, 100 ft", each: 60, ft: 100, brand: "Any brand" } : arch ? { m: "16 AWG flat CL2 in-wall speaker wire, 50 ft", each: 49.99, sku: "6401930", ft: 50 } : { m: "16 AWG speaker wire, 100 ft", each: 49.99, sku: "6404078", ft: 100 };
+    const spools = Math.ceil(ft / wire.ft);
+    add("wire", "Speaker wire", { brand: wire.brand || "Rocketfish", model: wire.m, each: wire.each, sku: wire.sku }, spools, "about " + ft + " ft of runs, longest " + longest + " ft" + (!heavyWire && arch ? "; in-wall rated where it goes inside a wall or ceiling" : heavyWire ? (demand ? "; 14 gauge for a 4-ohm load" : "; 14 gauge for runs over 50 ft") : ""));
     if (state.subs > 0) add("subcable", "Subwoofer cable", accPicked("sub", kit.sub, SUB_OPTS), state.subs, state.subs === 2 ? "one per sub" : "");
     // A package's amp stands in for the receiver, so rc is null for it. A WiiM in a package takes one ARC cable, the same as a WiiM receiver line.
     const pkgAmp = rc ? null : ampInBundle(s); const wiimAmp = !!(rc && rc.wiim) || !!(pkgAmp && pkgAmp.brand === "WiiM");
     const hdmiQty = (rc && rc.sonos) || wiimAmp ? 1 : 2;
     add("hdmi", "HDMI", accPicked("hdmi", kit.hdmi, HDMI_OPTS), hdmiQty, rc && rc.sonos ? "TV eARC to the Amp" : wiimAmp ? "TV HDMI ARC to the WiiM; sources stay on the TV" : "TV eARC to receiver, plus the main source; 48 Gbps for 4K120 and 8K");
     const ch = channels(s);
-    add("banana", "Connectors", { brand: "Rocketfish", model: "Banana plugs, 12-pack", each: 25 }, Math.ceil(ch / 3), "4 per channel, " + ch + " channels");
+    add("banana", "Connectors", { brand: "Rocketfish", model: "Banana plugs, 4-pack", each: 14.99, sku: "6404970" }, ch, "one pack per channel, both ends of the wire");
     // Power follows the receiver's draw: a separates or 11-channel-plus receiver is heavy and steps up one conditioner.
     const heavy = !!rc && !rc.sonos && !rc.wiim && (!!rc.separates || (rc.key || 0) >= 11);
     const kl = kitLevel(s, rc);
@@ -1696,9 +1924,9 @@
   // One cable or power line. A line with a pick shows every option as a select, each with the whole system's total (and the amount over, if any).
   function accHtml(a, opts) {
     const pick = a.pick && opts && opts.length ? "<label class='accpick'><span class='muted small'>Pick</span><select data-accpick='" + a.pick + "' aria-label='" + esc(a.role) + " choice'>" +
-      opts.map(function (x) { return "<option value='" + esc(accKey(x.o)) + "'" + (accKey(x.o) === a.ref ? " selected" : "") + ">" + esc(x.o.brand + " " + x.o.model + " · " + money(x.o.each)) + (budgetCap() > 0 ? " · system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "") + "</option>"; }).join("") + "</select></label>" : "";
+      opts.map(function (x) { return "<option value='" + esc(accKey(x.o)) + "'" + (accKey(x.o) === a.ref ? " selected" : "") + ">" + esc(x.o.brand + " " + x.o.model + " · " + money(x.o.each)) + skuTxt(x.o.sku) + (budgetCap() > 0 ? " · system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "") + "</option>"; }).join("") + "</select></label>" : "";
     return "<div class='aline" + (a.on ? "" : " off") + "'><input type='checkbox' data-acc='" + a.id + "'" + (a.on ? " checked" : "") + " aria-label='Include " + esc(a.model) + "'>" +
-      "<div><div class='role'>" + esc(a.role) + "</div><div class='model'>" + esc(a.brand + " " + a.model) + "</div><div class='qty'>" + a.qty + " × " + money(a.each) + (a.note ? " · " + esc(a.note) : "") + (a.sku ? " · <a href='https://www.bestbuy.com/site/" + a.sku + ".p' target='_blank' rel='noopener'>SKU " + esc(a.sku) + "</a>" : "") + "</div>" + pick + "</div>" +
+      "<div><div class='role'>" + esc(a.role) + "</div><div class='model'>" + esc(a.brand + " " + a.model) + "</div><div class='qty'>" + a.qty + " × " + money(a.each) + (a.note ? " · " + esc(a.note) : "") + (a.sku ? " · <a href='https://www.bestbuy.com/site/" + a.sku + ".p' target='_blank' rel='noopener'>SKU " + esc(a.sku) + "</a>" : " · " + skuHtml(a)) + "</div>" + pick + "</div>" +
       "<div class='price'>" + money(a.total) + "</div></div>";
   }
   $("accLines").addEventListener("change", function (e) {
@@ -1714,6 +1942,8 @@
     if (state.max > 0 && String($("budgetMax").value) !== String(state.max)) $("budgetMax").value = state.max;
     $("kindChips").querySelector("[data-v='bar']").disabled = !BARS.length;
     const bar = isBar();
+    applyLoads();
+    if (ui.arrived) { ui.arrived = false; reseatFamily(); } // from the Finder: a family left over from the last customer moves when it is over this budget
     $("sizeSec").hidden = bar; $("barSec").hidden = !bar; $("formCtl").hidden = bar; $("avrCard").hidden = bar;
     renderSeries();
     if (bar) { renderBar(); persist(); return; }
@@ -1743,6 +1973,8 @@
     if (archMode) state.heightType = "inceiling";
     else if (icChip.hidden && state.heightType === "inceiling" && s.height) state.heightType = "series";
     syncHeightType();
+    $("sizeMore").hidden = $("heightTypeCtl").hidden && $("subBrandCtl").hidden;
+    $("sizeMoreNow").textContent = "· " + [$("heightTypeCtl").hidden ? "" : $("heightTypeChips").querySelector("[aria-pressed='true']"), $("subBrandCtl").hidden ? "" : $("subBrandChips").querySelector("[aria-pressed='true']")].filter(Boolean).map(function (b) { return b.textContent; }).join(", ");
     if (state.bundle && !bundlesFor(s).some(function (b) { return b.id === state.bundle; })) state.bundle = "";
     const base = build(); const r = asShown(base);
     if (lcr) $("bundleCard").hidden = true; else renderBundles(s, base);
@@ -1804,7 +2036,7 @@
     $("sumAvrLabel").textContent = rc ? (rc.sonos ? "Sonos Amp" + (rc.qty > 1 ? "s (" + rc.qty + ")" : "") : rc.brand + " " + rc.short) : ampIn ? ampIn.brand + " " + ampIn.m : "Receiver";
     $("sumAvr").textContent = rc ? money(rc.total) : ampIn ? "In the package" : "Customer's own";
     $("sumAcc").textContent = money(accSum);
-    $("sumTotal").textContent = money(grand);
+    $("sumTotal").textContent = money(grand); $("barTotal").textContent = money(grand);
     $("sumFin").innerHTML = SALES.monthlyHtml(grand) || "<p class='muted small'>No financing promo covers " + money(grand) + ". Check the promo table in Settings.</p>";
     const ik = installKind();
     $("sumInst").textContent = SALES.installText(ik);
@@ -1851,7 +2083,7 @@
     $("sumAvrLabel").textContent = "Receiver";
     $("sumAvr").textContent = "Not needed";
     $("sumAcc").textContent = money(accSum);
-    $("sumTotal").textContent = money(grand);
+    $("sumTotal").textContent = money(grand); $("barTotal").textContent = money(grand);
     $("sumFin").innerHTML = SALES.monthlyHtml(grand) || "<p class='muted small'>No financing promo covers " + money(grand) + ". Check the promo table in Settings.</p>";
     $("sumInst").textContent = SALES.installText("bar");
     $("instKind").textContent = "· " + SALES.installBand("bar").label;
@@ -1909,7 +2141,7 @@
   if (CMP && (!CMP.a || typeof CMP.a !== "object")) CMP = null;
   function saveCmp() { try { if (CMP) localStorage.setItem(CMP_KEY, JSON.stringify(CMP)); else localStorage.removeItem(CMP_KEY); } catch (e) {} }
   function snapshot() { return JSON.parse(JSON.stringify(state)); }
-  function applyState(snap) { Object.assign(state, JSON.parse(JSON.stringify(snap))); }
+  function applyState(snap) { Object.assign(state, { parts: {} }, JSON.parse(JSON.stringify(snap))); applyLoads(); }
   function withState(snap, fn) { const keep = snapshot(); applyState(snap); try { return fn(); } finally { applyState(keep); } }
   function summarize() {
     const s = currentSeries(); const base = build(s); const r = asShown(base); const rc = receiver(); const acc = accessories(base, rc); const accSum = accTotal(acc);
@@ -2029,7 +2261,7 @@
     } else { const ai = s.bar ? null : ampInBundle(s); out.push(s.bar ? "RECEIVER: none needed; the bar is the amplifier (TV connects over HDMI eARC)" : ai ? "RECEIVER: " + ai.brand + " " + ai.m + " — included in the package above" : "RECEIVER: customer's own"); }
     powerNotes(s, rc, r.lines, ampInBundle(s)).forEach(function (w) { out.push("  NOTE: " + plainNote(w.html)); });
     out.push("", "CABLES AND ACCESSORIES");
-    acc.forEach(function (a) { out.push("  " + a.role + ": " + a.model + " — " + a.qty + " × " + money(a.each) + " = " + money(a.total)); });
+    acc.forEach(function (a) { out.push("  " + a.role + ": " + a.brand + " " + a.model + (a.sku ? " [SKU " + a.sku + "]" : "") + " — " + a.qty + " × " + money(a.each) + " = " + money(a.total)); });
     out.push("  Accessories subtotal: " + money(accSum));
     out.push("", "SYSTEM TOTAL: " + money(grand));
     const p = SALES.plan(grand);
@@ -2045,14 +2277,14 @@
     const all = r.lines.concat(rc ? [rc] : []);
     const out = ["SKUs · " + r.series.brand + " " + r.series.series + " · " + configString()];
     const missing = [];
-    all.forEach(function (l) { if (l.nosku) return; const k = lineSku(l); if (k) out.push(k + "  × " + l.qty + "  " + l.brand + " " + l.model); else missing.push(l.brand + " " + l.model); });
+    all.forEach(function (l) { if (l.nosku) return; if (l.unit && l.unit.parts && l.unit.parts.length) { unitLines(r.series, l).forEach(function (x) { out.push(x); }); return; } const k = lineSku(l); if (k) out.push(k + "  × " + l.qty + "  " + l.brand + " " + l.model); else missing.push(l.brand + " " + l.model); });
     if (missing.length) out.push("", "No SKU on file (add it on the line): " + missing.join("; "));
-    out.push("", "Cables: " + accessories(r, rc).filter(function (a) { return a.on; }).map(function (a) { return a.qty + " × " + a.brand + " " + a.model; }).join("; "));
+    out.push("", "Cables: " + accessories(r, rc).filter(function (a) { return a.on; }).map(function (a) { return "\n" + (a.sku || "no SKU") + "  × " + a.qty + "  " + a.brand + " " + a.model; }).join(""));
     return out.join("\n");
   }
   // Scope of work in the Custom SOW Fill Out format: Room Name, Equipment, Scope, Watch, Listen, Disclaimers. Room Control only when there is automation.
   // Part SKUs for the amplifier boxes in a combo, only where on file (norrito, checked). Any other box prints "no SKU on file".
-  const PART_SKU = { "Rotel RMB-1587 MKII": "6571770", "Rotel RMB-1585 MKII": "6571702", "Rotel RMB-1555": "5708426", "Rotel RB-1552 MKII": "5708743", "Marantz AMP 10": "6522067", "Arcam AVA15": "6679268" };
+  const PART_SKU = { "Rotel RMB-1587 MKII": "6571770", "Rotel RMB-1585 MKII": "6571702", "Rotel RMB-1555": "5708426", "Rotel RB-1590": "5708756", "Rotel RB-1552 MKII": "5708743", "Marantz AMP 10": "6522067", "Arcam AVA15": "6679268" };
   // The SOW lines for a separates unit: the processor, then each amplifier box with its quantity, so every box in a combo is ordered.
   function unitLines(s, rc) {
     const whole = rc.brand + " " + rc.model;
@@ -2075,7 +2307,7 @@
     const out = ["ROOM NAME", b(room), "", "EQUIPMENT"];
     r.lines.forEach(function (l) { const k = lineSku(l); out.push(b((l.included ? "" : l.qty + " × ") + l.brand + " " + l.model + (k ? " (SKU " + k + ")" : "") + " — " + l.role.replace(/ · .*$/, "").toLowerCase())); });
     if (s.bar) {
-      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
       out.push("", "SCOPE");
       out.push(b(state.barMount === "wall" ? "Wall-mount the soundbar centered under the display; confirm clearance below the TV mount and route power behind the wall where code allows" : "Place the soundbar centered on the console under the display; confirm it does not block the TV's IR window"));
       if (barHasSub(s)) out.push(b("Place the wireless subwoofer on the front wall near an outlet; pair it to the bar and confirm the link"));
@@ -2098,7 +2330,7 @@
     }
     if (s.lcr) {
       if (rc) out.push(b(rc.qty + " × " + rc.brand + " " + rc.model + (SALES.sku(rc.brand + " " + rc.model) ? " (SKU " + SALES.sku(rc.brand + " " + rc.model) + ")" : "") + " — amp for the passive front three"));
-      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
       out.push("", "SCOPE");
       out.push(b("Mount the three speakers as one left, center and right array below or above the display, tweeters at ear height, aimed toward the main seat"));
       if (state.subs > 0) out.push(b("Place " + (state.subs === 2 ? "two subwoofers" : "the subwoofer") + " in a front corner; sub crawl for the best spot; crossover at 80 Hz"));
@@ -2118,7 +2350,7 @@
       return out.join("\n");
     }
     if (rc) unitLines(s, rc).forEach(function (l) { out.push(b(l)); }); else if (ampInBundle(s)) out.push(b("1 × " + ampInBundle(s).brand + " " + ampInBundle(s).m + " — amplifier, included in the package above")); else out.push(b("Receiver: customer's existing unit (confirm channel count and its rating for the speakers' load)"));
-    acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+    acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
     out.push("", "SCOPE");
     if (s.arch) {
       out.push(b(state.fronts === "tower" ? "Cut in and mount L/R in-wall speakers flanking the display at ear height; aim toward main seat" : "Cut in L/R in-ceiling speakers above the display wall; aim pivoting drivers toward main seat"));

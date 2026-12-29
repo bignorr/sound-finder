@@ -21,6 +21,7 @@
 <script src="theme.js"></script>
 <script src="images.js"></script>
 <script src="bars.js"></script>
+<script src="arch.js"></script>
 <script src="sales.js"></script>
 <style>
 .tbl { display: flex; flex-direction: column; }
@@ -40,7 +41,9 @@
 .use span { font-size: 14px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; }
 .jump a { font-size: 14px; font-weight: 600; color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
-.sec h3 { scroll-margin-top: 16px; }
+.sec { padding-block: 0; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.sec + .sec details.more { border-top: none; }
+.secbody { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 24px; }
 </style>
 </head>
 <body>
@@ -235,211 +238,18 @@
   function bby(q, id) { return "https://www.bestbuy.com/site/searchpage.jsp?st=" + encodeURIComponent((BRAND[id] || "Sonance") + " " + q); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
   // [model, description, price, comp/notes]. Every row is sold and shipped by norrito; marketplace, discontinued and not-carried models are not listed.
-  const T = {
-    "klipsch-t": [
-      ["CDT-5650-C II", "6.5 in 2-way in-ceiling, each. Pivoting Cerametallic woofer and swiveling Tractrix horn tweeter: aim it at the seats. The Klipsch pick for heights and surrounds.", "$160.99 each", "norrito; comp $429.99; has shown $169.99"],
-      ["CDT-5800-C II", "8 in 2-way in-ceiling, each. More bass for a big room or main ceiling channels; white or black grille.", "$199.99 each", "norrito; comp $489.99"],
-      ["R-5502-W II", "Dual 5.25 in 2-way in-wall LCR, each. Mounts horizontal or vertical: left, center or right. The in-wall front stage for a Reference build.", "$219.99 each", "norrito; comp $489"],
-    ],
-    "polk-t": [
-      ["265-RT", "Dual 6.5 in 3-way in-wall, each. Vanishing Series: thin paintable bezel, Power Port bass. Left, right or (horizontal) center.", "$223.99 each", "norrito"],
-      ["265-LS", "6.5 in 3-way in-wall, each. The step-up in-wall with better drivers; a front stage to match Reserve.", "$379 each", "norrito"],
-      ["70-RT", "7 in 3-way in-ceiling, each. The Polk ceiling speaker for heights and surrounds; angled midrange and tweeter.", "$199 each", "norrito"],
-      ["90-RT", "9 in 3-way in-ceiling, each. Big rooms and main ceiling channels.", "$299 each", "norrito"],
-      ["RC6s", "6.5 in single-stereo in-ceiling, each. One speaker, both channels, for a hallway or bath. 4.5 stars.", "$149 list", "norrito; price shows in cart"],
-    ],
-    "kef-t": [
-      ["Ci160QR", "6.5 in Uni-Q round in-ceiling, each. The Q Series in the ceiling; one-point imaging off-axis.", "$499.99 each", "norrito"],
-      ["Ci160QS", "6.5 in Uni-Q square, in-wall or in-ceiling, each.", "$499.99 each", "norrito"],
-      ["Ci200QR", "8 in Uni-Q round in-ceiling, each. More bass for main channels.", "$599.99 each", "norrito"],
-      ["Ci160QL", "6.5 in Uni-Q rectangular in-wall, each. The Q Series in the wall.", "$499.99 each", "norrito"],
-      ["Ci4100QL-THX", "Quad 4 in woofers + Uni-Q in-wall LCR, THX Ultra. The in-wall front stage for R Series.", "$699.99 each", "norrito"],
-      ["Ci160RR-THX", "6.5 in Uni-Q reference in-ceiling, THX, each.", "$999.99 each", "norrito"],
-      ["Ci200RR-THX", "8 in Uni-Q reference in-ceiling, THX, each.", "$1,199.99 each", "norrito"],
-      ["Ci200RS-THX", "8 in Uni-Q reference square (in-wall), THX, each.", "$1,199.99 each", "norrito"],
-      ["Ci3160RLM-THX", "Three 6.5 in + Uni-Q in-wall, THX. Reference-grade hidden fronts.", "$2,299.99 each", "norrito"],
-      ["Ci5160RLM-THX", "Five 6.5 in + Uni-Q in-wall flagship, THX.", "$3,299.99 each", "norrito"],
-      ["Ci3160RLB-THX", "In-wall passive subwoofer, three 6.5 in. Needs a power amp.", "$1,299.99 each", "norrito"],
-      ["Ci160ES", "6.5 in in-ceiling / in-wall, E Series, PAIR. The value KEF: $200 a speaker, and still a real KEF.", "$399.99 pair", "norrito; confirmed sold as a pair"],
-      ["Ci160.2CL / Ci160.2CS", "6.5 in in-wall, Ci-C Series, each. Rectangular (CL) or square (CS).", "$399.99 each", "norrito"],
-      ["Ci160CRds", "6.5 in dual-stereo in-ceiling (Ci-C), each. One speaker, both channels.", "$399.99 each", "norrito"],
-      ["Ci200.2CR", "8 in in-ceiling (Ci-C), each.", "$499.99 each", "norrito"],
-      ["Ci130.2CS", "5.25 in square in-wall / in-ceiling (Ci-C), each. Small rooms.", "$299.99 each", "norrito"],
-      ["Ci200QL", "8 in Uni-Q rectangular in-wall, each.", "$599.99 each", "KEF list; norrito lists it without a price"],
-      ["Ci-E Series 8 in", "8 in in-ceiling, E Series, pair. 5.0 stars.", "verify", "norrito lists it; price not on the page when pulled"],
-      ["Ci130QRfl / Ci130QSfl", "5.25 in Uni-Q flush-mount, round or square, each. Frameless, sits flush with the drywall.", "$599.99 each", "norrito"],
-      ["Ci3120QLM-THX", "Dual 4.75 in + Uni-Q in-wall, THX Select, each. The compact in-wall LCR between Ci4100QL and Ci3160RLM.", "$1,299.99 each", "norrito"],
-    ],
-    "ml-t": [
-      ["Motion CI MC6", "6.5 in in-ceiling with Folded Motion tweeter, each. Heights and surrounds that match Motion boxes.", "$499.99 each", "norrito"],
-      ["Motion CI MC6-HT", "6.5 in angled in-ceiling, each. Fires toward the seats; front or surround channels from the ceiling.", "$549.99 each", "norrito"],
-      ["Motion CI MC8", "8 in in-ceiling, each.", "$549.99 each", "norrito"],
-      ["Motion CI MC4", "4 in in-ceiling, each. Small rooms.", "$349.99 each", "norrito"],
-      ["Motion CI MW6", "6.5 in in-wall, each.", "$599.99 each", "norrito"],
-      ["Motion CI MW4LCR", "Dual 4 in in-wall LCR, each. Left, center or right.", "$599.99 each", "norrito"],
-      ["Motion XT CI XTC8", "8 in in-ceiling with the XT Folded Motion tweeter, each.", "$1,099.99 each", "norrito"],
-      ["Motion XT CI XTW6", "6.5 in in-wall, each.", "$899.99 each", "norrito"],
-      ["Motion XT CI XTW5LCR", "Dual 5.25 in in-wall LCR, each.", "$1,199.99 each", "norrito"],
-      ["Motion XT CI XTW6LCR", "Dual 6.5 in in-wall LCR, each. The big screen-wall channel.", "$1,699.99 each", "norrito"],
-      ["Installer Series IC6", "6.5 in in-ceiling, each. The budget MartinLogan ceiling.", "$249.99 each", "norrito"],
-      ["Installer Series IC8", "8 in in-ceiling, each.", "$349.99 each", "norrito"],
-      ["Installer Series IW6", "6.5 in in-wall, each.", "$279.99 each", "norrito"],
-      ["Installer Series IW5LCR", "Dual 5.25 in in-wall LCR, each.", "$399.99 each", "norrito"],
-      ["Helos 12", "Angled in-ceiling with Folded Motion tweeter, each. Ceiling fronts that aim at the seats.", "$449.99 each", "norrito; seen at $199.99"],
-      ["Helos 22", "6.5 in stereo in-ceiling, each. Dual tweeters and a dual voice coil woofer: both channels from one speaker, for a bath, hallway or kitchen.", "$549.99 each", "norrito"],
-      ["Icon 3XW", "In-wall flagship, each.", "$2,199.99 each", "norrito"],
-      ["Tribute 5XW", "In-wall flagship, each.", "$3,499.99 each", "norrito"],
-      ["Dynamo IW-S / IW-O", "Dual 8 in passive in-wall subwoofer, sealed back box (IW-S) or open back (IW-O). Needs the MP500 or MDA amp.", "$799.99 each", "MartinLogan list (IW-S); norrito lists it without a price"],
-      ["Back boxes", "C6BXR $30, C8BXR $55, C8HTBXR $65; C6HTBRK bracket $50. Add one per ceiling speaker when code or isolation calls for it.", "$30 to $65", "norrito"],
-    ],
-    "deftech-t": [
-      ["Dymension CI DC-65 PRO", "6.5 in in-ceiling, each. The standard Dymension ceiling for heights and surrounds.", "$379 each", "norrito"],
-      ["Dymension CI DC-65 PRO SI", "6.5 in single-stereo in-ceiling, each.", "$429 each", "norrito"],
-      ["Dymension CI DC-65 MAX", "6.5 in in-ceiling, step-up drivers, each.", "$479 each", "norrito"],
-      ["Dymension CI DC-80 PRO", "8 in in-ceiling, each. More bass for a big room.", "$479 each", "norrito"],
-      ["Dymension CI DC-80 MAX", "8 in in-ceiling, step-up drivers, each.", "$599 each", "norrito"],
-      ["Dymension CI DC-80 MAX SUR", "8 in in-ceiling surround, each. Dual pivoting tweeters for enveloping surround from the ceiling.", "$679 each", "norrito"],
-      ["Dymension CI DW-65 PRO", "6.5 in in-wall, each.", "$379 each", "norrito"],
-      ["Dymension CI DW-65 MAX", "6.5 in in-wall, step-up drivers, each.", "$479 each", "norrito"],
-      ["Dymension CI DW-80 PRO", "8 in in-wall, each.", "$479 each", "norrito"],
-      ["Dymension CI DW-45 MAX", "4.5 in in-wall, each. Small rooms and 6x9 cutouts.", "$429 each", "norrito"],
-      ["Dymension CI DW MAX SUR", "Dual 5.25 in bipolar in-wall surround, each. The Definitive surround trick, in the wall.", "$679 each", "norrito"],
-      ["Dymension CI LCR-525 MAX", "Dual 5.25 in in-wall LCR, each.", "$529 each", "norrito"],
-      ["Dymension CI LCR-650 MAX", "Dual 6.5 in in-wall LCR, each. The big screen-wall channel.", "$629 each", "norrito"],
-      ["DI 6.5R", "6.5 in in-ceiling round, each. The older line, still sold direct.", "$299.99 each", "norrito"],
-      ["DI 6.5LCR", "6.5 in in-wall LCR, each.", "$599.99 each", "norrito"],
-      ["Mythos LCR-65 / LCR-85", "On-wall (not in-wall) LCR speakers for a flush look beside a TV.", "$1,299 / $1,899 each", "norrito"],
-    ],
-    "bw-t": [
-      ["CI300 CCM362", "6 in 2-way in-ceiling, pair. The entry B&W ceiling.", "$550 pair", "norrito"],
-      ["CI300 CCM382", "8 in 2-way in-ceiling, pair. 4.7 stars at norrito.", "$650 pair", "Bowers & Wilkins list; norrito lists it without a price"],
-      ["CI300 in-wall", "6 in 2-way in-wall, pair.", "$600 pair", "norrito"],
-      ["CI600 CCM665", "6 in 2-way in-ceiling, pair. Entry CI600.", "$750 pair", "norrito"],
-      ["CI600 CCM664", "6 in 2-way in-ceiling, each. Aluminum tweeter; the one that matches 600 S3.", "$475 each", "norrito"],
-      ["CI600 CCM663RD", "6 in reduced-depth in-ceiling, pair. For shallow ceilings.", "$1,350 pair", "norrito"],
-      ["CI600 CCM663SR", "6 in single-stereo in-ceiling, each.", "$825 each", "norrito"],
-      ["CI600 CCM662", "6 in 3-way in-ceiling, pair. Top 6 in CI600.", "$1,650 pair", "norrito"],
-      ["CI600 CCM632", "3 in in-ceiling, pair. Tiny.", "$950 pair", "norrito"],
-      ["CI600 CCM684", "8 in in-ceiling, pair.", "$1,000 pair", "norrito"],
-      ["CI600 CCM683", "8 in in-ceiling, pair.", "$1,450 pair", "norrito"],
-      ["CI600 CCM682", "8 in 3-way in-ceiling, pair. Top CI600.", "$2,000 pair", "norrito"],
-      ["CI600 CWM664", "6 in 2-way in-wall, pair.", "$900 pair", "norrito"],
-      ["CI600 CWM652", "5 in in-wall, pair.", "$850 pair", "norrito"],
-      ["CI700 S2 CCM7.5 S2", "7 in 2-way in-ceiling, each. Carbon Dome tweeter from 700 S3.", "$1,250 each", "norrito"],
-      ["CI700 S2 CCM7.3 S2", "7 in 3-way in-ceiling, each.", "$2,550 each", "norrito"],
-      ["CI700 S2 CWM7.5 S2", "7 in 2-way in-wall, each. Fronts or center to match 700 S3.", "$1,350 each", "norrito"],
-      ["CI700 S2 CWM7.4 S2", "3-way in-wall, each.", "$1,550 each", "norrito"],
-      ["CI700 S2 CWM7.3 S2", "7 in 3-way in-wall, each. The 700-class screen-wall channel.", "$2,800 each", "norrito"],
-      ["CI800 CWM8.5D", "Reference in-wall with Diamond tweeter, each.", "$3,250 each", "norrito"],
-      ["Marine 6", "6 in outdoor-rated in-ceiling, pair. Covered patios and bathrooms.", "$1,000 pair", "norrito"],
-    ],
-    "jbl-t": [
-      ["Stage 260C", "6.5 in in-ceiling, each. Aluminum dome tweeter in an acoustic-lens waveguide; the value JBL ceiling for heights and surrounds.", "$209.95 each", "norrito"],
-      ["Stage 280C", "8 in in-ceiling, each. Big rooms and main ceiling channels.", "$309.95 each", "norrito"],
-      ["Stage 260CSA", "6.5 in angled in-ceiling, each. Fires toward the seats.", "$209.95 each", "norrito"],
-      ["Stage 280CSA", "8 in angled in-ceiling, each. Fronts or surrounds from the ceiling.", "$309.95 each", "norrito"],
-      ["Stage 260W", "6.5 in in-wall, each. In-wall surrounds for a Stage 2 build.", "$209.95 each", "norrito"],
-      ["Stage 280W", "8 in in-wall, each. Big in-wall surround or front.", "$309.95 each", "JBL list; norrito lists it without a price"],
-      ["Stage 250WL", "Dual 5.25 in in-wall LCR, each. Left, center or right under the screen.", "$349.95 each", "norrito"],
-      ["Studio 6 6IW", "6.5 in in-wall with compression tweeter, each. The Synthesis cinema tweeter, in the wall; the step up from Stage.", "$609.95 each", "norrito"],
-      ["Studio 6 8IW", "8 in in-wall with compression tweeter, each.", "$719.95 each", "norrito"],
-      ["Studio 6 66LCR", "Dual 6.5 in in-wall LCR with compression tweeter, each.", "$769.95 each", "norrito"],
-      ["Studio 6 88LCR", "Dual 8 in in-wall LCR, each. 5.0 stars.", "$879.95 each", "norrito"],
-      ["Studio 6 Theater", "Quad 5.25 in in-wall, each. The reference screen-wall channel; handled by norrito's luxury support team.", "$1,429.95 each", "norrito"],
-      ["Conceal C86", "8 in invisible in-wall, plastered over. JBL's answer to Sonance Invisible.", "$2,200 each", "norrito"],
-    ],
-    "mag-t": [
-      ["MAG6R", "6.5 in 2-way in-ceiling, pair. Best seller, 1,400+ reviews. Heights, surrounds, background rooms.", "$149 pair", "comp $749; has run $119 to $169"],
-      ["MAG8R", "8 in 2-way in-ceiling, pair. More bass for a large room or main ceiling channels.", "$249 pair", "comp $1,099; seen at $319"],
-      ["MAG5.1R", "Complete 5.1 in-ceiling system: five 6.5 in ceiling speakers plus the MS8 SUB.", "$749 system", "comp $2,499; $499 to $699 on sale days; the discounted package"],
-      ["MAG5.1 Premium", "5.1 in-wall system: three MAG6 LCR in-walls, two MAG6R SUR, MS10SUB, wireless sub kit.", "$1,199 system", "comp $4,499; seen at $1,499"],
-      ["MAG SSTVAUDIO", "Soundbar alternative: Sonos Amp, two MAG6 LCR in-walls and the behind-the-TV wall box.", "$1,299 system", "comp $2,999; the front-page Sonance offer"],
-      ["MAG6.1", "6.1-channel landscape outdoor system powered by Sonos: six satellites and a buried sub.", "$1,299 to $1,499", "comp $2,799"],
-      ["MAGO6SYSV3", "2.0 outdoor speaker system powered by Sonos (Sonos Amp included).", "$899 to $999", "comp $1,499"],
-      ["MAGROCKS2.1", "2.1 outdoor rock speaker system, charcoal granite.", "$649 to $799", "comp $1,449"],
-      ["Mag retrofit enclosures", "Medium round, for 6.5 in in-ceiling, pair. Required for some fire or sound-isolation codes.", "about $100", "open-box seen at $47.99"],
-    ],
-    "vx-t": [
-      ["VX62", "6.5 in 2-way in-wall, pair. Rectangle. The step up from Mag for a front stage.", "$550 pair", ""],
-      ["VX62 LCR", "6.5 in LCR in-wall, each. Left, center or right under the screen.", "$440 each", ""],
-      ["VX62 rectangle single", "One VX62 in-wall.", "$275 each", ""],
-      ["VX62R", "6.5 in 2-way in-ceiling, pair. Medium round.", "$550 pair", "single $275"],
-      ["VX62R SST", "6.5 in single-stereo in-ceiling, each. One speaker, both channels.", "$470 each", "norrito"],
-      ["VX62R TL", "6.5 in thin-line in-ceiling, pair. Shallow ceilings.", "$560 pair", "single $279.99; TL SST single about $535"],
-      ["VX82R", "8 in 2-way in-ceiling, each. Big rooms.", "$577.50 each", "norrito"],
-      ["VX60R", "6 in 2-way in-ceiling, pair. Entry VX round, the step between Mag and VX62R.", "$440 pair", "norrito; single $220"],
-      ["VX42", "4 in in-wall, pair. Small rooms, bathrooms, kitchens.", "$235 single", "pair packaged with UA 2-125 ARC at $1,369.99"],
-      ["VX64R", "6.5 in 2-way in-ceiling, pair. Pivoting woofer and tweeter; the step between VX62R and VX66R.", "$670 pair", "norrito"],
-      ["VX66R", "6.5 in 2-way in-ceiling, pair. Top VX 6.5: ceramic tweeter, the one for a main room.", "$965 pair", "norrito; single-stereo VX66R SST $660 each"],
-      ["VX66R TL", "6.5 in thin-line in-ceiling, pair.", "$1,045 pair", "norrito"],
-      ["VXXT6R", "6.5 in Visual Experience Extreme indoor/outdoor in-ceiling, pair. Covered patios, saunas, bathrooms.", "$1,050 pair", "Sonance dealer list; norrito lists it"],
-      ["VX80R", "8 in in-ceiling, pair.", "verify", "norrito lists it; VX82R single is $577.50"],
-    ],
-    "vp-t": [
-      ["VP62 LCR", "6.5 in 2-way in-wall LCR, each. 90 dB, 45 Hz. The in-wall front stage to spec.", "$415 each", "clearance units seen at $102.99"],
-      ["VP62 rectangle", "6.5 in in-wall, pair.", "$162.99 pair", "clearance; comp $479.98"],
-      ["VP66R", "6.5 in 2-way in-ceiling, each. Pivoting tweeter; aim it at the seats.", "$432.49 each", "open-box from $392.99"],
-      ["VP62R SST/SUR thin-line", "6.5 in single-stereo / surround in-ceiling, each. One speaker, two channels, for a hallway or a rear surround.", "$495 each", ""],
-    ],
-    "is-t": [
-      ["IS8", "8 in 2-way invisible in-wall / in-ceiling, pair. 40 Hz to 30 kHz, 86 dB. Cutout 16.1 x 24.1 in.", "$2,120 pair", "$1,060 each; open-box from $1,635.99"],
-      ["IS6", "6.5 in 2-way invisible, pair. 50 Hz to 30 kHz, 84 dB. Cutout 16.1 x 16.1 in.", "$1,515 pair", "$757.50 each"],
-      ["IS10", "10 in 2-way invisible, pair. The big invisible for a main room; demo in some stores.", "$3,025 pair", "norrito"],
-    ],
-    "out-t": [
-      ["Mariner MX52", "5.25 in 2-way outdoor surface mount, pair. IP66, white or black.", "$470 pair", "open-box from $222.99"],
-      ["Mariner MX52 SST", "5.25 in single-stereo outdoor, each. One speaker for a small patio.", "$425 each", ""],
-      ["Mariner MX56", "5.25 in outdoor, pair, with deeper bass driver.", "$580 pair", ""],
-      ["Mariner MX62", "6.5 in 2-way outdoor surface mount, pair. The main patio speaker.", "$690 pair", "open-box from $292.99"],
-      ["Mag outdoor systems", "MAG6.1 landscape, MAGO6SYSV3 2.0, MAGROCKS2.1: see the Mag table.", "$649 to $1,499", "powered by Sonos where noted"],
-    ],
-    "subs-t": [
-      ["MS10SUB", "10 in 275 W powered cabinet sub, black. The sub in every Mag system; fine on its own for a 5.1.", "$429", "comp $649.99; seen at $349.99"],
-      ["Impact i8", "8 in 200 W powered sub, wireless built in.", "$1,100", "open-box from $764.99"],
-      ["Impact i10", "10 in 300 W powered sub, wireless built in. 5.0 stars.", "$1,485", "norrito"],
-      ["Impact i12", "12 in 400 W powered sub, wireless built in.", "$1,815", "norrito"],
-      ["BPS6", "Dual 6.5 in in-wall bandpass subwoofer; passive, needs an amp. Bass with nothing on the floor.", "$1,100", "norrito; BPS6 TL thin-line $1,430"],
-      ["R12SUB", "12 in in-wall / in-ceiling passive sub with enclosure.", "$1,595", "norrito"],
-      ["VPSUB", "Visual Performance in-wall passive sub.", "$1,980", "norrito"],
-    ],
-    "bars-t": [
-      ["SB46L", "3.0-channel passive soundbar, adjustable width for 70 to 80 in TVs. Needs an AVR or amp.", "$2,420", "open-box from $2,177.99"],
-      ["SB46-75", "3.0-channel passive soundbar, fixed width for a 75 in TV.", "$2,420", "open-box from $1,863.99"],
-      ["SB46M", "3.0-channel passive soundbar, adjustable medium width for 50 to 65 in TVs, 12 drivers.", "price in cart", "norrito"],
-    ],
-    "yam-t": [
-      ["NS-IC600", "6.5 in 2-way in-ceiling, pair. 558 reviews, 4.7 stars. On clearance, so it will not last; the cheapest brand-name ceiling pair on the floor while it does.", "$153.99 pair", "norrito; clearance, was $219.95"],
-      ["NS-AW294", "Indoor/outdoor 2-way, pair.", "$219.95 pair", "confirmed"],
-    ],
-    "sonos-t": [
-      ["In-Ceiling 6 in", "6.5 in 2-way in-ceiling, pair, white. Trueplay-tuned by Sonos Amp. 4.8 stars, 45 reviews.", "$679 pair", "norrito; comp $729, seen at $589.99"],
-      ["In-Ceiling 8 in", "8 in 2-way in-ceiling, pair, white. New custom drivers: deeper bass and wider coverage for a main room.", "$1,099 pair", "norrito"],
-      ["Architectural Outdoor", "Surface-mount all-weather, pair, white or black. 23 reviews.", "$899 pair", "norrito; comp $999"],
-      ["Sonos Amp", "125 W x 2 into 8 ohms streaming amplifier; required, one per pair. HDMI ARC for TV sound.", "$699", "norrito"],
-      ["Sonos Sub (Gen 3) / Sub Mini", "Wireless subs that pair with the Amp.", "$799 / $429", "norrito"],
-    ],
-    "russ-t": [
-      ["6.5 in all-purpose in-ceiling", "Each. 0.75 in pivoting silk tweeter, polypropylene woofer, toolless install, paintable grille.", "$218 each", "confirmed; a second listing at $229"],
-      ["6.5 in enhanced-performance in-ceiling", "Each. The step-up driver set for a main room.", "$399 each", "confirmed"],
-      ["Acclaim 5 Series 5.25 in Outback Mk 2", "Indoor/outdoor/bookshelf pair, black. Patios and garages.", "price in cart", "norrito; the 6.5 in and the white versions are marketplace only"],
-    ],
-    "amps-t": [
-      ["UA 2-125", "2-channel 125 W into 8 ohms DSP amplifier, ultra-compact, SonARC app. Drives a pair of ceiling or outdoor speakers from a streamer.", "$999.99", ""],
-      ["UA 2-125 ARC", "Same amp with HDMI eARC, sub out and wireless sub kit support. Turns two in-walls into TV sound with no receiver.", "$999.99 to $1,199.99", "two listings at norrito"],
-      ["UA 2-125 ARC + VX42 package", "Amp plus a pair of 4 in in-walls: TV sound that disappears.", "$1,369.99", "comp $1,469.99"],
-      ["UA 2-125 ARC + MAG6R package", "Amp plus a pair of MAG6R in-ceilings.", "$1,048.99", "comp $1,748.99"],
-      ["UA 2-125 ARC + 3-item package", "Amp with two $868.50 speakers and a $129.95 accessory.", "$2,866.94", "comp $3,059.94"],
-    ],
-  };
+  const T = window.SF_ARCH.sheets; // arch.js, shared with the builder
   // silhouette per table when the model name alone does not say what it is
   const HINT = { "mag-t": "arch", "vx-t": "arch", "vp-t": "arch", "is-t": "arch", "out-t": "bookshelf", "subs-t": "sub", "bars-t": "bar", "amps-t": "amp",
     "klipsch-t": "arch", "polk-t": "arch", "kef-t": "arch", "ml-t": "arch", "deftech-t": "arch", "bw-t": "arch", "jbl-t": "arch" };
+  // The product page and its SKU when one is on file, a search when it is not.
+  function skuLink(name, search) { const k = window.SF_SALES.sku(name); return k ? "<a href='https://www.bestbuy.com/site/" + k + ".p' target='_blank' rel='noopener'>Open on norrito</a> <span class='muted'>SKU " + esc(k) + "</span>" : "<a href='" + search + "' target='_blank' rel='noopener'>Find on norrito</a> <span class='muted'>no SKU on file</span>"; }
   Object.keys(T).forEach(function (id) {
     document.getElementById(id).innerHTML = T[id].map(function (r) {
       const pic = window.SF_IMG ? window.SF_IMG.thumb((BRAND[id] || "Sonance") + " " + r[0], HINT[id] || null) : "";
       return "<div class='trow'>" + pic + "<div class='m'>" + esc(r[0]) + "</div><div class='p'>" + esc(r[2]) + "</div>" +
         "<div class='d'>" + esc(r[1]) + "</div>" + (r[3] ? "<div class='c'>" + esc(r[3]) + "</div>" : "") +
-        (r[2] ? "<div class='f'><a href='" + bby(r[0], id) + "' target='_blank' rel='noopener'>Find on norrito</a></div>" : "") + "</div>";
+        "<div class='f'>" + skuLink((BRAND[id] || "Sonance") + " " + r[0], bby(r[0], id)) + "</div></div>";
     }).join("");
   });
   // REL, Rotel and Arcam (SF_EXTRA in bars.js).
@@ -477,6 +287,18 @@
       "<div class='d'>" + esc(d) + "</div>" + (b.comp ? "<div class='c'>" + esc(b.comp) + "</div>" : "") +
       "<div class='f'><a href='" + link + "' target='_blank' rel='noopener'>" + (b.sku ? "Open on norrito" : "Find on norrito") + "</a>" + (b.sku ? " <span class='muted'>SKU " + esc(b.sku) + "</span>" : "") + "</div></div>";
   }).join("") : "<p class='muted'>No soundbars loaded yet.</p>";
+  // Each brand folds away under its name; a jump link, or a link from the builder, opens the one it points to.
+  Array.prototype.forEach.call(document.querySelectorAll("section.sec"), function (sec) {
+    const eb = sec.querySelector(".eyebrow"); const n = sec.querySelectorAll(".trow").length;
+    const d = document.createElement("details"); d.className = "more";
+    d.innerHTML = "<summary>" + (eb ? eb.innerHTML : esc(sec.id)) + (n ? " <span class='muted small'>" + n + " models</span>" : "") + "</summary>";
+    const body = document.createElement("div"); body.className = "secbody"; while (sec.firstChild) body.appendChild(sec.firstChild);
+    if (eb) eb.remove(); d.appendChild(body); sec.appendChild(d);
+  });
+  function openHash() { const s = location.hash && document.getElementById(location.hash.slice(1)); const d = s && s.querySelector("details.more"); if (d) { d.open = true; s.scrollIntoView({ behavior: "instant" }); } }
+  window.addEventListener("hashchange", openHash);
+  document.querySelector(".jump").addEventListener("click", function (e) { const a = e.target.closest("a"); if (a && a.hash === location.hash) openHash(); });
+  openHash();
   if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 })();
 </script>
