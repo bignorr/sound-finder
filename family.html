@@ -24,6 +24,7 @@
 <script src="bars.js"></script>
 <script src="bundles.js"></script>
 <script src="arch.js"></script>
+<script src="subs.js"></script>
 <script src="sales.js"></script>
 </head>
 <body>
@@ -334,7 +335,7 @@
       tower: { m: "ES60", pair: 1000 }, bookshelf: { m: "ES20", pair: 400 }, center: { m: "ES35", each: 400 },
       inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; the old RC80i rounds are gone from norrito" },
       inwall: { m: "265-RT dual 6.5 in in-wall", pair: 448, note: "$223.99 each" },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "HTS 10", each: 400 } },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT10", each: 349 } },
     { id: "svs-prime", brand: "SVS", series: "Prime", tier: "value", load: { ohm: 8, sens: 87 },
       tower: { m: "Prime Tower", pair: 1200 }, bookshelf: { m: "Prime Bookshelf", pair: 650 }, center: { m: "Prime Center", each: 450 },
       surround: { m: "Prime Satellite", pair: 300 }, height: { m: "Prime Elevation", pair: 500, kind: "speaker" },
@@ -356,7 +357,7 @@
       tower: { m: "R700", pair: 2500 }, towerAlt: { m: "R600", pair: 1800 }, bookshelf: { m: "R200", pair: 800 }, center: { m: "R400", each: 900 },
       height: { m: "R900", pair: 500, kind: "module" }, inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; 90-RT 9 in is $299 each" },
       inwall: { m: "265-LS 6.5 in 3-way in-wall", pair: 758, note: "$379 each; 265-RT saves $155 each" },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "MXT12", each: 500 } },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT12", each: 399 } },
     { id: "kef-q", brand: "KEF", series: "Q Series Meta", tier: "mid", load: { ohm: 4, min: 3.2, sens: 87 },
       tower: { m: "Q11 Meta", pair: 2000 }, towerAlt: { m: "Q7 Meta", pair: 1500 }, bookshelf: { m: "Q3 Meta", pair: 800 }, center: { m: "Q6 Meta", each: 700 },
       surround: { m: "Q8 Meta", pair: 1000 }, height: { m: "Q8 Meta", pair: 1000, kind: "module" }, inceiling: { m: "Ci160QR Uni-Q in-ceiling", pair: 1000, note: "$499.99 each, the Q Series ceiling; Ci160ES is $399.99 a pair if the budget is tight" },
@@ -364,7 +365,7 @@
       sub: { m: "Kube 12 MIE", each: 900 }, subAlt: { m: "Kube 10 MIE", each: 700 } },
     { id: "dali-oberon", brand: "DALI", series: "Oberon", tier: "mid", load: { ohm: 6, sens: 87 },
       tower: { m: "Oberon 7", pair: 2000 }, towerAlt: { m: "Oberon 5", pair: 1500 }, bookshelf: { m: "Oberon 3", pair: 950 }, center: { m: "Oberon Vokal", each: 750 },
-      surround: { m: "Oberon 1", pair: 750 }, sub: { brand: "SVS", m: "PB-2000 Pro", each: 1000 }, subAlt: { m: "SVS SB-1000 Pro", each: 600 },
+      surround: { m: "Oberon 1", pair: 750 }, sub: { brand: "SVS", m: "PB-2000 Pro", each: 1000 }, subAlt: { m: "SB-1000 Pro", each: 600, brand: "SVS" },
       kit: "norrito sells the Oberon 1, 3, 5, 7 and Vokal. DALI has no height speaker or sub there, so heights are Klipsch CDT in-ceilings and the sub is SVS." },
     { id: "ml-foundation", brand: "MartinLogan", series: "Motion Foundation", tier: "mid", load: { ohm: 4, sens: 90 },
       tower: { m: "Motion Foundation F2", pair: 2300 }, towerAlt: { m: "Motion Foundation F1", pair: 1700 }, bookshelf: { m: "Motion Foundation B2", pair: 900 }, center: { m: "Motion Foundation C1", each: 550, note: "Confirmed at norrito ($439.99 on promo); the bigger C2 if it is stocked" },
@@ -385,7 +386,7 @@
       tower: { m: "Motion XT F200", pair: 4000 }, towerAlt: { m: "Motion XT F100", pair: 3000 }, bookshelf: { m: "Motion XT B100", pair: 1500 }, center: { m: "Motion XT C100", each: 1300 },
       inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000, note: "$499.99 each with the Folded Motion tweeter; XT CI XTC8 is $1,099.99 each" },
       inwall: { m: "Motion XT CI XTW6 in-wall", pair: 1800, note: "$899.99 each; Motion CI MW6 saves $300 each" },
-      sub: { m: "Dynamo 800X", each: 1000 }, subAlt: { m: "Dynamo 1100X", each: 1300, note: "showed as no longer available new on norrito Nov 15" } },
+      sub: { m: "Dynamo 800X", each: 1000 }, subAlt: { m: "Dynamo 1100X", each: 1300 } },
     { id: "kef-r", brand: "KEF", series: "R Series Meta", tier: "premium", load: { ohm: 4, min: 3.2, sens: 87 },
       tower: { m: "R7 Meta", pair: 5000 }, towerAlt: { m: "R5 Meta", pair: 3500 }, bookshelf: { m: "R3 Meta", pair: 2200 }, center: { m: "R6 Meta", each: 1800 },
       height: { m: "R8 Meta", pair: 1300, kind: "module" }, inceiling: { m: "Ci160RR-THX in-ceiling", pair: 2000, note: "$999.99 each; Ci200RR-THX 8 in is $1,199.99 each, Ci160QR saves $500 each" },
@@ -399,7 +400,7 @@
     { id: "svs-ultra", brand: "SVS", series: "Ultra Evolution", tier: "premium", load: { ohm: 6, sens: 87 },
       tower: { m: "Ultra Evolution Tower", pair: 3600 }, bookshelf: { m: "Ultra Evolution Bookshelf", pair: 1600 }, center: { m: "Ultra Evolution Center", each: 1000 },
       surround: { m: "Ultra Evolution Nano", pair: 700 }, height: { m: "Ultra Evolution Elevation", pair: 800, kind: "speaker" },
-      sub: { m: "SB-3000", each: 1100 }, subAlt: { m: "PB-3000", each: 1500 } },
+      sub: { m: "SB-3000 R|Evolution", each: 1300 }, subAlt: { m: "PB-3000 R|Evolution", each: 1800 } },
     // Reference tier: the best norrito itself sells (norrito, Nov 15, 2026; list prices from the product pages). Models that showed
     // "no longer available in new condition" that day are left out: B&W 801/802 D4 and HTM81/82 D4, ML Classic ESL 9 and BalancedForce subs, KEF KF92.
     { id: "bw-800", brand: "Bowers & Wilkins", series: "800 Series Diamond", tier: "reference", load: { ohm: 8, min: 3.0, sens: 88 },
@@ -450,7 +451,7 @@
       tower: { m: "265-RT dual 6.5 in 3-way in-wall", pair: 448, note: "$223.99 each; thin paintable bezel. 265-LS ($379 each) is the step-up in-wall" }, bookshelf: { m: "70-RT 7 in 3-way in-ceiling", pair: 398, note: "$199 each; angled mid and tweeter. 90-RT 9 in is $299 each" },
       center: { m: "265-RT in-wall (horizontal)", each: 224, note: "Same speaker as the fronts, mounted sideways under the screen" },
       surround: { m: "70-RT in-ceiling", pair: 398 }, inceiling: { m: "70-RT in-ceiling", pair: 398 },
-      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "HTS 10", each: 400 },
+      sub: { m: "HTS 12", each: 500 }, subAlt: { m: "Monitor XT10", each: 349 },
       kit: "RC6s single-stereo ceiling for a hallway ($149 list, price shows in cart). The RC80i / RC60i / RC85i rounds are gone from norrito and the V-series never came, so this is the Polk architectural line." },
     { id: "deftech-ci", brand: "Definitive Technology", series: "Dymension CI", tier: "mid", arch: true, load: { ohm: 4, sens: 84 },
       tower: { m: "Dymension CI DW-65 MAX 6.5 in in-wall", pair: 958, note: "$479 each; DW-65 PRO ($379 each) saves $200 a pair" }, bookshelf: { m: "Dymension CI DC-65 MAX 6.5 in in-ceiling", pair: 958, note: "$479 each; DC-65 PRO is $379 each" },
@@ -511,7 +512,7 @@
       tower: { m: "Reference R2 3-way in-wall", pair: 6600, note: "$3,300 each, Sonance's flagship in-wall" }, bookshelf: { m: "Reference R1 3-way in-wall", pair: 3300, note: "$1,650 each" },
       center: { m: "Reference R1 in-wall", each: 1650 },
       surround: { m: "Reference R1 in-wall (R1SUR is the dedicated surround; price in norrito)", pair: 3300 }, inceiling: { m: "Reference R1C-SUR in-ceiling (price in norrito)", pair: 3300, note: "Listed at norrito without a rendered price; verify" },
-      sub: { m: "SVS PB17-Ultra R|Evolution", each: 3000, brand: "SVS" }, subAlt: { m: "REL Carbon Special", each: 4999, brand: "REL" },
+      sub: { m: "PB17-Ultra R|Evolution", each: 3000, brand: "SVS" }, subAlt: { m: "Carbon Special", each: 4999, brand: "REL" },
       kit: "The Sonance line above Visual Performance: 3-way in-walls built as a front stage, not a ceiling speaker. No Sonance reference sub at norrito; pair with SVS or REL." },
     // Sonance. Prices are what norrito showed on Nov 12, 2026 (Mag Series runs on deep promo; comp values in notes).
     { id: "sonance-mag", brand: "Sonance", series: "Mag Series", tier: "value", arch: true, load: { ohm: 8, min: 6, sens: 89 }, frontLabels: ["8 in ceiling", "6.5 in ceiling"],
@@ -548,7 +549,7 @@
       tower: { m: "6.5 in enhanced-performance in-ceiling (each)", pair: 798, note: "$399 each at norrito; toolless install, paintable grille" }, bookshelf: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436, note: "$218 each; pivoting silk tweeter" },
       center: { m: "6.5 in all-purpose in-ceiling (each)", each: 218 },
       surround: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 }, inceiling: { m: "6.5 in all-purpose in-ceiling (each)", pair: 436 },
-      sub: { m: "SB-1000 Pro", each: 600, brand: "SVS" }, subAlt: { m: "Sonance MS10SUB", each: 429 },
+      sub: { m: "SB-1000 Pro", each: 600, brand: "SVS" }, subAlt: { m: "MS10SUB", each: 429, brand: "Sonance" },
       kit: "Sold as singles ($218, $229 and $399 each at norrito). Russound also lists Acclaim 5 Outback indoor/outdoor bookshelf speakers. No Russound sub at norrito; pair with SVS or the Sonance MS10SUB. Best fit: whole-home audio on Russound or Sonance amps." },
   ];
   // Passive LCR speakers (bars.js SF_LCR): no amp inside, so they are the front three of a speaker system, not a soundbar. Shown at the 3-channel size only.
@@ -557,7 +558,7 @@
   });
   // Subwoofers by brand and price level, for the Subwoofer brand chips (norrito prices; REL rows filled Nov 15, 2026).
   const SUBS = {
-    svs: { label: "SVS", value: { m: "SB-1000 Pro", each: 600, sku: "6455214" }, mid: { m: "PB-2000 Pro", each: 1000, sku: "6394985" }, premium: { m: "PB-3000", each: 1500, sku: "6315938" }, reference: { m: "PB17-Ultra R|Evolution", each: 3000, sku: "6603477" } },
+    svs: { label: "SVS", value: { m: "SB-1000 Pro", each: 600, sku: "6455214" }, mid: { m: "PB-2000 Pro", each: 1000, sku: "6394985" }, premium: { m: "PB-3000 R|Evolution", each: 1800, sku: "6668997" }, reference: { m: "PB17-Ultra R|Evolution", each: 3000, sku: "6603477" } },
     // REL: the HT line is sealed Class D for theater; the T/x line (down-firing passive radiator) is the music pick at each level.
     rel: { label: "REL",
       value: { m: "HT/1003 MKII 10 in", each: 700, sku: "6525869", note: "theater line; T/5x ($799) or T/Zero MKIII ($599) for a music room" },
@@ -702,7 +703,7 @@
   const SALES = window.SF_SALES;
   const state = { tier: "all", form: "box", series: "klipsch-rp2", fronts: "tower", around: 5, surroundType: "series", heights: 2, heightType: "series", subs: 1, avr: "auto",
     acc: { wire: true, subcable: true, hdmi: true, banana: true, surge: true }, room: "", budget: "all", max: 0, brand: "all",
-    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {}, parts: {} };
+    kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {}, parts: {}, subPick: "" };
   const ui = { allSeries: false, allAvr: false, arrived: false, swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
   // WiiM streaming amps (bars.js): a 2-channel alternative to a receiver for stereo and 2.1 music rooms.
   const WIIM = (window.SF_WIIM && window.SF_WIIM.amps) || null;
@@ -725,7 +726,7 @@
   // Packages that fit the build on screen: series, speaker count, heights, subs, fronts, surround and height type all have to agree.
   // A package's amp is power-checked on the speakers it ships with (b.load when it has one, otherwise the series' own load).
   function bundlesFor(s) {
-    if (!s || s.bar || hasParts(s)) return []; // a package is priced for the models it names, so a changed model takes it off the table
+    if (!s || s.bar || hasParts(s) || subPicked(s)) return []; // a package is priced for the models it names, so a changed model takes it off the table
     const ctx = { series: s.id, around: state.around, heights: state.heights, subs: state.subs, fronts: state.fronts, surroundType: surroundType(), heightType: s.height ? state.heightType : "inceiling" };
     const out = BUNDLES.filter(function (b) { return b.covers && Object.keys(b.covers).every(function (k) { return b.covers[k].indexOf(ctx[k]) >= 0; }) && (!b.amp || powerOk(b.load ? Object.assign({}, s, { load: b.load }) : s, b.amp, chanCount(s))); });
     const c = customBundle(); if (c && (!c.amp || powerOk(s, c.amp, chanCount(s)))) out.unshift(c);
@@ -929,6 +930,28 @@
     "polk-es": { tower: [{ m: "Monitor XT70", price: 349, basis: "each", sku: "6477934" }, { m: "Monitor XT60", price: 229, basis: "each", sku: "6477931" }] },
     "polk-reserve": { tower: [{ m: "Reserve R500", price: 699, basis: "each", sku: "6465724" }] },
   };
+  // Any subwoofer norrito sells (subs.js) can go in any build. The pick is not tied to a family: it stays while the speakers change, and a tap on a sub brand chip clears it.
+  const ALL_SUBS = window.SF_SUBS || [];
+  function subKey(o) { return o.brand + "|" + o.m; }
+  function subPicked(s) { const o = state.subPick && state.subs > 0 ? ALL_SUBS.find(function (x) { return subKey(x) === state.subPick; }) : null; return o && (o.brand !== "Sonos" || (s && s.brand === "Sonos")) ? o : null; }
+  // One price per sub: the families' own subs and the brand chips read theirs from the catalog.
+  (function syncSubs() {
+    const fix = function (o, brand) { if (!o) return; const hit = ALL_SUBS.find(function (x) { return x.brand === brand && sameModel(o.m, x.m); }); if (hit) { o.each = hit.each; o.sku = hit.sku; } };
+    SERIES.forEach(function (s) { ["sub", "subAlt"].forEach(function (k) { fix(s[k], (s[k] && s[k].brand) || s.brand); }); });
+    Object.keys(SUBS).forEach(function (b) { ["value", "mid", "premium", "reference"].forEach(function (l) { fix(SUBS[b][l], SUBS[b].label); }); });
+  })();
+  function subPickHtml(l) {
+    if (l.kind !== "sub" || l.keyed || isBar()) return "";
+    const s = currentSeries(), cur = subPicked(s), list = ALL_SUBS.filter(function (o) { return o.brand !== "Sonos" || s.brand === "Sonos"; });
+    const brands = []; list.forEach(function (o) { if (brands.indexOf(o.brand) < 0) brands.push(o.brand); });
+    brands.sort(function (a, b) { return (b === s.brand) - (a === s.brand) || (a < b ? -1 : 1); }); // this family's brand first
+    return "<label class='accpick partpick'><span class='muted small'>Subwoofer, " + list.length + " to pick from</span><select data-subpick='1' aria-label='Subwoofer model'>" +
+      "<option value=''" + (cur ? "" : " selected") + ">" + (cur ? "Back to the app's pick" : esc("App's pick: " + l.brand + " " + l.model + " · " + money(l.each)) + skuTxt(lineSku(l))) + "</option>" +
+      brands.map(function (b) { return "<optgroup label='" + esc(b) + "'>" + list.filter(function (o) { return o.brand === b; }).sort(function (x, y) { return x.each - y.each; }).map(function (o) {
+        return "<option value='" + esc(subKey(o)) + "'" + (o === cur ? " selected" : "") + ">" + esc(b + " " + o.m) + " · " + money(o.each) + " each" + skuTxt(o.sku) + "</option>"; }).join("") + "</optgroup>"; }).join("") + "</select></label>";
+  }
+  $("lines").addEventListener("change", function (e) { const sel = e.target.closest("select[data-subpick]"); if (!sel) return; state.subPick = sel.value; persist(); render(); });
+  $("subBrandChips").addEventListener("click", function (e) { if (e.target.closest("button") && state.subPick) { state.subPick = ""; persist(); render(); } });
   const ARCH = (window.SF_ARCH && window.SF_ARCH.picks) || {};
   function worstLoad(a, b) { if (!a || !b) return a || b; const lo = function (x) { return x.min != null ? x.min : x.ohm; }; return { ohm: Math.min(a.ohm, b.ohm), min: Math.min(lo(a), lo(b)), sens: Math.min(a.sens, b.sens) }; }
   SERIES.forEach(function (s) { s.load0 = s.load; });
@@ -1175,9 +1198,9 @@
     if (s.lcr) {
       add("Front left, center, right", s.brand, s.lcrModel, 1, s.price, "Passive: no amp inside, so the amp is the next line" + (s.comp ? " · " + s.comp : ""), "bar", { sku: s.sku });
       if (state.subs > 0) {
-        const pick = (state.subBrand !== "series" && subFor(state.subBrand, s.tier)) || subFor("svs", s.tier);
+        const own = subPicked(s); const pick = own ? Object.assign({ level: s.tier }, own) : (state.subBrand !== "series" && subFor(state.subBrand, s.tier)) || subFor("svs", s.tier);
         add(state.subs === 2 ? "Subwoofers (pair)" : "Subwoofer", pick.brand, pick.m, state.subs, pick.each,
-          "Not in the speaker price; " + (state.subBrand === "series" ? "SVS is the default sub for passive LCR" : "the sub brand you picked") + (pick.level !== s.tier ? "; the closest " + pick.brand + " sub to this level" : ""), "sub", { sku: pick.sku });
+          "Not in the speaker price; " + (own ? own.d : state.subBrand === "series" ? "SVS is the default sub for passive LCR" : "the sub brand you picked") + (pick.level !== s.tier ? "; the closest " + pick.brand + " sub to this level" : ""), "sub", { sku: pick.sku });
       }
       return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
     }
@@ -1220,9 +1243,11 @@
     if (state.subs > 0) {
       const role = state.subs === 2 ? "Subwoofers (pair)" : "Subwoofer";
       const chosen = state.subBrand !== "series" ? subFor(state.subBrand, s.tier) : null;
-      if (chosen) add(role, chosen.brand, chosen.m, state.subs, chosen.each, "Instead of the series sub, " + (s.sub.brand || s.brand) + " " + s.sub.m + " (" + money(s.sub.each) + ")" + (chosen.level !== s.tier ? "; " + chosen.brand + "'s " + chosen.level + "-level sub, the closest it makes" : "") + (chosen.note ? "; " + chosen.note : ""), "sub", { sku: chosen.sku });
+      const own = subPicked(s);
+      if (own) add(role, own.brand, own.m, state.subs, own.each, own.d, "sub", { sku: own.sku });
+      else if (chosen) add(role, chosen.brand, chosen.m, state.subs, chosen.each, "Instead of the series sub, " + (s.sub.brand || s.brand) + " " + s.sub.m + " (" + money(s.sub.each) + ")" + (chosen.level !== s.tier ? "; " + chosen.brand + "'s " + chosen.level + "-level sub, the closest it makes" : "") + (chosen.note ? "; " + chosen.note : ""), "sub", { sku: chosen.sku });
       else add(role, s.sub.brand || s.brand, s.sub.m, state.subs, s.sub.each,
-        (s.subAlt ? "Series alternative: " + s.subAlt.m + " (" + money(s.subAlt.each) + (s.subAlt.note ? "; " + s.subAlt.note : "") + "). " : "") + "Or tap a brand above: " + subAlts(s.tier).map(function (p) { return p.brand + " " + p.m + " (" + money(p.each) + ", SKU " + p.sku + ")"; }).join(", "), "sub");
+        s.sub.note || "The app's match for this family; every other sub is in the list below", "sub", { sku: s.sub.sku });
     }
     return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
   }
@@ -1730,7 +1755,7 @@
   // A swap form whose slot has left the screen closes, so it does not reopen unasked on a later build of that slot.
   function swapLinesHtml(r) {
     if (ui.swapOpen && !r.lines.some(function (l) { return l.swapKey === ui.swapOpen; })) { ui.swapOpen = ""; ui.swapDraft = null; ui.swapErr = ""; }
-    return r.lines.map(function (l) { return lineHtml(l) + (isBar() || r.bundle ? "" : partPickHtml(l)) + swapHtml(l); }).join("");
+    return r.lines.map(function (l) { return lineHtml(l) + (isBar() || r.bundle ? "" : partPickHtml(l)) + subPickHtml(l) + swapHtml(l); }).join("");
   }
   function saveSwap(key, sub) {
     const d = ui.swapDraft || {};
