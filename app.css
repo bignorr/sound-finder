@@ -402,3 +402,6 @@ details.more > summary:focus-visible { outline: 2px solid var(--accent); outline
 /* model picker under a speaker line */
 .partpick { padding-bottom: 6px; align-items: flex-start; }
 .partpick select { width: 100%; min-height: 44px; text-overflow: ellipsis; }
+
+.pickrow.off { background: none; border-style: dashed; }
+.pickrow.off .model { font-weight: 500; }
