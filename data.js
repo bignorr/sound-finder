@@ -14,7 +14,6 @@ window.SF_QUAL = {
   "bw-700":        { detail: 5, bass: 4, dyn: 4, imaging: 4, build: 5, form: "box",  best: ["Music", "Reference rooms", "Finish"] },
   "kef-r":         { detail: 5, bass: 4, dyn: 4, imaging: 5, build: 5, form: "box",  best: ["Wide seating", "Music", "Imaging"] },
   "ml-xt":         { detail: 5, bass: 4, dyn: 5, imaging: 4, build: 4, form: "box",  best: ["Big rooms", "Movies", "Detail"] },
-  "dali-opticon":  { detail: 4, bass: 4, dyn: 4, imaging: 4, build: 5, form: "box",  best: ["Music", "Warm sound", "Easy to drive"] },
   "svs-ultra":     { detail: 4, bass: 5, dyn: 5, imaging: 4, build: 4, form: "box",  best: ["Movies", "Bass", "Dynamics"] },
   "kef-q":         { detail: 4, bass: 3, dyn: 3, imaging: 5, build: 4, form: "box",  best: ["Wide seating", "Value", "Imaging"] },
   "bw-600":        { detail: 4, bass: 3, dyn: 3, imaging: 4, build: 4, form: "box",  best: ["Music", "Refinement"] },

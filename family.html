@@ -242,7 +242,7 @@
         <p class="eyebrow">Cables and accessories</p>
         <span class="muted small coach">Tap to leave one off</span>
       </div>
-      <p class="muted small">Every cable the install needs, sized to this build. Prices are typical norrito house-brand; swap in the exact SKU at the register.</p>
+      <p class="muted small">Every cable the install needs, sized to this build, with the SKU to ring up.</p>
       <div class="lines" id="accLines"></div>
       <div class="total"><span class="muted">Accessories subtotal</span><strong id="accTotal"></strong></div>
     </div>
@@ -332,7 +332,7 @@
       sub: { m: "R-121SW", each: 500 }, subAlt: { m: "R-101SW", each: 300 } },
     { id: "polk-es", brand: "Polk Audio", series: "Signature Elite", tier: "value", load: { ohm: 8, sens: 86 },
       tower: { m: "ES60", pair: 1000 }, bookshelf: { m: "ES20", pair: 400 }, center: { m: "ES35", each: 400 },
-      height: { m: "ES90", pair: 450, kind: "module", note: "Not found on norrito Nov 15; verify in norrito, or use 70-RT in-ceilings" }, inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; the old RC80i rounds are gone from norrito" },
+      inceiling: { m: "70-RT 7 in in-ceiling", pair: 398, note: "$199 each; the old RC80i rounds are gone from norrito" },
       inwall: { m: "265-RT dual 6.5 in in-wall", pair: 448, note: "$223.99 each" },
       sub: { m: "HTS 12", each: 500 }, subAlt: { m: "HTS 10", each: 400 } },
     { id: "svs-prime", brand: "SVS", series: "Prime", tier: "value", load: { ohm: 8, sens: 87 },
@@ -363,10 +363,9 @@
       inwall: { m: "Ci160QL Uni-Q in-wall", pair: 1000, note: "$499.99 each; Ci160QS square is the same price" },
       sub: { m: "Kube 12 MIE", each: 900 }, subAlt: { m: "Kube 10 MIE", each: 700 } },
     { id: "dali-oberon", brand: "DALI", series: "Oberon", tier: "mid", load: { ohm: 6, sens: 87 },
-      tower: { m: "Oberon 7", pair: 1700 }, towerAlt: { m: "Oberon 5", pair: 1200 }, bookshelf: { m: "Oberon 3", pair: 700 }, center: { m: "Oberon Vokal", each: 500 },
-      surround: { m: "Oberon On-Wall", pair: 700 }, height: { m: "Alteco C-1", pair: 600, kind: "module" },
-      sub: { m: "Sub E-12 F", each: 900 }, subAlt: { m: "Sub E-9 F", each: 700 },
-      kit: "Verify in norrito before quoting: a Nov 15, 2026 check found only Oberon 1, 3, 5, 7 and Vokal on norrito; the On-Wall, Alteco C-1 and Sub E series did not come up. Swap in Oberon 1 surrounds, Klipsch CDT ceilings and an SVS sub if they are gone." },
+      tower: { m: "Oberon 7", pair: 2000 }, towerAlt: { m: "Oberon 5", pair: 1500 }, bookshelf: { m: "Oberon 3", pair: 950 }, center: { m: "Oberon Vokal", each: 750 },
+      surround: { m: "Oberon 1", pair: 750 }, sub: { brand: "SVS", m: "PB-2000 Pro", each: 1000 }, subAlt: { m: "SVS SB-1000 Pro", each: 600 },
+      kit: "norrito sells the Oberon 1, 3, 5, 7 and Vokal. DALI has no height speaker or sub there, so heights are Klipsch CDT in-ceilings and the sub is SVS." },
     { id: "ml-foundation", brand: "MartinLogan", series: "Motion Foundation", tier: "mid", load: { ohm: 4, sens: 90 },
       tower: { m: "Motion Foundation F2", pair: 2300 }, towerAlt: { m: "Motion Foundation F1", pair: 1700 }, bookshelf: { m: "Motion Foundation B2", pair: 900 }, center: { m: "Motion Foundation C1", each: 550, note: "Confirmed at norrito ($439.99 on promo); the bigger C2 if it is stocked" },
       inceiling: { m: "Installer Series IC6 in-ceiling", pair: 500, note: "$249.99 each; Motion CI MC6 ($499.99 each) adds the Folded Motion tweeter" },
@@ -384,7 +383,7 @@
       sub: { m: "ASW610", each: 900 }, subAlt: { m: "ASW608", each: 700 } },
     { id: "ml-xt", brand: "MartinLogan", series: "Motion XT", tier: "premium", load: { ohm: 4, sens: 92 },
       tower: { m: "Motion XT F200", pair: 4000 }, towerAlt: { m: "Motion XT F100", pair: 3000 }, bookshelf: { m: "Motion XT B100", pair: 1500 }, center: { m: "Motion XT C100", each: 1300 },
-      surround: { m: "Motion XT FX100", pair: 1700, note: "Not found on norrito Nov 15; verify in norrito, or use B100 bookshelves" }, inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000, note: "$499.99 each with the Folded Motion tweeter; XT CI XTC8 is $1,099.99 each" },
+      inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000, note: "$499.99 each with the Folded Motion tweeter; XT CI XTC8 is $1,099.99 each" },
       inwall: { m: "Motion XT CI XTW6 in-wall", pair: 1800, note: "$899.99 each; Motion CI MW6 saves $300 each" },
       sub: { m: "Dynamo 800X", each: 1000 }, subAlt: { m: "Dynamo 1100X", each: 1300, note: "showed as no longer available new on norrito Nov 15" } },
     { id: "kef-r", brand: "KEF", series: "R Series Meta", tier: "premium", load: { ohm: 4, min: 3.2, sens: 87 },
@@ -397,11 +396,6 @@
       inceiling: { m: "CI700 S2 CCM7.5 S2 in-ceiling", pair: 2500, note: "$1,250 each, Carbon Dome tweeter; CI600 CCM664 ($475 each) if heights only" },
       inwall: { m: "CI700 S2 CWM7.5 S2 in-wall", pair: 2700, note: "$1,350 each" },
       sub: { m: "DB4S", each: 2500 }, subAlt: { m: "ASW610", each: 900 } },
-    { id: "dali-opticon", brand: "DALI", series: "Opticon Mk2", tier: "premium", load: { ohm: 4, sens: 86.5 },
-      tower: { m: "Opticon 8 Mk2", pair: 4000 }, towerAlt: { m: "Opticon 6 Mk2", pair: 2800 }, bookshelf: { m: "Opticon 2 Mk2", pair: 1500 }, center: { m: "Opticon Vokal Mk2", each: 1000 },
-      height: { m: "Alteco C-1", pair: 600, kind: "module" },
-      sub: { m: "Sub E-12 F", each: 900 },
-      kit: "Verify in norrito before quoting: a Nov 15, 2026 check could not find Opticon Mk2, Alteco C-1 or the Sub E series on norrito (only the Oberon line came up). If they are gone, Oberon is the DALI to quote." },
     { id: "svs-ultra", brand: "SVS", series: "Ultra Evolution", tier: "premium", load: { ohm: 6, sens: 87 },
       tower: { m: "Ultra Evolution Tower", pair: 3600 }, bookshelf: { m: "Ultra Evolution Bookshelf", pair: 1600 }, center: { m: "Ultra Evolution Center", each: 1000 },
       surround: { m: "Ultra Evolution Nano", pair: 700 }, height: { m: "Ultra Evolution Elevation", pair: 800, kind: "speaker" },
@@ -480,7 +474,7 @@
       tower: { m: "Motion XT CI XTW6 6.5 in in-wall", pair: 1800, note: "$899.99 each with the XT Folded Motion tweeter" }, bookshelf: { m: "Motion XT CI XTC8 8 in in-ceiling", pair: 2200, note: "$1,099.99 each" },
       center: { m: "Motion XT CI XTW5LCR in-wall", each: 1200, note: "Dual 5.25 in LCR; XTW6LCR dual 6.5 in is $1,699.99 for a big screen wall" },
       surround: { m: "Motion XT CI XTC8 in-ceiling", pair: 2200 }, inceiling: { m: "Motion CI MC6 in-ceiling", pair: 1000 },
-      sub: { m: "Dynamo 1000X", each: 1300 }, subAlt: { m: "Dynamo 800X", each: 1000 },
+      sub: { m: "Dynamo 12", each: 1600 }, subAlt: { m: "Dynamo 800X", each: 1000 },
       kit: "Heights drop to Motion CI MC6 ($499.99 each) because overhead channels do not need the XT tweeter; swap to XTC8 if the customer wants it all XT. Icon 3XW $2,199.99 and Tribute 5XW $3,499.99 are the in-wall flagships above this." },
     { id: "bw-ci600", brand: "Bowers & Wilkins", series: "CI600", tier: "mid", arch: true, load: { ohm: 8, min: 4, sens: 82 },
       tower: { m: "CI600 CWM664 in-wall (pair)", pair: 900, note: "Sold in pairs; 6 in 2-way with aluminum tweeter" }, bookshelf: { m: "CI600 CCM664 in-ceiling", pair: 950, note: "$475 each; CCM665 pair is $750" },
@@ -778,6 +772,7 @@
     if (state.accPick.hdmi === "AudioQuest Forest 48 HDMI cable") state.accPick.hdmi = "AudioQuest Forest 48 in-wall HDMI cable, 4.9 ft"; // the name changed when the other lengths were added
     if (state.form !== "arch") state.form = "box"; // physical is the default; an old "all" setting is read as physical
     const q = new URLSearchParams(location.search);
+    if (!SERIES.some(function (s) { return s.id === state.series; })) state.series = "klipsch-rp2"; // a family since removed
     const cfg = (q.get("cfg") || "").split(".");
     if (cfg.length >= 2) {
       const around = parseInt(cfg[0], 10), subs = parseInt(cfg[1], 10), heights = parseInt(cfg[2] || "0", 10);
@@ -932,7 +927,7 @@
     "svs-ultra": { tower: [{ m: "Ultra Evolution Titan", price: 1999.99, basis: "each", sku: "6580377" }, { m: "Ultra Evolution Pinnacle", price: 2499.99, basis: "each", sku: "6580385" }] },
     "jbl-stage2": { tower: [{ m: "Stage 2 260F", price: 549.95, basis: "each", sku: "6584063" }], bookshelf: [{ m: "Stage 2 240B", price: 329.95, basis: "pair", sku: "6584078" }] },
     "polk-es": { tower: [{ m: "Monitor XT70", price: 349, basis: "each", sku: "6477934" }, { m: "Monitor XT60", price: 229, basis: "each", sku: "6477931" }] },
-    "polk-reserve": { tower: [{ m: "Reserve R500", price: 699, basis: "each", sku: "" }] },
+    "polk-reserve": { tower: [{ m: "Reserve R500", price: 699, basis: "each", sku: "6465724" }] },
   };
   const ARCH = (window.SF_ARCH && window.SF_ARCH.picks) || {};
   function worstLoad(a, b) { if (!a || !b) return a || b; const lo = function (x) { return x.min != null ? x.min : x.ohm; }; return { ohm: Math.min(a.ohm, b.ohm), min: Math.min(lo(a), lo(b)), sens: Math.min(a.sens, b.sens) }; }
@@ -979,9 +974,9 @@
     const need = !s.arch ? ((NEEDS_SPEC[s.id] || {})[l.slot] || []) : [];
     if (!opts.length && !need.length) return "";
     const one = l.slot === "center"; const price = function (o) { return one ? money(o.each) + " each" : money(o.pair) + " pair"; };
-    const opt = function (o, v) { return "<option value='" + esc(v) + "'" + (o === cur || o.m === cur.m ? " selected" : "") + ">" + esc(o.m) + " · " + price(o) + "</option>"; };
+    const opt = function (o, v) { return "<option value='" + esc(v) + "'" + (o === cur || o.m === cur.m ? " selected" : "") + ">" + esc(o.m) + " · " + price(o) + skuTxt(SALES.sku(s.brand + " " + o.m)) + "</option>"; };
     return "<label class='accpick partpick'><span class='muted small'>Model, " + (opts.length + need.length + 1) + " to pick from</span><select data-part='" + l.slot + "' data-partkey='" + esc(l.swapKey || "") + "' aria-label='" + esc(l.role) + " model'>" + opt(def, "") + opts.map(function (o) { return opt(o, o.m); }).join("") +
-      (need.length ? "<optgroup label='Type ohms and dB from the spec sheet first'>" + need.map(function (o) { return "<option value='?" + esc(o.m) + "'>" + esc(o.m) + " · " + money(o.price) + " " + o.basis + "</option>"; }).join("") + "</optgroup>" : "") + "</select></label>";
+      (need.length ? "<optgroup label='Type ohms and dB from the spec sheet first'>" + need.map(function (o) { return "<option value='?" + esc(o.m) + "'>" + esc(o.m) + " · " + money(o.price) + " " + o.basis + skuTxt(o.sku) + "</option>"; }).join("") + "</optgroup>" : "") + "</select></label>";
   }
   $("lines").addEventListener("change", function (e) {
     const sel = e.target.closest("select[data-part]"); if (!sel) return;
@@ -1125,7 +1120,7 @@
           (IMG ? IMG.thumb(s.brand + " " + s.m, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · " + esc(s.cfg) + (s.atmos ? " · Atmos" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.m) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (room >= 300 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
-          "<span>Bar " + money(s.price) + (inBox.length ? " with " + inBox.join(" and ") + " in the box" : "") + (!s.subIn && s.sub ? " · sub +" + money(s.sub.price) : "") + (!s.rearsIn && s.rears ? " · rears +" + money(s.rears.price) : "") + "</span>" +
+          "<span class='coach'>SKU " + esc(s.sku || "not on file") + "</span><span>Bar " + money(s.price) + (inBox.length ? " with " + inBox.join(" and ") + " in the box" : "") + (!s.subIn && s.sub ? " · sub +" + money(s.sub.price) : "") + (!s.rearsIn && s.rears ? " · rears +" + money(s.rears.price) : "") + "</span>" +
           (s.tv ? "<span class='mini'><span>Pairs with</span><span>" + esc(s.tv) + "</span></span>" : "") +
           "</span></button>";
       }
@@ -1135,7 +1130,7 @@
           (IMG ? IMG.thumb(s.brand + " " + s.lcrModel, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · 3.0 LCR passive</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (roomL >= 500 ? " · " + money(roomL) + " under" : " · fits") : "") + "</span>" +
-          "<span>Speakers " + money(s.price) + " · amp " + money(passiveOptions(s)[0].price) + " and up</span></span></button>";
+          "<span class='coach'>SKU " + esc(s.sku || "not on file") + "</span><span>Speakers " + money(s.price) + " · amp " + money(passiveOptions(s)[0].price) + " and up</span></span></button>";
       }
       const q = (window.SF_QUAL || {})[s.id];
       const dots =function (n) { let o = "<span class='dots'>"; for (let i = 1; i <= 5; i++) o += "<i class='" + (i <= n ? "on" : "") + "'></i>"; return o + "</span>"; };
@@ -1145,7 +1140,7 @@
         (IMG ? IMG.lead(s.id) : "") + "<span class='txt'>" + why(s) +
         "<span class='tier'>" + esc(s.tier) + (s.arch ? " · in-wall / in-ceiling" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
         "<span class='sys'>System " + money(s.sys) + " · " + configString() + (cap ? (room >= 500 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
-        "<span>" + (s.frontLabels ? s.frontLabels[0] : s.arch ? "In-wall" : "Towers") + " " + money(s.tower.pair) + " pair · " + (s.frontLabels ? s.frontLabels[1] : s.arch ? "In-ceiling" : "Bookshelf") + " " + money(s.bookshelf.pair) + " pair</span>" + mini + "</span></button>";
+        [["tower", s.frontLabels ? s.frontLabels[0] : s.arch ? "In-wall" : "Towers"], ["bookshelf", s.frontLabels ? s.frontLabels[1] : s.arch ? "In-ceiling" : "Bookshelf"]].map(function (x) { const p = part(s, x[0]); return "<span>" + x[1] + " " + money(p.pair) + " pair<span class='coach'>" + skuTxt(SALES.sku(s.brand + " " + p.m)) + "</span></span>"; }).join("") + mini + "</span></button>";
     }).join("");
   }
   $("overNote").addEventListener("click", function (e) {
@@ -1173,7 +1168,7 @@
       else if (state.barSub && s.sub) add("Subwoofer", s.brand, s.sub.m, 1, s.sub.price, "Brand's wireless sub; pairs in the app", "sub", { sku: s.sub.sku });
       if (s.rearsIn) add("Rear speakers", s.brand, "Wireless rears, in the box", 1, 0, "Ship with the bar", "bookshelf", { included: true, nosku: true });
       else if (state.barRears && s.rears) add("Rear speakers", s.brand, s.rears.m, 1, s.rears.price, "Brand's wireless rear pair; power outlet needed at each", "bookshelf", { sku: s.rears.sku });
-      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Sanus", s.bracket ? s.bracket.m : "Universal soundbar wall mount", 1, s.bracket ? s.bracket.price : 40, "Under the TV; confirm the TV mount leaves room", "stand", s.bracket ? { sku: s.bracket.sku } : {});
+      if (state.barMount === "wall") add("Wall mount", s.bracket ? s.brand : "Sanus", s.bracket ? s.bracket.m : "Universal Extendable Soundbar Wall Mount", 1, s.bracket ? s.bracket.price : 69.99, "Under the TV; confirm the TV mount leaves room", "stand", s.bracket ? { sku: s.bracket.sku } : { sku: "10287606" });
       return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
     }
     // passive LCR: the front three in one cabinet; the amp is its own line (rawReceiver) and the sub is priced here
@@ -1227,7 +1222,7 @@
       const chosen = state.subBrand !== "series" ? subFor(state.subBrand, s.tier) : null;
       if (chosen) add(role, chosen.brand, chosen.m, state.subs, chosen.each, "Instead of the series sub, " + (s.sub.brand || s.brand) + " " + s.sub.m + " (" + money(s.sub.each) + ")" + (chosen.level !== s.tier ? "; " + chosen.brand + "'s " + chosen.level + "-level sub, the closest it makes" : "") + (chosen.note ? "; " + chosen.note : ""), "sub", { sku: chosen.sku });
       else add(role, s.sub.brand || s.brand, s.sub.m, state.subs, s.sub.each,
-        (s.subAlt ? "Series alternative: " + s.subAlt.m + " (" + money(s.subAlt.each) + (s.subAlt.note ? "; " + s.subAlt.note : "") + "). " : "") + "Or tap a brand above: " + subAlts(s.tier).map(function (p) { return p.brand + " " + p.m + " (" + money(p.each) + ")"; }).join(", "), "sub");
+        (s.subAlt ? "Series alternative: " + s.subAlt.m + " (" + money(s.subAlt.each) + (s.subAlt.note ? "; " + s.subAlt.note : "") + "). " : "") + "Or tap a brand above: " + subAlts(s.tier).map(function (p) { return p.brand + " " + p.m + " (" + money(p.each) + ", SKU " + p.sku + ")"; }).join(", "), "sub");
     }
     return { series: s, lines: lines, total: lines.reduce(function (a, l) { return a + l.total; }, 0) };
   }
@@ -1515,7 +1510,7 @@
     const spare = x.spare ? "room for " + x.spare + " more speaker" + (x.spare > 1 ? "s" : "") : "";
     const meta = [verdict, esc(power), esc(spare), cap > 0 ? "system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "", picked ? "your pick" : on ? "in use" : ""].filter(Boolean).join(" · ");
     const act = "<button type='button' class='btn' data-pick='" + esc(key) + "'>" + (picked ? "Unpick" : x.fits ? "Pick" : "Pick over budget") + "</button>";
-    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small'>" + meta + "</div></div>" +
+    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small coach'>" + skuTxt(unitSkus(a)).slice(3) + "</div><div class='muted small'>" + meta + "</div></div>" +
       "<div class='price'>" + money(a.price) + "</div>" + act + "</div>";
   }
   // The picker: a brand filter, then one group per tier rating, cheapest first. With a budget on, the units that fit come first; the rest of the tier
@@ -1634,9 +1629,21 @@
   }
 
   // A package line carries its own SKU: the name lookup would match the amp inside its name (the WiiM Amp) and send the link to the amp.
+  // " · SKU 1234567" for an option in a list; "no SKU on file" when there is none.
+  function skuTxt(k) { return k ? " · SKU " + esc(k) : " · no SKU on file"; }
+  // Every box in a unit with its own SKU: a processor-and-amps combo prints one per box, with the count.
+  function unitSkus(a) {
+    if (!a.parts || !a.parts.length) return a.sku || SALES.sku(a.brand + " " + a.m) || null;
+    const one = function (n) { return PART_SKU[n] || SALES.sku(n + " ") || null; };
+    const counts = {}, order = []; boxesFor(a).forEach(function (b) { if (!counts[b.name]) { counts[b.name] = 0; order.push(b.name); } counts[b.name]++; });
+    const list = a.m.indexOf(" + ") >= 0 ? [SALES.sku(a.brand + " " + a.m.split(" + ")[0]) || "?"] : [];
+    order.forEach(function (n) { list.push((one(n) || "?") + (counts[n] > 1 ? " ×" + counts[n] : "")); });
+    return list.join(" + ");
+  }
   function lineSku(l) { if (l.keyed) return l.sku || null; if (l.nosku) return null; if (l.bundle) return l.sku || null; return SALES.sku(l.brand + " " + l.model) || l.sku || null; }
   function skuHtml(l) {
     if (l.nosku || l.keyed) return "";
+    if (l.unit && l.unit.parts && l.unit.parts.length) return "<span class='sku coach'>SKU " + esc(unitSkus(l.unit)) + "</span>";
     const key = l.brand + " " + l.model;
     const k = lineSku(l);
     return "<span class='sku coach'>" + (k ? "SKU " + esc(k) : "no SKU on file") + " <button type='button' data-skukey='" + esc(key) + "'>" + (k ? "edit" : "add") + "</button></span>";
@@ -1788,7 +1795,7 @@
   const AQ_HDMI = { brand: "AudioQuest", model: "Forest 48 in-wall HDMI cable, 4.9 ft", each: 129.95, sku: "6428720" };
   const AQ_SUB = { brand: "AudioQuest", model: "Black Lab RCA subwoofer cable, 26.2 ft", each: 119.95, sku: "2877518" };
   const ACC_KIT = {
-    value: { hdmi: { brand: "Rocketfish", model: "Ultra High Speed HDMI 2.1 cable, 6 ft", each: 25 }, sub: { brand: "Rocketfish", model: "Subwoofer RCA cable, 25 ft", each: 25 }, surge: true },
+    value: { hdmi: { brand: "Rocketfish", model: "8K Ultra High Speed HDMI 2.1 cable, 8 ft", each: 54.99, sku: "6430950" }, sub: { brand: "Rocketfish", model: "Subwoofer cable, 12 ft", each: 22.99, sku: "9807361" }, surge: true },
     mid: { hdmi: AQ_HDMI, sub: AQ_SUB, surge: true },
     premium: { hdmi: AQ_HDMI, sub: AQ_SUB, power: { brand: "PowerQuest", model: "303 power conditioner", each: 529.95, sku: "6559369" },
       streamer: { brand: "WiiM", model: "Pro Plus streamer", each: 249, sku: "6685646", defOn: false },
@@ -1832,8 +1839,8 @@
   const AQ_FIREBIRD_7 = { brand: "AudioQuest", model: "FireBird 48 HDMI cable, 7.4 ft", each: 2450, sku: "6428771" };
   // The cable choices in price order, which is the order the picker lists them.
   const HDMI_OPTS = [ACC_KIT.value.hdmi, AQ_PEARL_2, AQ_PEARL, AQ_PEARL_7, AQ_PEARL_9, AQ_FOREST_2, AQ_HDMI, AQ_CINNAMON_2, AQ_FOREST_9, AQ_CINNAMON, AQ_CINNAMON_7, AQ_PEARL_16, AQ_CINNAMON_9, AQ_CARBON_2, AQ_CARBON, AQ_FOREST_16, AQ_CARBON_7, AQ_CINNAMON_16, AQ_VODKA_2, AQ_VODKA, AQ_VODKA_7, AQ_VODKA_9, AQ_THUNDERBIRD_2, AQ_THUNDERBIRD_4, AQ_THUNDERBIRD_7, AQ_THUNDERBIRD, AQ_FIREBIRD_7, AQ_FIREBIRD, AQ_DRAGON];
-  const SURGE8 = { brand: "Rocketfish", model: "8-outlet surge protector", each: 60 };
-  const SURGE6 = { brand: "Rocketfish", model: "6-outlet surge protector", each: 40 };
+  const SURGE8 = { brand: "Rocketfish", model: "12-outlet surge protector, USB-C", each: 69.99, sku: "6670960" };
+  const SURGE6 = { brand: "Rocketfish", model: "6-outlet surge protector, USB-C", each: 39.99, sku: "6670965" };
   const PQ2 = { brand: "PowerQuest", model: "2 6-outlet surge protector", each: 279.95, sku: "6320328" };
   const POWER_RECEIVER_OPTS = [SURGE8, PQ2, ACC_KIT.premium.power, ACC_KIT.reference.power];
   const POWER_BAR_OPTS = [SURGE6, PQ2, ACC_KIT.premium.power, ACC_KIT.reference.power];
@@ -1843,7 +1850,7 @@
     const s = r.series; const kit = ACC_KIT[kitLevel(s, rc)] || ACC_KIT.value; const out = [];
     const add = function (id, role, a, qty, note, defOn) {
       const saved = state.acc[id];
-      out.push({ id: id, role: role, brand: a.brand, model: a.model, qty: qty, each: a.each, sku: a.sku || null, note: note || "", total: qty * a.each, on: saved === undefined ? defOn !== false : saved !== false,
+      out.push({ id: id, role: role, brand: a.brand, model: a.model, qty: qty, each: a.each, sku: a.sku || SALES.sku(a.brand + " " + a.model) || null, note: note || "", total: qty * a.each, on: saved === undefined ? defOn !== false : saved !== false,
         pick: id === "hdmi" ? "hdmi" : id === "subcable" ? "sub" : id === "surge" || id === "conditioner" ? "power" : null, ref: a.brand + " " + a.model });
     };
     if (s.bar) {
@@ -1867,16 +1874,17 @@
     const longest = Math.max(20, state.around >= 3 ? 10 : 0, state.around >= 5 ? 40 : 0, state.around >= 7 ? 50 : 0, state.around >= 9 ? 40 : 0, hRun);
     const demand = !!demanding(s) || !!s.lcr;
     const thick = arch || (demand && longest > 25) || longest > 50;
-    const spools = Math.ceil(ft / 100);
-    const wire = thick ? { m: "14 AWG CL2/CL3 in-wall speaker wire, 100 ft", each: 60 } : { m: "16 AWG speaker wire, 100 ft", each: 40 };
-    add("wire", "Speaker wire", { brand: "Rocketfish", model: wire.m, each: wire.each }, spools, "about " + ft + " ft of runs, longest " + longest + " ft" + (arch ? "; in-wall rated where it goes inside a wall or ceiling" : thick ? (demand ? "; 14 gauge for a 4-ohm load" : "; 14 gauge for runs over 50 ft") : ""));
+    const heavyWire = (demand && longest > 25) || longest > 50; // 14 gauge; otherwise an in-wall job takes the CL2-rated 16 gauge
+    const wire = heavyWire ? { m: "14 AWG CL2/CL3 in-wall speaker wire, 100 ft", each: 60, ft: 100, brand: "Any brand" } : arch ? { m: "16 AWG flat CL2 in-wall speaker wire, 50 ft", each: 49.99, sku: "6401930", ft: 50 } : { m: "16 AWG speaker wire, 100 ft", each: 49.99, sku: "6404078", ft: 100 };
+    const spools = Math.ceil(ft / wire.ft);
+    add("wire", "Speaker wire", { brand: wire.brand || "Rocketfish", model: wire.m, each: wire.each, sku: wire.sku }, spools, "about " + ft + " ft of runs, longest " + longest + " ft" + (!heavyWire && arch ? "; in-wall rated where it goes inside a wall or ceiling" : heavyWire ? (demand ? "; 14 gauge for a 4-ohm load" : "; 14 gauge for runs over 50 ft") : ""));
     if (state.subs > 0) add("subcable", "Subwoofer cable", accPicked("sub", kit.sub, SUB_OPTS), state.subs, state.subs === 2 ? "one per sub" : "");
     // A package's amp stands in for the receiver, so rc is null for it. A WiiM in a package takes one ARC cable, the same as a WiiM receiver line.
     const pkgAmp = rc ? null : ampInBundle(s); const wiimAmp = !!(rc && rc.wiim) || !!(pkgAmp && pkgAmp.brand === "WiiM");
     const hdmiQty = (rc && rc.sonos) || wiimAmp ? 1 : 2;
     add("hdmi", "HDMI", accPicked("hdmi", kit.hdmi, HDMI_OPTS), hdmiQty, rc && rc.sonos ? "TV eARC to the Amp" : wiimAmp ? "TV HDMI ARC to the WiiM; sources stay on the TV" : "TV eARC to receiver, plus the main source; 48 Gbps for 4K120 and 8K");
     const ch = channels(s);
-    add("banana", "Connectors", { brand: "Rocketfish", model: "Banana plugs, 12-pack", each: 25 }, Math.ceil(ch / 3), "4 per channel, " + ch + " channels");
+    add("banana", "Connectors", { brand: "Rocketfish", model: "Banana plugs, 4-pack", each: 14.99, sku: "6404970" }, ch, "one pack per channel, both ends of the wire");
     // Power follows the receiver's draw: a separates or 11-channel-plus receiver is heavy and steps up one conditioner.
     const heavy = !!rc && !rc.sonos && !rc.wiim && (!!rc.separates || (rc.key || 0) >= 11);
     const kl = kitLevel(s, rc);
@@ -1891,9 +1899,9 @@
   // One cable or power line. A line with a pick shows every option as a select, each with the whole system's total (and the amount over, if any).
   function accHtml(a, opts) {
     const pick = a.pick && opts && opts.length ? "<label class='accpick'><span class='muted small'>Pick</span><select data-accpick='" + a.pick + "' aria-label='" + esc(a.role) + " choice'>" +
-      opts.map(function (x) { return "<option value='" + esc(accKey(x.o)) + "'" + (accKey(x.o) === a.ref ? " selected" : "") + ">" + esc(x.o.brand + " " + x.o.model + " · " + money(x.o.each)) + (budgetCap() > 0 ? " · system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "") + "</option>"; }).join("") + "</select></label>" : "";
+      opts.map(function (x) { return "<option value='" + esc(accKey(x.o)) + "'" + (accKey(x.o) === a.ref ? " selected" : "") + ">" + esc(x.o.brand + " " + x.o.model + " · " + money(x.o.each)) + skuTxt(x.o.sku) + (budgetCap() > 0 ? " · system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "") + "</option>"; }).join("") + "</select></label>" : "";
     return "<div class='aline" + (a.on ? "" : " off") + "'><input type='checkbox' data-acc='" + a.id + "'" + (a.on ? " checked" : "") + " aria-label='Include " + esc(a.model) + "'>" +
-      "<div><div class='role'>" + esc(a.role) + "</div><div class='model'>" + esc(a.brand + " " + a.model) + "</div><div class='qty'>" + a.qty + " × " + money(a.each) + (a.note ? " · " + esc(a.note) : "") + (a.sku ? " · <a href='https://www.bestbuy.com/site/" + a.sku + ".p' target='_blank' rel='noopener'>SKU " + esc(a.sku) + "</a>" : "") + "</div>" + pick + "</div>" +
+      "<div><div class='role'>" + esc(a.role) + "</div><div class='model'>" + esc(a.brand + " " + a.model) + "</div><div class='qty'>" + a.qty + " × " + money(a.each) + (a.note ? " · " + esc(a.note) : "") + (a.sku ? " · <a href='https://www.bestbuy.com/site/" + a.sku + ".p' target='_blank' rel='noopener'>SKU " + esc(a.sku) + "</a>" : " · " + skuHtml(a)) + "</div>" + pick + "</div>" +
       "<div class='price'>" + money(a.total) + "</div></div>";
   }
   $("accLines").addEventListener("change", function (e) {
@@ -2228,7 +2236,7 @@
     } else { const ai = s.bar ? null : ampInBundle(s); out.push(s.bar ? "RECEIVER: none needed; the bar is the amplifier (TV connects over HDMI eARC)" : ai ? "RECEIVER: " + ai.brand + " " + ai.m + " — included in the package above" : "RECEIVER: customer's own"); }
     powerNotes(s, rc, r.lines, ampInBundle(s)).forEach(function (w) { out.push("  NOTE: " + plainNote(w.html)); });
     out.push("", "CABLES AND ACCESSORIES");
-    acc.forEach(function (a) { out.push("  " + a.role + ": " + a.model + " — " + a.qty + " × " + money(a.each) + " = " + money(a.total)); });
+    acc.forEach(function (a) { out.push("  " + a.role + ": " + a.brand + " " + a.model + (a.sku ? " [SKU " + a.sku + "]" : "") + " — " + a.qty + " × " + money(a.each) + " = " + money(a.total)); });
     out.push("  Accessories subtotal: " + money(accSum));
     out.push("", "SYSTEM TOTAL: " + money(grand));
     const p = SALES.plan(grand);
@@ -2244,14 +2252,14 @@
     const all = r.lines.concat(rc ? [rc] : []);
     const out = ["SKUs · " + r.series.brand + " " + r.series.series + " · " + configString()];
     const missing = [];
-    all.forEach(function (l) { if (l.nosku) return; const k = lineSku(l); if (k) out.push(k + "  × " + l.qty + "  " + l.brand + " " + l.model); else missing.push(l.brand + " " + l.model); });
+    all.forEach(function (l) { if (l.nosku) return; if (l.unit && l.unit.parts && l.unit.parts.length) { unitLines(r.series, l).forEach(function (x) { out.push(x); }); return; } const k = lineSku(l); if (k) out.push(k + "  × " + l.qty + "  " + l.brand + " " + l.model); else missing.push(l.brand + " " + l.model); });
     if (missing.length) out.push("", "No SKU on file (add it on the line): " + missing.join("; "));
-    out.push("", "Cables: " + accessories(r, rc).filter(function (a) { return a.on; }).map(function (a) { return a.qty + " × " + a.brand + " " + a.model; }).join("; "));
+    out.push("", "Cables: " + accessories(r, rc).filter(function (a) { return a.on; }).map(function (a) { return "\n" + (a.sku || "no SKU") + "  × " + a.qty + "  " + a.brand + " " + a.model; }).join(""));
     return out.join("\n");
   }
   // Scope of work in the Custom SOW Fill Out format: Room Name, Equipment, Scope, Watch, Listen, Disclaimers. Room Control only when there is automation.
   // Part SKUs for the amplifier boxes in a combo, only where on file (norrito, checked). Any other box prints "no SKU on file".
-  const PART_SKU = { "Rotel RMB-1587 MKII": "6571770", "Rotel RMB-1585 MKII": "6571702", "Rotel RMB-1555": "5708426", "Rotel RB-1552 MKII": "5708743", "Marantz AMP 10": "6522067", "Arcam AVA15": "6679268" };
+  const PART_SKU = { "Rotel RMB-1587 MKII": "6571770", "Rotel RMB-1585 MKII": "6571702", "Rotel RMB-1555": "5708426", "Rotel RB-1590": "5708756", "Rotel RB-1552 MKII": "5708743", "Marantz AMP 10": "6522067", "Arcam AVA15": "6679268" };
   // The SOW lines for a separates unit: the processor, then each amplifier box with its quantity, so every box in a combo is ordered.
   function unitLines(s, rc) {
     const whole = rc.brand + " " + rc.model;
@@ -2274,7 +2282,7 @@
     const out = ["ROOM NAME", b(room), "", "EQUIPMENT"];
     r.lines.forEach(function (l) { const k = lineSku(l); out.push(b((l.included ? "" : l.qty + " × ") + l.brand + " " + l.model + (k ? " (SKU " + k + ")" : "") + " — " + l.role.replace(/ · .*$/, "").toLowerCase())); });
     if (s.bar) {
-      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
       out.push("", "SCOPE");
       out.push(b(state.barMount === "wall" ? "Wall-mount the soundbar centered under the display; confirm clearance below the TV mount and route power behind the wall where code allows" : "Place the soundbar centered on the console under the display; confirm it does not block the TV's IR window"));
       if (barHasSub(s)) out.push(b("Place the wireless subwoofer on the front wall near an outlet; pair it to the bar and confirm the link"));
@@ -2297,7 +2305,7 @@
     }
     if (s.lcr) {
       if (rc) out.push(b(rc.qty + " × " + rc.brand + " " + rc.model + (SALES.sku(rc.brand + " " + rc.model) ? " (SKU " + SALES.sku(rc.brand + " " + rc.model) + ")" : "") + " — amp for the passive front three"));
-      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+      acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
       out.push("", "SCOPE");
       out.push(b("Mount the three speakers as one left, center and right array below or above the display, tweeters at ear height, aimed toward the main seat"));
       if (state.subs > 0) out.push(b("Place " + (state.subs === 2 ? "two subwoofers" : "the subwoofer") + " in a front corner; sub crawl for the best spot; crossover at 80 Hz"));
@@ -2317,7 +2325,7 @@
       return out.join("\n");
     }
     if (rc) unitLines(s, rc).forEach(function (l) { out.push(b(l)); }); else if (ampInBundle(s)) out.push(b("1 × " + ampInBundle(s).brand + " " + ampInBundle(s).m + " — amplifier, included in the package above")); else out.push(b("Receiver: customer's existing unit (confirm channel count and its rating for the speakers' load)"));
-    acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.note ? " (" + a.note + ")" : ""))); });
+    acc.forEach(function (a) { out.push(b(a.qty + " × " + a.brand + " " + a.model + (a.sku ? " (SKU " + a.sku + ")" : "") + (a.note ? " (" + a.note + ")" : ""))); });
     out.push("", "SCOPE");
     if (s.arch) {
       out.push(b(state.fronts === "tower" ? "Cut in and mount L/R in-wall speakers flanking the display at ear height; aim toward main seat" : "Cut in L/R in-ceiling speakers above the display wall; aim pivoting drivers toward main seat"));

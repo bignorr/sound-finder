@@ -32,7 +32,7 @@
       ["Ci200.2CR", "8 in in-ceiling (Ci-C), each.", "$499.99 each", "norrito"],
       ["Ci130.2CS", "5.25 in square in-wall / in-ceiling (Ci-C), each. Small rooms.", "$299.99 each", "norrito"],
       ["Ci200QL", "8 in Uni-Q rectangular in-wall, each.", "$599.99 each", "KEF list; norrito lists it without a price"],
-      ["Ci-E Series 8 in", "8 in in-ceiling, E Series, pair. 5.0 stars.", "verify", "norrito lists it; price not on the page when pulled"],
+      ["Ci200ER", "8 in in-ceiling, E Series, pair. 5.0 stars.", "$499.99 pair", "norrito"],
       ["Ci130QRfl / Ci130QSfl", "5.25 in Uni-Q flush-mount, round or square, each. Frameless, sits flush with the drywall.", "$599.99 each", "norrito"],
       ["Ci3120QLM-THX", "Dual 4.75 in + Uni-Q in-wall, THX Select, each. The compact in-wall LCR between Ci4100QL and Ci3160RLM.", "$1,299.99 each", "norrito"],
     ],
@@ -128,7 +128,6 @@
     "vx-t": [
       ["VX62", "6.5 in 2-way in-wall, pair. Rectangle. The step up from Mag for a front stage.", "$550 pair", ""],
       ["VX62 LCR", "6.5 in LCR in-wall, each. Left, center or right under the screen.", "$440 each", ""],
-      ["VX62 rectangle single", "One VX62 in-wall.", "$275 each", ""],
       ["VX62R", "6.5 in 2-way in-ceiling, pair. Medium round.", "$550 pair", "single $275"],
       ["VX62R SST", "6.5 in single-stereo in-ceiling, each. One speaker, both channels.", "$470 each", "norrito"],
       ["VX62R TL", "6.5 in thin-line in-ceiling, pair. Shallow ceilings.", "$560 pair", "single $279.99; TL SST single about $535"],
@@ -138,8 +137,8 @@
       ["VX64R", "6.5 in 2-way in-ceiling, pair. Pivoting woofer and tweeter; the step between VX62R and VX66R.", "$670 pair", "norrito"],
       ["VX66R", "6.5 in 2-way in-ceiling, pair. Top VX 6.5: ceramic tweeter, the one for a main room.", "$965 pair", "norrito; single-stereo VX66R SST $660 each"],
       ["VX66R TL", "6.5 in thin-line in-ceiling, pair.", "$1,045 pair", "norrito"],
-      ["VXXT6R", "6.5 in Visual Experience Extreme indoor/outdoor in-ceiling, pair. Covered patios, saunas, bathrooms.", "$1,050 pair", "Sonance dealer list; norrito lists it"],
-      ["VX80R", "8 in in-ceiling, pair.", "verify", "norrito lists it; VX82R single is $577.50"],
+      ["VXXT6R", "6.5 in Visual Experience Extreme indoor/outdoor in-ceiling, each. Covered patios, saunas, bathrooms.", "$549.99 each", "norrito"],
+      ["VX80R", "8 in 2-way in-ceiling, each. Entry VX 8 in.", "$280 each", "norrito"],
     ],
     "vp-t": [
       ["VP62 LCR", "6.5 in 2-way in-wall LCR, each. 90 dB, 45 Hz. The in-wall front stage to spec.", "$415 each", "clearance units seen at $102.99"],
@@ -150,14 +149,13 @@
     "is-t": [
       ["IS8", "8 in 2-way invisible in-wall / in-ceiling, pair. 40 Hz to 30 kHz, 86 dB. Cutout 16.1 x 24.1 in.", "$2,120 pair", "$1,060 each; open-box from $1,635.99"],
       ["IS6", "6.5 in 2-way invisible, pair. 50 Hz to 30 kHz, 84 dB. Cutout 16.1 x 16.1 in.", "$1,515 pair", "$757.50 each"],
-      ["IS10", "10 in 2-way invisible, pair. The big invisible for a main room; demo in some stores.", "$3,025 pair", "norrito"],
+      ["IS10", "10 in 2-way invisible, each. The big invisible for a main room; demo in some stores.", "$1,512.50 each", "norrito"],
     ],
     "out-t": [
       ["Mariner MX52", "5.25 in 2-way outdoor surface mount, pair. IP66, white or black.", "$470 pair", "open-box from $222.99"],
       ["Mariner MX52 SST", "5.25 in single-stereo outdoor, each. One speaker for a small patio.", "$425 each", ""],
       ["Mariner MX56", "5.25 in outdoor, pair, with deeper bass driver.", "$580 pair", ""],
       ["Mariner MX62", "6.5 in 2-way outdoor surface mount, pair. The main patio speaker.", "$690 pair", "open-box from $292.99"],
-      ["Mag outdoor systems", "MAG6.1 landscape, MAGO6SYSV3 2.0, MAGROCKS2.1: see the Mag table.", "$649 to $1,499", "powered by Sonos where noted"],
     ],
     "subs-t": [
       ["MS10SUB", "10 in 275 W powered cabinet sub, black. The sub in every Mag system; fine on its own for a 5.1.", "$429", "comp $649.99; seen at $349.99"],
@@ -171,11 +169,10 @@
     "bars-t": [
       ["SB46L", "3.0-channel passive soundbar, adjustable width for 70 to 80 in TVs. Needs an AVR or amp.", "$2,420", "open-box from $2,177.99"],
       ["SB46-75", "3.0-channel passive soundbar, fixed width for a 75 in TV.", "$2,420", "open-box from $1,863.99"],
-      ["SB46M", "3.0-channel passive soundbar, adjustable medium width for 50 to 65 in TVs, 12 drivers.", "price in cart", "norrito"],
+      ["SB46M", "3.0-channel passive soundbar, adjustable medium width for 50 to 65 in TVs, 12 drivers.", "$2,120", "norrito"],
     ],
     "yam-t": [
       ["NS-IC600", "6.5 in 2-way in-ceiling, pair. 558 reviews, 4.7 stars. On clearance, so it will not last; the cheapest brand-name ceiling pair on the floor while it does.", "$153.99 pair", "norrito; clearance, was $219.95"],
-      ["NS-AW294", "Indoor/outdoor 2-way, pair.", "$219.95 pair", "confirmed"],
     ],
     "sonos-t": [
       ["In-Ceiling 6 in", "6.5 in 2-way in-ceiling, pair, white. Trueplay-tuned by Sonos Amp. 4.8 stars, 45 reviews.", "$679 pair", "norrito; comp $729, seen at $589.99"],
@@ -187,7 +184,6 @@
     "russ-t": [
       ["6.5 in all-purpose in-ceiling", "Each. 0.75 in pivoting silk tweeter, polypropylene woofer, toolless install, paintable grille.", "$218 each", "confirmed; a second listing at $229"],
       ["6.5 in enhanced-performance in-ceiling", "Each. The step-up driver set for a main room.", "$399 each", "confirmed"],
-      ["Acclaim 5 Series 5.25 in Outback Mk 2", "Indoor/outdoor/bookshelf pair, black. Patios and garages.", "price in cart", "norrito; the 6.5 in and the white versions are marketplace only"],
     ],
     "amps-t": [
       ["UA 2-125", "2-channel 125 W into 8 ohms DSP amplifier, ultra-compact, SonARC app. Drives a pair of ceiling or outdoor speakers from a streamer.", "$999.99", ""],

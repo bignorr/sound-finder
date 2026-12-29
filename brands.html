@@ -242,12 +242,14 @@
   // silhouette per table when the model name alone does not say what it is
   const HINT = { "mag-t": "arch", "vx-t": "arch", "vp-t": "arch", "is-t": "arch", "out-t": "bookshelf", "subs-t": "sub", "bars-t": "bar", "amps-t": "amp",
     "klipsch-t": "arch", "polk-t": "arch", "kef-t": "arch", "ml-t": "arch", "deftech-t": "arch", "bw-t": "arch", "jbl-t": "arch" };
+  // The product page and its SKU when one is on file, a search when it is not.
+  function skuLink(name, search) { const k = window.SF_SALES.sku(name); return k ? "<a href='https://www.bestbuy.com/site/" + k + ".p' target='_blank' rel='noopener'>Open on norrito</a> <span class='muted'>SKU " + esc(k) + "</span>" : "<a href='" + search + "' target='_blank' rel='noopener'>Find on norrito</a> <span class='muted'>no SKU on file</span>"; }
   Object.keys(T).forEach(function (id) {
     document.getElementById(id).innerHTML = T[id].map(function (r) {
       const pic = window.SF_IMG ? window.SF_IMG.thumb((BRAND[id] || "Sonance") + " " + r[0], HINT[id] || null) : "";
       return "<div class='trow'>" + pic + "<div class='m'>" + esc(r[0]) + "</div><div class='p'>" + esc(r[2]) + "</div>" +
         "<div class='d'>" + esc(r[1]) + "</div>" + (r[3] ? "<div class='c'>" + esc(r[3]) + "</div>" : "") +
-        (r[2] ? "<div class='f'><a href='" + bby(r[0], id) + "' target='_blank' rel='noopener'>Find on norrito</a></div>" : "") + "</div>";
+        "<div class='f'>" + skuLink((BRAND[id] || "Sonance") + " " + r[0], bby(r[0], id)) + "</div></div>";
     }).join("");
   });
   // REL, Rotel and Arcam (SF_EXTRA in bars.js).

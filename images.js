@@ -16,12 +16,12 @@
     ["rp-1200sw", 6535044], ["rp-1000sw", 6535045], ["rp-1400sw", 6535043], ["rp-1600sw", 6535046],
     ["cdt-5650-c ii", 6636745], ["cdt-5800-c ii", 5708524], ["cdt-2650-c ii", 1556883], ["r-5502-w ii", 6552294],
     // Polk
-    ["es60", 6477933], ["es20", 6477927], ["es35", 6477935], ["es10", 6477928], ["r700", 6465718], ["r600", 6613895], ["r400", 6465719], ["r200", 6465726], ["r900", 6465723],
+    ["es60", 6477933], ["es20", 6477927], ["es35", 6477935], ["es10", 6477928], ["r700", 6465718], ["reserve r500", 6465724], ["r600", 6613895], ["r400", 6465719], ["r200", 6465726], ["r900", 6465723],
     ["hts 12", 6170709], ["hts 10", 6170705], ["mxt12", 6477906],
     ["265-rt", 4215141], ["265-ls", 4215104], ["70-rt", 4215133], ["90-rt", 4215111], ["rc6s", 3992911],
     // Bowers & Wilkins
     ["603 s3", 6551308], ["606 s3", 6553109], ["htm6 s3", 6554271], ["703 s3", 6517787], ["704 s3", 6517799], ["706 s3", 6517786], ["707 s3", 6517791], ["705 s3", 6517797], ["htm71 s3", 6517806], ["htm72 s3", 6517810],
-    ["ccm362", 3527067], ["ci300 in-wall", 5160065], ["marine 6", 5711051], ["ccm664", 3526174], ["ccm665", 2155658], ["ccm663sr", 2155524], ["ccm663rd", 6404055], ["ccm662", 2155612], ["ccm632", 4595047],
+    ["ccm362", 3527067], ["ccm382", 2472944], ["ci300 in-wall", 5160065], ["marine 6", 5711051], ["ccm664", 3526174], ["ccm665", 2155658], ["ccm663sr", 2155524], ["ccm663rd", 6404055], ["ccm662", 2155612], ["ccm632", 4595047],
     ["ccm684", 2156038], ["ccm683", 2165036], ["ccm682", 2156074], ["cwm664", 2165063], ["cwm652", 2156047],
     ["ccm7.5 s2", 6376573], ["ccm7.3 s2", 6376570], ["cwm7.5 s2", 6376597], ["cwm7.4 s2", 6376593], ["cwm7.3 s2", 6376591], ["cwm8.5d", 5799118],
     ["asw610", 6290723], ["asw608", 6290726], ["db4s", 6117900],
@@ -33,7 +33,7 @@
     [" mc6-ht", 6457010], [" mc6", 6456997], [" mc8", 6457016], [" mc4", 6457008], [" mw6", 6457015], [" mw4lcr", 6457009],
     ["xtc8-ht", null], ["xtc8", 6457017], ["xtw6lcr", 6457006], ["xtw6", 6457019], ["xtw5lcr", 6457021],
     [" ic6", 6332276], [" ic8", 6333173], [" iw6", 6332277], [" iw5lcr", 6332275],
-    ["helos 12", 9315064], ["helos 22", 9315143], ["icon 3xw", 6402428], ["tribute 5xw", 6402425], ["dynamo in-wall", 6552338],
+    ["helos 12", 9315064], ["helos 22", 9315143], ["icon 3xw", 6402428], ["tribute 5xw", 6402425], ["dynamo in-wall", 6552338], ["dynamo iw-s", 6552338], ["dynamo 12", 6587721],
     // SVS
     ["prime tower", 5707702], ["prime pinnacle", 6346721], ["prime center", 5707703], ["prime bookshelf", 5707736], ["prime satellite", 5707732], ["prime elevation", 5707717],
     ["ultra evolution tower", 6580394], ["ultra evolution bookshelf", 6580380], ["ultra evolution center", 6580388], ["ultra evolution nano", 6580386], ["ultra evolution elevation", 6580396],
@@ -41,18 +41,18 @@
     // REL
     ["t/7x", 6492838], ["t/9x", 6492847],
     // DALI
-    ["oberon 7", 6450885], ["oberon 5", 6528843], ["oberon 3", 6450909], ["oberon vokal", 6450887],
+    ["oberon 7", 6450885], ["oberon 5", 6528843], ["oberon 3", 6450909], ["oberon vokal", 6450887], ["oberon 1", 6450893],
     // Definitive Technology
     ["dm70", 6532522], ["dm60", 6532524], ["dm40", 6532525], ["dm80", 6532832], ["dm90", 6532730], ["dm30", 6532526], ["dm20", 6532521], ["dm10", 6532523],
     ["dc-65 pro si", 6563224], ["dc-65 pro", 6564542], ["dc-65 max", 6564545], ["dw-65 pro", 6563223], ["dw-80 pro", 6563220], ["dw-65 max", 6563216], ["dw max sur", 6563214],
     ["dc-80 max sur", 6563213], ["dc-80 max", 6563219], ["dc-80 pro", 6563221], ["dw-45 max", 6563222],
-    ["di 6.5r", 5977373], ["di 6.5lcr", 5977415], ["lcr-65", 6563249], ["lcr-85", 6563251], ["lcr-525", 6563218],
+    ["di 6.5r", 5977373], ["di 6.5lcr", 5977415], ["lcr-65", 6563249], ["lcr-85", 6563251], ["lcr-525", 6563218], ["lcr-650", 6563215],
     ["descend dn12", 6470268], ["descend dn10", 6467273],
     // KEF
     ["q11 meta", 6590360], ["q7 meta", 6590361], ["q6 meta", 6590367], ["q3 meta", 6590373], ["q8 meta", 6590375], ["q concerto", 6590363],
     ["r11 meta", 6534272], ["r7 meta", 6534452], ["r6 meta", 6534457], ["r5 meta", 6534463], ["r3 meta", 6534447], ["r2 meta", 6534459], ["r8 meta", 6534460], ["reference 5", 6502497],
     ["kube 10 mie", 6576945], ["kube 12 mie", 6576947], ["kube 15 mie", 6576950], ["kc62", 6450813],
-    ["ci160qr", 6204540], ["ci160qs", 6204535], ["ci200qr", 6204542], ["ci160ql", 6204532], ["ci160rr-thx", 6413896], ["ci200rr-thx", 6382214], ["ci200rs-thx", 6382213],
+    ["ci160qr", 6204540], ["ci160qs", 6204535], ["ci200qr", 6204542], ["ci160ql", 6204532], ["ci200ql", 6204539], ["ci200er", 6197969], ["ci160rr-thx", 6413896], ["ci200rr-thx", 6382214], ["ci200rs-thx", 6382213],
     ["ci4100ql-thx", 6204534], ["ci3160rlm-thx", 6566992], ["ci5160rlm-thx", 6566972], ["ci3160rlb-thx", 6382205],
     ["ci160crds", 6830235], ["ci200.2cr", 6197964], ["ci130.2cs", 6197963], ["ci160es", 6474476], ["ci160.2cl", 6197977], ["ci160.2cs", 6197980], ["ci130qrfl", 6413898], ["ci130qsfl", 6422080], ["ci3120qlm", 6664631],
     // JBL architectural
@@ -61,17 +61,17 @@
     // Monitor Audio
     ["bronze 50", 13220761],
     // Sonance
-    ["mag6r", 5852330], ["mag8r", 6342750], ["mag5.1r", 6196627], ["mag5.1 premium", 6401739], ["sstvaudio", 6408707], ["xio soundbar", 6639178], ["motion 3.0-channel soundbar", 6031100], ["sb46-85", 6341801], ["sb46l", 5683586], ["sb46m", 5683431], ["mago6sysv3", 6438662], ["mag6.1 landscape", 6440405], ["magrocks2.1", 6442556], ["ua 2-125 arc", 6635174], ["r-s202", 5037100], ["ms10sub", 6360974], ["vx62 6.5 in in-wall", 6575407], ["impact i8", 6221808], ["impact i10", 6221819], ["impact i12", 6254653], ["sb46m", 5683431],
+    ["mag6r", 5852330], ["mag8r", 6342750], ["mag5.1r", 6196627], ["mag5.1 premium", 6401739], ["sstvaudio", 6408707], ["xio soundbar", 6639178], ["motion 3.0-channel soundbar", 6031100], ["sb46-85", 6341801], ["sb46l", 5683586], ["sb46m", 5683431], ["mago6sysv3", 6438662], ["mag6.1", 6440405], ["magrocks2.1", 6442556], ["ua 2-125 arc", 6635174], ["r-s202", 5037100], ["ms10sub", 6360974], ["vx62 6.5 in in-wall", 6575407], ["impact i8", 6221808], ["impact i10", 6221819], ["impact i12", 6254653], ["sb46m", 5683431],
     ["vp62 lcr", 5683584], ["vp62 rectangle", 5683434], ["vp66r", 5683526], ["vp62r sst", 5683575],
-    ["vx62r tl sst", 6624214], ["vx62r tl", 6624217], ["vx62r sst", 6597099], ["vx62r", 6575405], ["vx82r", 6608189], ["vx60r", 6575410], ["vx64r", 6575412], ["vx66r sst", 6597103], ["vx66r tl", 6624216], ["vx66r", 6575408], ["vx62 lcr", 6597097], ["vx42", 6579697],
-    ["is6", 6444860], ["is8", 6444932],
+    ["vx62r tl sst", 6624214], ["vx62r tl", 6624217], ["vx62r sst", 6597099], ["vx62r", 6575405], ["vx82r", 6608189], ["vx60r", 6575410], ["vx64r", 6575412], ["vx66r sst", 6597103], ["vx66r tl", 6624216], ["vx66r", 6575408], ["vx62 lcr", 6597098], ["vx62", 6575407], ["vx80r", 6579695], ["vxxt6r", 6632753], ["vx42", 6579697],
+    ["is6", 6444860], ["is8", 6444932], ["is10", 6450844], ["mx56", 6590106],
     ["mx62", 6590101], ["mx52 sst", 6590114], ["mx52", 6590097],
-    ["ua 2-125", 6635174], ["sb46l", 5683586], ["sb46-75", 6341798],
+    ["ua 2-125", null], ["ua 2-125 arc + ", null], ["sb46l", 5683586], ["sb46-75", 6341798],
     ["vpsub", 6253955], ["r12sub", 6253942], ["bps6 tl", 6552707], ["bps6", 5683415],
     // Yamaha
     ["ns-ic600", 2052555],
     // Sonos
-    ["architectural in-ceiling", 6325620], ["architectural in-wall", 11446051], ["in-ceiling 8", 6635492], ["in-ceiling 6 in", 6325620], ["sub (gen 3)", 6411140], ["sub mini", 6520132], ["sonos amp", 6312857],
+    ["architectural in-ceiling", 6325620], ["architectural in-wall", 11446051], ["in-ceiling 8", 6635492], ["in-ceiling 6 in", 6325620], ["sub (gen 3)", 6411140], ["sub mini", 6520132], ["sonos amp", 6312857], ["architectural outdoor", 6325623],
     // Russound
     ["enhanced-performance in-ceiling", 10884916], ["all-purpose in-ceiling", 10884996],
     // Reference tier (Nov 15, 2026)
@@ -146,7 +146,7 @@
   };
   // The photo that stands for a whole family (builder cards, guide rows).
   const LEAD = {
-    "bw-700": "Bowers & Wilkins 703 S3 tower", "kef-r": "KEF R7 Meta tower", "ml-xt": "MartinLogan Motion XT F200 tower", "dali-opticon": "DALI Opticon 8 Mk2 tower",
+    "bw-700": "Bowers & Wilkins 703 S3 tower", "kef-r": "KEF R7 Meta tower", "ml-xt": "MartinLogan Motion XT F200 tower",
     "svs-ultra": "SVS Ultra Evolution Tower", "kef-q": "KEF Q7 Meta tower", "bw-600": "Bowers & Wilkins 603 S3 tower", "ml-foundation": "MartinLogan Motion Foundation F2 tower", "ml-20i": "MartinLogan Motion 20i tower",
     "klipsch-rp2": "Klipsch RP-8000F II tower", "polk-reserve": "Polk Audio R700 tower", "deftech-dym": "Definitive Technology DM70 tower", "dali-oberon": "DALI Oberon 7 tower",
     "sonance-vp": "Sonance VP62 LCR in-wall", "sonance-is": "Sonance IS8 invisible in-ceiling", "svs-prime": "SVS Prime Tower",
