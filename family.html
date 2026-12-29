@@ -848,9 +848,9 @@
     const all = [a].concat(a.alts || []).filter(function (x) {
       if (!(forPicker || !x.pickOnly) || (x.cur === "easy" && ohmBelow6(s))) return false;
       const p = powerCheck(s, x, chanCount(s));
-      return p.ok && (forPicker || !p.est);
+      return (p.ok && (forPicker || !p.est)) || !!(forPicker && p.unproven && x.role !== "Separates");
     });
-    return demanding(s) ? all.filter(function (x) { return x.cur === "strong"; }) : all;
+    return demanding(s) && !forPicker ? all.filter(function (x) { return x.cur === "strong"; }) : all;
   }
   function floorLevel(s) {
     if (s.bar || s.lcr || s.id === "sonos-arch") return s.tier;
@@ -1318,6 +1318,18 @@
   // The power check for one unit on one speaker set with n channels driven. Boxes take channels in order, up to their mMax (2 where the sheet gives none).
   // ok: every channel is covered by a published rating and the weakest box clears the need. tight: it clears by under 25%. est: a two-channel stand-in figure, used where no all-channel rating is on file (see boxRating).
   // low: the speakers dip under 4 ohms, below the lowest rating on file, so the margin is not a published one.
+  // Dec 29, 2026, at the user's request: on a 4-ohm load, a unit whose maker publishes no 4-ohm figure can still be picked, with a warning. ok stays false, so Auto,
+  // the floor and the suggestions never use it. This is its best published figure at 8 or 6 ohms, shown beside the need. Null when a box has no figure at all.
+  // A unit with a published figure that falls short, or too few channels, stays blocked.
+  function unprovenFigure(used) {
+    let v = Infinity, at = 0;
+    for (let i = 0; i < used.length; i++) {
+      const r = used[i].row; if (!r) return null;
+      const all = used[i].k > 2 && r.m8 != null; const w = all ? r.m8 : r.w8 != null ? r.w8 : r.w6; if (w == null) return null;
+      if (w < v) { v = w; at = all || r.w8 != null ? 8 : 6; }
+    }
+    return v < Infinity ? { v: v, at: at } : null;
+  }
   function powerCheck(s, x, n) {
     const L = s && s.load;
     if (!L || !(L.sens > 0) || !(L.ohm > 0 || L.min > 0)) return { ok: false, reason: "nospec" };
@@ -1336,7 +1348,7 @@
       if (r.est) est = true;
       if (r.v < cap) { cap = r.v; basis = r.basis; }
     });
-    if (missing) return { ok: false, reason: "norating", R: R, need: need, missing: missing };
+    if (missing) return { ok: false, reason: "norating", R: R, need: need, missing: missing, unproven: R <= 4.5 ? unprovenFigure(used) : null };
     const ratio = cap / need;
     return { ok: ratio >= 1, tight: ratio < 1.25, est: est, low: R < 4, R: R, need: need, cap: cap, ratio: ratio, basis: basis, reason: ratio >= 1 ? "" : "short" };
   }
@@ -1352,6 +1364,7 @@
     if (p.reason === "nospec") return "No impedance or sensitivity on file, so this cannot be power-checked.";
     if (p.reason === "under1") return "The speakers dip to " + f(p.R) + " ohms, and no rating on file covers a load under 1 ohm.";
     if (p.reason === "channels") return "This unit does not drive every channel the build needs.";
+    if (p.unproven) return "No 4-ohm rating published for the " + p.missing.replace(/ \d+\.\d-ch.*$/, "") + ", so this match is not proven. It is rated " + p.unproven.v + " W at " + p.unproven.at + " ohms; the speakers need " + Math.round(p.need) + " W at " + f(p.R) + " ohms" + (p.unproven.v < p.need ? ", so it is likely to fall short at loud levels" : "") + ". Check the lowest speaker ohms in its manual before quoting.";
     if (p.reason === "norating") return "No all-channel rating from the maker on file for " + p.missing + " at " + f(p.R) + " ohms, so this cannot be confirmed.";
     return "Needs " + Math.round(p.need) + " W per channel into " + f(p.R) + " ohms; this gives " + Math.round(p.cap) + " W (" + p.basis + ")" + (p.ok ? "." : ", short of that.");
   }
@@ -1478,12 +1491,15 @@
   }
   // The verdict on one unit for these speakers. Power decides: a unit that fails is not good. A unit that clears with a caveat (an estimated all-channel
   // figure, under 25% headroom, a load under 4 ohms with no published margin, or a rating below the family's floor) works, and each caveat is named.
-  function fitVerdict(p, lvl, floor) {
+  function lightFor(s, a) { return !!demanding(s) && !!a && !a.wiim && !!a.cur && a.cur !== "strong"; }
+  function fitVerdict(p, lvl, floor, light) {
+    if (p && p.unproven) return { kind: "soft", label: "Not proven", notes: [] };
     if (!p || !p.ok) return { kind: "bad", label: "Not good", notes: [] };
     const notes = [];
     if (p.est) notes.push("the all-channel figure is estimated, as none is on file");
     if (p.low) notes.push("the speakers dip under 4 ohms, and the maker publishes no lower rating");
     if (p.tight) notes.push("it clears the need with under 25% to spare, so it has little headroom at loud levels");
+    if (light) notes.push("these speakers are hard to drive, and this is a lighter amp than the app would choose");
     if (lvl && floor && TIER_ORDER.indexOf(lvl) < TIER_ORDER.indexOf(floor)) notes.push("it is rated below this family's " + floor + " level");
     return notes.length ? { kind: "soft", label: "Works, with a caveat", notes: notes } : { kind: "good", label: "Good match", notes: [] };
   }
@@ -1496,7 +1512,7 @@
     return pickerPool(s).map(function (c) {
       const key = c.key != null ? c.key : (s.lcr ? null : avrNeedKey(channels(s)));
       const total = totalWithRc(s, key, c, r); const p = powerCheck(s, c.a, n); const ch = ampChannels(c.a);
-      return { c: c, key: key, total: total, over: cap > 0 ? total - cap : 0, p: p, v: fitVerdict(p, c.lvl, floor), spare: !s.lcr && ch && ch > have ? ch - have : 0,
+      return { c: c, key: key, total: total, over: cap > 0 ? total - cap : 0, p: p, v: fitVerdict(p, c.lvl, floor, lightFor(s, c.a)), spare: !s.lcr && ch && ch > have ? ch - have : 0,
         below: TIER_ORDER.indexOf(c.lvl) < TIER_ORDER.indexOf(floor), fits: !(cap > 0) || total <= cap };
     });
   }
@@ -1531,7 +1547,7 @@
     const a = x.c.a; const key = a.brand + " " + a.m; const short = a.short || a.m.replace(/ \d+\.\d-ch.*$/, "");
     const on = !!rc && rc.brand + " " + rc.model === key; const picked = on && !!rc.picked;
     const p = x.p; const f1 = function (v) { return String(Math.round(v * 10) / 10); };
-    const power = p && p.cap != null ? "gives " + Math.round(p.cap) + " W, needs " + Math.round(p.need) + " W at " + f1(p.R) + " ohms" : "";
+    const power = p && p.cap != null ? "gives " + Math.round(p.cap) + " W, needs " + Math.round(p.need) + " W at " + f1(p.R) + " ohms" : p && p.unproven ? powerSentence(p) : "";
     const verdict = "<span class='vd " + x.v.kind + "'>" + esc(x.v.label) + (x.v.notes.length ? ": " + esc(x.v.notes.join("; ")) : "") + "</span>";
     const spare = x.spare ? "room for " + x.spare + " more speaker" + (x.spare > 1 ? "s" : "") : "";
     const meta = [verdict, esc(power), esc(spare), cap > 0 ? "system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "", picked ? "your pick" : on ? "in use" : ""].filter(Boolean).join(" · ");
@@ -1674,6 +1690,7 @@
       return { kind: "soft", html: "<b>Customer's own receiver.</b> " + name + " (" + esc(loadWhat(s)) + ") needs " + Math.round(powerNeed(s)) + " W per channel into " + f1(loadR(s.load)) + " ohms. The app cannot check the customer's receiver, so confirm its rating for that load on the manual's spec sheet" + (fl ? "; the floor here is the " + esc(fl.brand + " " + (fl.short || fl.m.replace(/ \d+\.\d-ch.*$/, ""))) + " (" + money(fl.price) + ")" : "") + "." + extra };
     }
     const p = rc.power || powerCheck(s, rc, chanCount(s));
+    if (p.unproven) return { kind: "bad", html: "<b>Power match not proven.</b> " + name + " (" + esc(loadWhat(s)) + "). " + esc(powerSentence(p)) };
     if (!p.ok) return { kind: "bad", html: "<b>Not enough power.</b> " + name + " (" + esc(loadWhat(s)) + "). " + esc(powerSentence(p)) + extra };
     const soft = !!(p.est || p.tight || p.low);
     return { kind: soft ? "soft" : "good", html: (soft ? "<b>Works, with a caveat.</b> " : "<b>Good match.</b> ") + name + " (" + esc(loadWhat(s)) + "). " + esc(powerSentence(p)) + caveat(p) + (soft ? recBtn(recommendAmp(s, rc)) : "") + extra };
@@ -2033,7 +2050,7 @@
       ? (state.avr === "none" ? "No amp quoted. Sonos Architectural is passive, so the customer needs a Sonos Amp per pair." : "Sonos speakers are tuned by Sonos Amp, so there is nothing to pick here.")
       : state.avr === "none" ? "No receiver on the list; the customer keeps their own." + reset
       : stale ? "<b>Your pick is not in the list now:</b> it is not offered for this family or build, so Auto is showing." + reset
-      : rc && rc.picked ? "You picked <b>" + esc(rc.brand + " " + rc.short) + "</b>. " + verdictHtml(fitVerdict(rc.power, rc.tier, floor), rc.power) + (cap > 0 ? (nowTotal > cap ? " The whole system is " + money(nowTotal) + ", over the " + money(cap) + " budget by " + money(nowTotal - cap) + "." : " The whole system is " + money(nowTotal) + " against a " + money(cap) + " budget.") : "") + reset
+      : rc && rc.picked ? "You picked <b>" + esc(rc.brand + " " + rc.short) + "</b>. " + verdictHtml(fitVerdict(rc.power, rc.tier, floor, lightFor(s, rc.unit)), rc.power) + (cap > 0 ? (nowTotal > cap ? " The whole system is " + money(nowTotal) + ", over the " + money(cap) + " budget by " + money(nowTotal - cap) + "." : " The whole system is " + money(nowTotal) + " against a " + money(cap) + " budget.") : "") + reset
       : "<b>Floor for these speakers: " + esc(floor) + ".</b> Auto picks from " + esc(floor) + " up. The list also has units rated lower that clear the power, each with a caveat" + (d ? ". These speakers are hard to drive, so only amps with enough current are listed" : "") + "." + wiimText;
     if (rc && !rc.picked && !ampIn && cap > 0 && (rc.budget || rc.over)) $("avrAuto").innerHTML += "<br><span class='muted small'>" + (rc.over ? "Over this budget by " + money(nowTotal - cap) + " even at the floor: this is the least that works." : "Auto picks the strongest receiver that fits " + money(cap) + " with the speakers and cables.") + "</span>";
     if (rc && !rc.picked && !ampIn && cap > 0 && nowTotal > cap && systemTotal(s) <= cap) $("avrAuto").innerHTML += "<br><span class='muted small'>With the swapped speaker the system is " + money(nowTotal) + ", over the " + money(cap) + " budget by " + money(nowTotal - cap) + ". Auto keeps the receiver it picked for the speakers as built.</span>";
