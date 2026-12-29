@@ -571,6 +571,8 @@
   // Nov 18, 2026: added as alternates the receivers with a norrito seller line and price (Denon AVR-X1800H, AVR-S970H; Sony STR-AN1000, STR-AZ1000ES; Yamaha RX-V6A; Pioneer VSX-LX305; Onkyo TX-RZ70). Not added: Yamaha RX-A2A and RX-A4A (the new-unit seller is not norrito on the listings checked), Onkyo TX-RZ50 (seller line not shown), Denon AVR-S770H/S670H already present. Sony and Yamaha 4-ohm rating left off until checked in the manuals.
   // Marantz CINEMA Series 2 (norrito SKUs 6687403 / 6687404 / 6687405, sold by norrito) replaces the first-generation Cinema 50, 60 and 70s. Their prices are the Marantz list prices ($1,500 / $2,000 / $3,000); confirm the norrito price in norrito. Cinema 30 and Cinema 40 stay first generation.
   // Nov 21, 2026: the Yamaha RX300A (5.2) and RX500A (7.2) from the norrito app screenshot are pickOnly too, in the 5-channel and 7-channel value lists. RX-V6A is $722.99 on sale (was $849.95).
+  // Dec 29, 2026: added as pickOnly with a norrito 7-digit SKU and new price: Yamaha RX-V4A; Sony STR-DH790, AZ3000ES, AZ5000ES, AZ7000ES; Onkyo TX-RZ50; Denon AVR-A10H; Arcam AVA25, AVA35. JBL black and white SKUs both on file.
+  // Not added: Yamaha RX-A2A, A4A, A6A, A8A and Onkyo TX-NR6100, TX-NR7100 (the norrito pages now lead to a marketplace seller or have no new unit).
   // Nov 18, 2026: the Denon and Marantz AVRs from the norrito app screenshots are alternates marked pickOnly. They are picker options only. Auto, the floor, the budget pick, the power-note switch and the not-offered reason never see them, so Auto keeps the units it had.
   // A receiver with no all-channel rating on file stands in on a build of five channels or more: its two-channel figure is used and flagged est, so it shows in the picker only, with the caveat.
   // ohm4: informational only. Whether a unit can drive a load is decided by powerCheck, from the SF_POWER ratings in bars.js.
@@ -605,7 +607,7 @@
                { brand: "Michi", m: "Prestige X430 2.0-ch integrated amplifier", cur: "strong", price: 4999, role: "Integrated amp", sku: "6678050", why: "210 W x 2 into 8 ohms; the entry to Michi" }] } },
     5: { need: "5 amplified channels",
       value: { brand: "Sony", m: "STR-DH590 5.2-ch receiver", cur: "easy", price: 450, ohm4: false, why: "The lowest-cost 5.1 receiver on the floor; 4K HDR, Bluetooth, auto calibration. 90 W x 2 at 6 ohms (minimum RMS); no all-channel rating published",
-        alts: [{ brand: "JBL", m: "MA310 5.2-ch receiver", cur: "ok", price: 440, sku: "6584222", why: "Bluetooth, HDR and a voice assistant in a 5.2 receiver; 50 W x 2 into 8 ohms (FTC); sold by norrito at $439.95" },
+        alts: [{ brand: "JBL", m: "MA310 5.2-ch receiver", cur: "ok", price: 440, sku: "6584087", white: "6584222", why: "Bluetooth, HDR and a voice assistant in a 5.2 receiver; 50 W x 2 into 8 ohms (FTC); sold by norrito at $439.95" },
                { brand: "Yamaha", m: "RX-V6A 7.2-ch receiver", cur: "ok", price: 722.99, ohm4: false, sku: "6422266", why: "100 W x 2 into 8 ohms with Dolby Atmos and MusicCast; no all-channel rating published; sold by norrito at $722.99 on sale, $849.95 comparable" },
                { brand: "Denon", m: "AVR-X1800H 7.2-ch receiver", cur: "ok", price: 849, sku: "6559381", why: "80 W x 2 into 8 ohms and 120 W at 6 ohms, HEOS and 8K HDMI; no all-channel rating published; sold by norrito at $849" },
                { brand: "Denon", m: "AVR-S970H 7.2-ch receiver", cur: "ok", price: 849, sku: "6519391", why: "90 W x 2 into 8 ohms and 125 W at 6 ohms, HEOS and Dolby Atmos; no all-channel rating published; sold by norrito at $849 on sale, $949 comparable" },
@@ -613,11 +615,12 @@
                { brand: "Denon", m: "AVR-S570BT 5.2-ch receiver", pickOnly: true, cur: "easy", price: 449, sku: "6517803", why: "70 W x 2 into 8 ohms and 90 W at 6 ohms, per Denon; no all-channel rating published" },
                { brand: "Marantz", m: "NR1510 5.2-ch receiver", pickOnly: true, cur: "easy", price: 700, sku: "6345924", why: "50 W x 2 into 8 ohms and 60 W at 6 ohms, per Marantz; slim chassis; no all-channel rating published" },
                { brand: "Yamaha", m: "RX300A 5.2-ch receiver", pickOnly: true, cur: "easy", price: 399.95, ohm4: false, sku: "6678613", why: "70 W x 2 into 8 ohms (2 ch driven), per Yamaha's sheet; no all-channel or 4-ohm figure published; sold by norrito at $399.95" },
+               { brand: "Yamaha", m: "RX-V4A 5.2-ch receiver", pickOnly: true, cur: "ok", price: 649.95, ohm4: false, sku: "6422262", why: "80 W x 2 into 8 ohms (2 ch driven), per Yamaha; 8K HDMI and MusicCast; no all-channel or 4-ohm figure published; $649.95 list, has shown on clearance at $584.99" },
                { brand: "Yamaha", m: "RX500A 7.2-ch receiver", pickOnly: true, cur: "easy", price: 599.95, ohm4: false, sku: "6689373", why: "75 W x 2 into 8 ohms (2 ch driven), per Yamaha's sheet; no all-channel or 4-ohm figure published; sold by norrito at $599.95" }] },
       mid: { brand: "Denon", m: "AVR-S670H 5.2-ch receiver", cur: "ok", price: 649, why: "75 W x 2 into 8 ohms and 100 W at 6 ohms; 8K HDMI, HEOS, Audyssey room correction, phono input, Alexa; no all-channel rating published",
         alts: [{ brand: "Denon", m: "AVR-X2800H 7.2-ch receiver", cur: "strong", price: 1299, why: "95 W x 2 into 8 ohms and 125 W at 6 ohms; pre-outs and Audyssey MultEQ XT; two channels spare for heights later" },
                { brand: "Arcam", m: "AVR5 7.1-ch receiver", cur: "ok", price: 2000, sku: "6473960", why: "60 W x 7 at 8 ohms and 85 W x 7 at 4 ohms; Class AB with Dirac EQ profiles and Google Cast; the entry Arcam, a different class of amplifier from a $649 receiver" },
-               { brand: "JBL", m: "MA510 5.2-ch receiver", cur: "ok", price: 660, sku: "6584083", why: "75 W x 2 into 8 ohms (FTC) and 100 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $659.95" },
+               { brand: "JBL", m: "MA510 5.2-ch receiver", cur: "ok", price: 660, sku: "6584083", white: "6584068", why: "75 W x 2 into 8 ohms (FTC) and 100 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $659.95" },
                { brand: "Sony", m: "STR-AZ1000ES 7.2-ch receiver", cur: "ok", price: 1199.99, ohm4: false, sku: "6568665", why: "ES integrator build with two zones; 70 W x 2 into 8 ohms (FTC); no all-channel rating published; sold by norrito at $1,199.99" }] },
       premium: { brand: "Marantz", m: "CINEMA 70S Series 2 7.2-ch slim receiver", sku: "6687403", cur: "ok", price: 1500, why: "Slim Marantz Series 2 with Dolby Atmos and two spare channels for heights; 50 W x 2 into 8 ohms and 70 W at 6 ohms",
         alts: [{ brand: "Marantz", m: "CINEMA 60 Series 2 7.2-ch receiver", sku: "6687404", cur: "strong", price: 2000, why: "100 W x 2 into 8 ohms and 140 W at 6 ohms in the full-size chassis; two channels spare for heights" },
@@ -629,15 +632,16 @@
     7: { need: "7 amplified channels",
       value: { brand: "Denon", m: "AVR-S770H 7.2-ch receiver", cur: "ok", price: 749, why: "Dolby Atmos and DTS:X, 8K HDMI, HEOS; 75 W x 2 into 8 ohms and 110 W at 6 ohms",
         alts: [{ brand: "Arcam", m: "AVR5 7.1-ch receiver", cur: "ok", price: 2000, sku: "6473960", why: "60 W x 7 at 8 ohms and 85 W x 7 at 4 ohms; Class AB with Dirac EQ and Google Cast; the audiophile step from a value receiver" },
-               { brand: "JBL", m: "MA710 7.2-ch receiver", cur: "ok", price: 700, sku: "6584069", why: "110 W x 2 into 8 ohms (FTC) and 160 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $699.95, comp $879.95" },
+               { brand: "JBL", m: "MA710 7.2-ch receiver", cur: "ok", price: 700, sku: "6584069", white: "6584062", why: "110 W x 2 into 8 ohms (FTC) and 160 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $699.95, comp $879.95" },
                { brand: "Yamaha", m: "RX-V6A 7.2-ch receiver", cur: "ok", price: 722.99, ohm4: false, sku: "6422266", why: "100 W x 2 into 8 ohms with Dolby Atmos and MusicCast; no all-channel rating published; sold by norrito at $722.99 on sale, $849.95 comparable" },
                { brand: "Denon", m: "AVR-X1800H 7.2-ch receiver", cur: "ok", price: 849, sku: "6559381", why: "80 W x 2 into 8 ohms and 120 W at 6 ohms, HEOS and 8K HDMI; no all-channel rating published; sold by norrito at $849" },
                { brand: "Denon", m: "AVR-S970H 7.2-ch receiver", cur: "ok", price: 849, sku: "6519391", why: "90 W x 2 into 8 ohms and 125 W at 6 ohms, HEOS and Dolby Atmos; no all-channel rating published; sold by norrito at $849 on sale, $949 comparable" },
                { brand: "Sony", m: "STR-AN1000 7.2-ch receiver", cur: "ok", price: 849.99, ohm4: false, sku: "6533290", why: "100 W x 2 at 6 ohms (minimum RMS) with Dolby Atmos and DTS:X; no all-channel rating published; sold by norrito at $849.99" },
                { brand: "Denon", m: "AVR-S980H 7.2-ch receiver", pickOnly: true, cur: "ok", price: 949, sku: "6666186", why: "90 W x 2 into 8 ohms and 125 W at 6 ohms, per Denon; HEOS and 8K HDMI; no all-channel rating published" },
-               { brand: "Yamaha", m: "RX500A 7.2-ch receiver", pickOnly: true, cur: "easy", price: 599.95, ohm4: false, sku: "6689373", why: "75 W x 2 into 8 ohms (2 ch driven), per Yamaha's sheet; no all-channel or 4-ohm figure published; sold by norrito at $599.95" }] },
+               { brand: "Yamaha", m: "RX500A 7.2-ch receiver", pickOnly: true, cur: "easy", price: 599.95, ohm4: false, sku: "6689373", why: "75 W x 2 into 8 ohms (2 ch driven), per Yamaha's sheet; no all-channel or 4-ohm figure published; sold by norrito at $599.95" },
+               { brand: "Sony", m: "STR-DH790 7.2-ch receiver", pickOnly: true, cur: "easy", price: 549.99, ohm4: false, sku: "6219445", why: "90 W x 2 at 6 ohms (minimum RMS), per the Sony manual; the 145 W on the store page is a 1 kHz figure. Dolby Atmos, 4K HDR; for speakers of 6 ohms and up" }] },
       mid: { brand: "Denon", m: "AVR-X2800H 7.2-ch receiver", cur: "strong", price: 1299, why: "95 W x 2 into 8 ohms and 125 W at 6 ohms; pre-outs, Audyssey MultEQ XT; the step up in amplifier quality",
-        alts: [{ brand: "JBL", m: "MA7100HP 7.2-ch receiver", cur: "ok", price: 1060, sku: "6584072", why: "125 W x 2 into 8 ohms and 175 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $1,059.95" },
+        alts: [{ brand: "JBL", m: "MA7100HP 7.2-ch receiver", cur: "ok", price: 1060, sku: "6584072", white: "6584079", why: "125 W x 2 into 8 ohms and 175 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $1,059.95" },
                { brand: "Arcam", m: "AVR11 7.1-ch receiver", cur: "ok", price: 3050, sku: "6504708", why: "60 W x 7 at 8 ohms and 85 W x 7 at 4 ohms; Class AB, 8K HDMI, Google Cast; built like a stereo amp with seven channels" },
                { brand: "Sony", m: "STR-AZ1000ES 7.2-ch receiver", cur: "ok", price: 1199.99, ohm4: false, sku: "6568665", why: "ES integrator build with two zones; 70 W x 2 into 8 ohms (FTC); no all-channel rating published; sold by norrito at $1,199.99" },
                { brand: "Denon", m: "AVR-X2900H 7.2-ch receiver", pickOnly: true, cur: "strong", price: 1349, sku: "6665560", why: "95 W x 2 into 8 ohms and 125 W at 6 ohms, per Denon; 8K and Dolby Atmos; no all-channel rating published" }] },
@@ -651,20 +655,25 @@
       value: { brand: "Onkyo", m: "TX-RZ30 9.2-ch receiver", cur: "strong", price: 1000, why: "100 W per channel into 8 ohms (2 channels driven); no 4- or 6-ohm figure published. Dirac Live room correction included, IMAX Enhanced, THX; comp value $1,249.99",
         alts: [{ brand: "Pioneer Elite", m: "VSX-LX305 9.2-ch receiver", cur: "ok", price: 749, sku: "6405450", why: "100 W x 2 into 8 ohms (minimum RMS); no all-channel rating published; sold by norrito at $749, comparable $1,199" }] },
       mid: { brand: "Denon", m: "AVR-X3800H 9.4-ch receiver", cur: "strong", price: 1799, why: "105 W x 2 into 8 ohms and 135 W at 6 ohms; four independent sub outs, 11.4 processing, Dirac-ready; the 5.2.4 and 7.2.2 workhorse",
-        alts: [{ brand: "JBL", m: "MA9100HP 9.2-ch receiver", cur: "ok", price: 1760, sku: "6584075", why: "140 W x 2 into 8 ohms (FTC) and 240 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $1,759.95" },
+        alts: [{ brand: "JBL", m: "MA9100HP 9.2-ch receiver", cur: "ok", price: 1760, sku: "6584075", white: "6584086", why: "140 W x 2 into 8 ohms (FTC) and 240 W x 2 at 4 ohms; no all-channel rating published; sold by norrito at $1,759.95" },
                { brand: "Onkyo", m: "TX-RZ70 11.2-ch receiver", cur: "ok", price: 2299.99, sku: "6562898", why: "11.2 channels; 140 W x 2 into 8 ohms (minimum RMS, both channels driven); sold by norrito at $2,299.99, comparable $2,899.99" },
-               { brand: "Denon", m: "AVR-X3900H 9.4-ch receiver", pickOnly: true, cur: "strong", price: 1849, sku: "6665561", why: "105 W x 2 into 8 ohms and 135 W at 6 ohms, per Denon; 4K/8K and Dolby Atmos; no all-channel rating published" }] },
+               { brand: "Denon", m: "AVR-X3900H 9.4-ch receiver", pickOnly: true, cur: "strong", price: 1849, sku: "6665561", why: "105 W x 2 into 8 ohms and 135 W at 6 ohms, per Denon; 4K/8K and Dolby Atmos; no all-channel rating published" },
+               { brand: "Onkyo", m: "TX-RZ50 9.2-ch receiver", pickOnly: true, cur: "strong", price: 1399.99, sku: "6477182", why: "120 W x 2 into 8 ohms (FTC), per Onkyo; Dirac Live and THX; no all-channel rating published" },
+               { brand: "Sony", m: "STR-AZ3000ES 9.2-ch receiver", pickOnly: true, cur: "strong", price: 2199.99, ohm4: false, sku: "6568667", why: "110 W x 2 into 8 ohms (minimum RMS), per the Sony manual; ES integrator build with 8K HDMI; no all-channel rating published" }] },
       premium: { brand: "Marantz", m: "CINEMA 50 Series 2 9.4-ch receiver", sku: "6687405", cur: "strong", price: 3000, why: "110 W x 2 into 8 ohms and 150 W at 6 ohms; no all-channel or 4-ohm rating published; 9.4 channels, Dirac Live upgradeable",
         alts: [{ brand: "Arcam", m: "AVA15 12-ch AV amplifier", cur: "strong", price: 4500, sku: "6679268", why: "Nine amplified channels at 65 W each into 8 ohms; 12 channels of processing, seven HDMI 2.1 inputs; Arcam's one-box answer to a 5.2.4 or 7.2.2" },
                { brand: "Denon", m: "AVR-X4800H 9.4-ch receiver", pickOnly: true, cur: "strong", price: 2799, sku: "6518168", why: "125 W x 2 into 8 ohms and 165 W at 6 ohms, per Denon; Dirac Live ready; no all-channel rating published" },
-               { brand: "Marantz", m: "CINEMA 40 9.4-ch receiver", pickOnly: true, cur: "strong", price: 3800, sku: "6522073", why: "110 W x 2 into 8 ohms, per Marantz (its 125 W figure is marketing); HDAM and HEOS; no all-channel rating published" }] },
+               { brand: "Marantz", m: "CINEMA 40 9.4-ch receiver", pickOnly: true, cur: "strong", price: 3800, sku: "6522073", why: "110 W x 2 into 8 ohms, per Marantz (its 125 W figure is marketing); HDAM and HEOS; no all-channel rating published" },
+               { brand: "Arcam", m: "AVA25 9.2-ch receiver", pickOnly: true, cur: "strong", price: 5499.95, sku: "6679206", why: "120 W x 2 and 75 W x 9 into 8 ohms, 80 W x 9 into 4 ohms; Class AB, 16 channels of processing, Dirac Live" }] },
       reference: { brand: "Marantz", m: "AV 10 processor + 2 x AMP 10 amplifiers", cur: "strong", short: "AV 10 + 2 x AMP 10", price: 24000, role: "Separates", sku: null, parts: ["Marantz AMP 10"], rep: 2, why: "$8,000 + 2 x $8,000: 15.4 processing. Each AMP 10 drives five channels at 200 W into 8 ohms (Marantz infosheet), so two units cover nine. Denon AVR-A1H ($7,199) if it has to be one box",
         alts: [{ brand: "Arcam", m: "AVP45 processor + AVA15 12-ch AV amplifier", cur: "strong", short: "AVP45 + AVA15", price: 10500, role: "Separates", sku: "6679207", parts: ["Arcam AVA15"], why: "$5,999.95 + $4,499.95: Arcam's 16-channel processor in front of the AVA15's nine amplified channels at 65 W each into 8 ohms; all Arcam, Dirac-ready" },
-               { brand: "Marantz / Rotel", m: "AV 10 processor + Rotel RMB-1587 MKII 7-ch + RB-1552 MKII 2-ch amplifiers", cur: "strong", short: "AV 10 + RMB-1587 + RB-1552", price: 14498, role: "Separates", sku: "6571770", parts: ["Rotel RMB-1587 MKII", "Rotel RB-1552 MKII"], why: "$8,000 + $4,799 + $1,699: nine channels of Rotel Class AB (155 W x 7 plus 130 W x 2 for the heights, both into 8 ohms)" }] } },
+               { brand: "Marantz / Rotel", m: "AV 10 processor + Rotel RMB-1587 MKII 7-ch + RB-1552 MKII 2-ch amplifiers", cur: "strong", short: "AV 10 + RMB-1587 + RB-1552", price: 14498, role: "Separates", sku: "6571770", parts: ["Rotel RMB-1587 MKII", "Rotel RB-1552 MKII"], why: "$8,000 + $4,799 + $1,699: nine channels of Rotel Class AB (155 W x 7 plus 130 W x 2 for the heights, both into 8 ohms)" },
+               { brand: "Arcam", m: "AVA35 9.2-ch receiver", pickOnly: true, cur: "strong", price: 6999.95, sku: "6679208", why: "125 W x 2 and 100 W x 9 into 8 ohms, 120 W x 9 into 4 ohms; Class G, 16 channels of processing, Dirac Live; the top one-box Arcam" }] } },
     11: { need: "11 amplified channels",
       value: { brand: "Pioneer Elite", m: "VSX-LX805 11.4-ch receiver", cur: "strong", price: 1699, why: "150 W x 2 into 8 ohms (FTC); no all-channel rating published. Dirac Live, balanced pre-outs; comp value $2,999",
         alts: [{ brand: "Onkyo", m: "TX-RZ70 11.2-ch receiver", cur: "ok", price: 2299.99, sku: "6562898", why: "11.2 channels; 140 W x 2 into 8 ohms (minimum RMS, both channels driven); sold by norrito at $2,299.99, comparable $2,899.99" }] },
-      mid: { brand: "Denon", m: "AVR-X6800H 11.4-ch receiver", cur: "strong", price: 3799, why: "Made in Japan; 140 W x 2 into 8 ohms and 175 W at 6 ohms; no all-channel rating published" },
+      mid: { brand: "Denon", m: "AVR-X6800H 11.4-ch receiver", cur: "strong", price: 3799, why: "Made in Japan; 140 W x 2 into 8 ohms and 175 W at 6 ohms; no all-channel rating published",
+        alts: [{ brand: "Sony", m: "STR-AZ5000ES 11.2-ch receiver", pickOnly: true, cur: "strong", price: 2799.99, ohm4: false, sku: "6568668", why: "120 W x 2 into 8 ohms (minimum RMS), per the Sony manual; ES integrator build with 8K HDMI; no all-channel rating published" }] },
       premium: { brand: "Marantz", m: "Cinema 30 11.4-ch receiver", cur: "strong", price: 4800, why: "The reference Marantz: 140 W x 2 into 8 ohms and 175 W at 6 ohms; 13.4 pre-outs, HDAM SA-2 modules" },
       reference: { brand: "Marantz", m: "AV 10 processor + 3 x AMP 10 amplifiers", cur: "strong", short: "AV 10 + 3 x AMP 10", price: 32000, role: "Separates", sku: null, parts: ["Marantz AMP 10"], rep: 3, why: "$8,000 + 3 x $8,000: the top of the Marantz line. Each AMP 10 drives five channels at 200 W into 8 ohms (Marantz infosheet), so three units cover 11 with room to spare. Denon AVR-A1H ($7,199, 15 channels) is the one-box option",
         alts: [{ brand: "Marantz / Rotel", m: "AV 10 processor + Rotel RMB-1587 MKII 7-ch + RMB-1585 MKII 5-ch amplifiers", cur: "strong", short: "AV 10 + RMB-1587 + RMB-1585", price: 17398, role: "Separates", sku: "6571770", parts: ["Rotel RMB-1587 MKII", "Rotel RMB-1585 MKII"], why: "$8,000 + $4,799 + $4,599: eleven channels of Rotel Class AB, 155 W x 7 and 210 W x 5 into 8 ohms; 250 W x 7 and 340 W x 5 into 4 ohms (Rotel)" },
@@ -674,7 +683,9 @@
       reference: { brand: "Marantz", m: "AV 10 processor + 3 x AMP 10 amplifiers", cur: "strong", short: "AV 10 + 3 x AMP 10", price: 32000, role: "Separates", sku: null, parts: ["Marantz AMP 10"], rep: 3, why: "$8,000 + 3 x $8,000: 15 amplified channels at 200 W each into 8 ohms (Marantz infosheet, five channels per unit); enough for a 9.4.2 with channels to spare",
         alts: [{ brand: "Marantz / Rotel", m: "AV 10 processor + 2 x Rotel RMB-1587 MKII 7-ch amplifiers", cur: "strong", short: "AV 10 + 2 x RMB-1587 MKII", price: 17598, role: "Separates", sku: "6571770", parts: ["Rotel RMB-1587 MKII"], rep: 2, why: "$8,000 + 2 x $4,799: fourteen channels of Rotel Class AB, 155 W x 7 into 8 ohms and 250 W x 7 into 4 ohms (Rotel); 13 split seven and six" },
                { brand: "Marantz / Rotel", m: "AV 10 processor + 3 x Rotel RMB-1585 MKII 5-ch amplifiers", cur: "strong", short: "AV 10 + 3 x RMB-1585 MKII", price: 21797, role: "Separates", sku: "6571702", parts: ["Rotel RMB-1585 MKII"], rep: 3, why: "$8,000 + 3 x $4,599: fifteen channels of Rotel Class AB, 210 W x 5 into 8 ohms and 340 W x 5 into 4 ohms (Rotel); the 4-ohm answer for 13" },
-               { brand: "Denon", m: "AVR-A1H 15.4-ch receiver", cur: "strong", price: 7199, why: "150 W x 2 into 8 ohms and 190 W at 6 ohms in one box, with four sub outs: 9.4.2 fits with two spare channels; the one-box reference if the speakers are not 4-ohm demanding" }] } },
+               { brand: "Denon", m: "AVR-A1H 15.4-ch receiver", cur: "strong", price: 7199, why: "150 W x 2 into 8 ohms and 190 W at 6 ohms in one box, with four sub outs: 9.4.2 fits with two spare channels; the one-box reference if the speakers are not 4-ohm demanding" },
+               { brand: "Denon", m: "AVR-A10H 13.4-ch receiver", pickOnly: true, cur: "strong", price: 5199, sku: "6600026", why: "150 W x 2 into 8 ohms and 190 W at 6 ohms, per Denon; 13 amplified channels and four sub outs; no all-channel rating published" },
+               { brand: "Sony", m: "STR-AZ7000ES 13.2-ch receiver", pickOnly: true, cur: "strong", price: 4399.99, ohm4: false, sku: "6568666", why: "140 W x 2 into 8 ohms (minimum RMS), per the Sony manual; 13 amplified channels, the top of the Sony ES line; no all-channel rating published" }] } },
   };
   // The amp a passive LCR needs: three amplified channels, checked against the speakers' load (powerCheck). norrito prices (norrito, Nov 17, 2026).
   // Mid speakers take the mid amps and premium or reference speakers the premium amps; of the amps that clear the load, the cheapest leads.
@@ -1525,7 +1536,7 @@
     const spare = x.spare ? "room for " + x.spare + " more speaker" + (x.spare > 1 ? "s" : "") : "";
     const meta = [verdict, esc(power), esc(spare), cap > 0 ? "system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "", picked ? "your pick" : on ? "in use" : ""].filter(Boolean).join(" · ");
     const act = "<button type='button' class='btn' data-pick='" + esc(key) + "'>" + (picked ? "Unpick" : x.fits ? "Pick" : "Pick over budget") + "</button>";
-    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small coach'>" + skuTxt(unitSkus(a)).slice(3) + "</div><div class='muted small'>" + meta + "</div></div>" +
+    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small coach'>" + skuTxt(unitSkus(a)).slice(3) + (a.white ? " black · " + esc(a.white) + " white" : "") + "</div><div class='muted small'>" + meta + "</div></div>" +
       "<div class='price'>" + money(a.price) + "</div>" + act + "</div>";
   }
   // The picker: a brand filter, then one group per tier rating, cheapest first. With a budget on, the units that fit come first; the rest of the tier
@@ -1548,12 +1559,35 @@
     add(pool.find(function (x) { return TIER_ORDER.indexOf(x.c.lvl) > lvl; }), "Step up");
     return out;
   }
-  function tierListHtml(choices, rc, cap) {
+  // Every other receiver norrito sells, for the full list: the ones this build cannot use, each with its price, SKU and the reason. Listed, never pickable:
+  // a unit that cannot be shown to power the speakers stays out of the build. Two-channel music amps and separates are left out, as they only come up for the channel count they were put together for.
+  function offReason(s, a) {
+    const n = chanCount(s), p = powerCheck(s, a, n), ch = ampChannels(a), R = p.R ? Math.round(p.R * 10) / 10 : 0;
+    if (p.reason === "channels" || (ch && ch < n)) return "Drives " + (ch || 2) + " speakers; this build has " + n + ".";
+    if (p.reason === "norating") return "The maker publishes no power rating that covers this build at " + R + " ohms.";
+    if (!p.ok) return powerSentence(p);
+    if (a.cur === "easy" && ohmBelow6(s)) return "Built for easy loads; these speakers run at 6 ohms or lower.";
+    if (demanding(s) && a.cur !== "strong") return "These speakers are hard to drive, and this amp is not in the group rated strong enough for them.";
+    return "Not matched to this family.";
+  }
+  function offReceivers(s, choices) {
+    if (!s || s.bar || s.lcr || s.id === "sonos-arch") return [];
+    const have = {}; choices.forEach(function (x) { have[x.c.a.brand + " " + x.c.a.m] = 1; });
+    const out = [];
+    Object.keys(AVRS).forEach(function (key) { TIER_ORDER.forEach(function (lvl) { const e = AVRS[key][lvl]; if (!e) return;
+      [e].concat(e.alts || []).forEach(function (a) { const k = a.brand + " " + a.m; if (have[k] || a.role === "Separates" || (ampChannels(a) || 9) <= 2) return; have[k] = 1; out.push({ a: a, why: offReason(s, a) }); }); }); });
+    return out.sort(function (x, y) { return x.a.brand.localeCompare(y.a.brand) || x.a.price - y.a.price; });
+  }
+  function offRowHtml(o) {
+    const a = o.a;
+    return "<div class='pickrow off'><div><div class='model'>" + esc(a.brand + " " + (a.short || a.m.replace(/ \d+\.\d-ch.*$/, ""))) + "</div><div class='muted small coach'>" + skuTxt(unitSkus(a)).slice(3) + (a.white ? " black · " + esc(a.white) + " white" : "") + "</div><div class='muted small'>" + esc(o.why) + "</div></div><div class='price'>" + money(a.price) + "</div></div>";
+  }
+  function tierListHtml(choices, rc, cap, off) {
     const short = shortAvr(choices, rc);
-    const toggle = short ? "<button type='button' class='btn seeall' id='avrAll'>" + (ui.allAvr ? "Back to the short list" : "See all " + choices.length + " receivers and amps") + "</button>" : "";
+    const toggle = short ? "<button type='button' class='btn seeall' id='avrAll'>" + (ui.allAvr ? "Back to the short list" : "See all " + (choices.length + off.length) + " receivers and amps") + "</button>" : "";
     if (short && !ui.allAvr) return "<p class='eyebrow'>Short list</p>" + short.map(function (y) { return pickRowHtml(y.x, rc, cap, y.why.join(" · ")); }).join("") + toggle;
     const brands = [];
-    choices.forEach(function (x) { if (brands.indexOf(x.c.a.brand) < 0) brands.push(x.c.a.brand); });
+    choices.map(function (x) { return x.c.a.brand; }).concat(off.map(function (o) { return o.a.brand; })).forEach(function (b) { if (brands.indexOf(b) < 0) brands.push(b); });
     brands.sort();
     const want = brands.indexOf(state.avrBrand) >= 0 ? state.avrBrand : "all";
     const brandChips = "<div class='chips brandchips' role='group' aria-label='Brand'>" + ["all"].concat(brands).map(function (b) {
@@ -1570,7 +1604,9 @@
       const overRows = over.length ? "<p class='muted small'>Over " + money(cap) + ": these still work with your speakers. Picking one takes the whole system over the budget by the amount shown.</p>" + over.map(function (x) { return pickRowHtml(x, rc, cap); }).join("") : "";
       return "<div class='tier'><div class='tier-h'><b>" + esc(label) + "</b><span class='muted small'>" + count + "</span></div>" + rows + overRows + "</div>";
     }).join("");
-    return "<p class='eyebrow'>Every receiver and amp</p>" + toggle + brandChips + groups;
+    const rest = off.filter(function (o) { return want === "all" || o.a.brand === want; });
+    const offHtml = rest.length ? "<div class='tier'><div class='tier-h'><b>Not for this build</b><span class='muted small'>" + rest.length + " more</span></div><p class='muted small'>norrito sells these too. Change the speakers or the size and they move up to the lists above when they fit.</p>" + rest.map(offRowHtml).join("") + "</div>" : "";
+    return "<p class='eyebrow'>Every receiver and amp</p>" + toggle + brandChips + groups + offHtml;
   }
   // Budget on Auto: the strongest unit that still fits once the speakers and the cables that suit it are paid for.
   // If nothing fits, the least expensive floor unit, flagged over budget.
@@ -2007,9 +2043,9 @@
     }
     $("avrLines").innerHTML = ampIn ? lineHtml({ role: "Amplifier · in the package", brand: ampIn.brand, model: ampIn.m, qty: 1, each: 0, total: 0, note: ampIn.why || "", kind: "avr", sku: ampIn.sku, included: true, q: ampIn.brand + " " + ampIn.m }) : rc ? lineHtml(rc) : "";
     // The picker: every unit this family can take, grouped by its tier rating and cut to the budget. Not shown for a bundle's own amp, soundbars, or Sonos.
-    const choices = pickable ? avrChoices(s) : [];
-    $("avrTiers").hidden = !choices.length;
-    $("avrTiers").innerHTML = choices.length ? tierListHtml(choices, rc, cap) : "";
+    const choices = pickable ? avrChoices(s) : [], off = pickable ? offReceivers(s, choices) : [];
+    $("avrTiers").hidden = !choices.length && !off.length;
+    $("avrTiers").innerHTML = choices.length || off.length ? tierListHtml(choices, rc, cap, off) : "";
     // speaker load vs. receiver
     const warns = powerNotes(s, rc, r.lines, ampIn);
     $("loadWarn").hidden = !warns.length;
