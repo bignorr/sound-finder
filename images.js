@@ -10,8 +10,8 @@
     ["stage 2 280f", 6584082], ["stage 2 260f", 6584084], ["stage 2 250b", 6584066], ["stage 2 240b", 6584078], ["stage 2 245c", 6584064], ["stage 2 240h", 6584070], ["stage 2 220p", 6584089], ["stage 2 200p", 6584074],
     ["studio 680", 6547544], ["studio 698", 6547547], ["hdi3800", 6426038], ["hdi3600", 6426048],
     // Klipsch
-    ["r-800f", 6501480], ["r-600f", 6501478], ["r-605fa", 11989371], ["r-50m", 6501482], ["r-50c", 12089636], ["r-40sa", 6501477], ["r-121sw", 6501481], ["r-101sw", 6501479],
-    ["rp-8000f ii", 11634400], ["rp-8060fa ii", 6506573], ["rp-6000f ii", 6506581], ["rp-5000f ii", 6506574],
+    ["r-800f", 6501480], ["r-600f", 6501478], ["r-50m", 6501482], ["r-30c", 6501485], ["r-40sa", 6501477], ["r-121sw", 6501481], ["r-101sw", 6501479],
+    ["rp-8000f ii", 6506560], ["rp-8060fa ii", 6506573], ["rp-6000f ii", 6506581], ["rp-5000f ii", 6506574],
     ["rp-600m ii", 6506566], ["rp-500m ii", 6506578], ["rp-504c ii", 6506562], ["rp-500c ii", 6506565], ["rp-404c ii", 6506561], ["rp-502s ii", 6506579], ["rp-500sa ii", 6506567],
     ["rp-1200sw", 6535044], ["rp-1000sw", 6535045], ["rp-1400sw", 6535043], ["rp-1600sw", 6535046],
     ["cdt-5650-c ii", 6636745], ["cdt-5800-c ii", 5708524], ["cdt-2650-c ii", 1556883], ["r-5502-w ii", 6552294],
@@ -59,21 +59,18 @@
     ["stage 280csa", 6528852], ["stage 260csa", 6528864], ["stage 280c", 6528859], ["stage 260c", 6528866], ["stage 260w", 6528853], ["stage 280w", 6528846], ["stage 250wl", 6528863],
     ["studio 6 6iw", 6552249], ["studio 6 8iw", 6528854], ["studio 6 66lcr", 6528861], ["studio 6 88lcr", 6528868], ["studio 6 theater", 6552212], ["conceal c86", 6549269],
     // Monitor Audio
-    ["bronze 50", 13220761],
     // Sonance
-    ["mag6r", 5852330], ["mag8r", 6342750], ["mag5.1r", 6196627], ["mag5.1 premium", 6401739], ["sstvaudio", 6408707], ["xio soundbar", 6639178], ["motion 3.0-channel soundbar", 6031100], ["sb46-85", 6341801], ["sb46l", 5683586], ["sb46m", 5683431], ["mago6sysv3", 6438662], ["mag6.1", 6440405], ["magrocks2.1", 6442556], ["ua 2-125 arc", 6635174], ["r-s202", 5037100], ["ms10sub", 6360974], ["vx62 6.5 in in-wall", 6575407], ["impact i8", 6221808], ["impact i10", 6221819], ["impact i12", 6254653], ["sb46m", 5683431],
+    ["mag6r", 5852330], ["mag8r", 6342750], ["mag5.1r", 6196627], ["mag5.1 premium", 6401739], ["sstvaudio", 6408707], ["xio soundbar", 6639178], ["mago6sysv3", 6438662], ["mag6.1", 6440405], ["magrocks2.1", 6442556], ["ua 2-125 arc", 6635174], ["r-s202", 5037100], ["ms10sub", 6360974], ["vx62 6.5 in in-wall", 6575407], ["impact i8", 6221808], ["impact i10", 6221819], ["impact i12", 6254653], 
     ["vp62 lcr", 5683584], ["vp62 rectangle", 5683434], ["vp66r", 5683526], ["vp62r sst", 5683575],
     ["vx62r tl sst", 6624214], ["vx62r tl", 6624217], ["vx62r sst", 6597099], ["vx62r", 6575405], ["vx82r", 6608189], ["vx60r", 6575410], ["vx64r", 6575412], ["vx66r sst", 6597103], ["vx66r tl", 6624216], ["vx66r", 6575408], ["vx62 lcr", 6597098], ["vx62", 6575407], ["vx80r", 6579695], ["vxxt6r", 6632753], ["vx42", 6579697],
     ["is6", 6444860], ["is8", 6444932], ["is10", 6450844], ["mx56", 6590106],
     ["mx62", 6590101], ["mx52 sst", 6590114], ["mx52", 6590097],
-    ["ua 2-125", null], ["ua 2-125 arc + ", null], ["sb46l", 5683586], ["sb46-75", 6341798],
+    ["ua 2-125", null], ["ua 2-125 arc + ", null], 
     ["vpsub", 6253955], ["r12sub", 6253942], ["bps6 tl", 6552707], ["bps6", 5683415],
     // Yamaha
     ["ns-ic600", 2052555],
     // Sonos
-    ["architectural in-ceiling", 6325620], ["architectural in-wall", 11446051], ["in-ceiling 8", 6635492], ["in-ceiling 6 in", 6325620], ["sub (gen 3)", 6411140], ["sub mini", 6520132], ["sonos amp", 6312857], ["architectural outdoor", 6325623],
-    // Russound
-    ["enhanced-performance in-ceiling", 10884916], ["all-purpose in-ceiling", 10884996],
+    ["architectural in-ceiling", 6325620], ["in-ceiling 8", 6635492], ["in-ceiling 6 in", 6325620], ["sub (gen 3)", 6411140], ["sub mini", 6520132], ["sonos amp", 6312857], ["architectural outdoor", 6325623],
     // Reference tier (Nov 15, 2026)
     ["803 d4", 6476396], ["804 d4", 6476369], ["805 d4", 6476384], ["db1d", 5796778], ["db3d", 5796780], ["db2d", 5796775], ["ccm8.5 d", 5799119], ["cwm8.5 d", 5799118], ["cwm8.3 d", 5799117],
     ["702 s3 signature", 6579873], ["702 s3", 6517783], ["607 s3", 6553110], ["q1 meta", 6590376], ["motion b10", 6531265], ["motion foundation b1", 6548311], ["705 s3 signature", 6579872],
@@ -86,18 +83,17 @@
     ["hw-q990h", 6670431], ["hw-q930h", 6670433], ["theater trio", 6676688], ["ht-a9000", 6577855], ["ht-a8000", 6577858],
     ["rear 9 (sa-rs9)", 6673696], ["sub 9 (sa-sw9)", 6673694], ["rear 8 (sa-rs8)", 6629536], ["sub 8 (sa-sw8)", 6673697],
     ["s95ar", 6620448], ["s90tr", 6577957], ["q85h", 6580777],
-    ["lifestyle ultra soundbar", 6667620], ["lifestyle ultra home speaker", 12624616], ["lifestyle ultra wireless subwoofer", 12646154],
-    ["smart ultra soundbar", 12333037], ["bose surround speakers", 12333035], ["bass module 700", 6280563],
+    ["lifestyle ultra soundbar", 6667620], ["lifestyle ultra home speaker", 6667543], ["lifestyle ultra wireless subwoofer", 6667616],
+    ["smart ultra soundbar", 6550611], ["bass module 700", 6280563],
     ["arc ultra", 6597167], ["arc (gen 1)", 6411129], ["era 300", 6535189], ["sonos sub 4", 6597168],
     ["bar 1300mk2", 6643311], ["bar 1000mk2", 6643308],
-    ["flexus core 300", 12186013], ["core 300 5.1.2", 12186013], ["flexus core 200", 6580304], ["flexus surr 200", 11519492], ["flexus sub 200", 12167989],
+    ["flexus core 200", 6580304], ["flexus surr 100", 6580315], ["flexus sub 100", 6580303],
     ["ambeo soundbar max", 6401975], ["ambeo soundbar plus", 6520427], ["ambeo sub", 6520426],
-    ["dragon 11.4.6", 10207946], ["shockwafe wireless", 10513210], ["true x bar 50a", 10110808],
     // REL, Rotel, Arcam (Nov 15, 2026)
     ["t/zero", 6492845], ["ht/1003", 6525869], ["t/5x", 6492848], ["ht/1205", 6525870], ["classic 98", 6563049], ["t/9x se", 6695022], ["classic 99", 6585797], ["ht/1510", 6526284], ["planar pl-1", 6680382], ["arrow wireless", 5714709], ["ht-air", 6560282],
     ["rotel a8", 6604502], ["a10 mkii", 6571776], ["a11 mkii", 6571771], ["a12 mkii", 6557356], ["a14 mkii", 6557360], ["s14 ", 6635556], ["ra-1572 mkii", 6557369], ["ra-1592 mkii", 6557371], ["rc-1572 mkii", 6557373], ["rc-1590 mkii", 6557375],
     ["rb-1552 mkii", 5708743], ["rb-1582 mkii", 5708736], ["rb-1590", 5708756], ["rmb-1555", 5708426], ["rmb-1585 mkii", 6571702], ["rmb-1587 mkii", 6571770], ["rmb-1506", 5708431], ["prestige x430", 6678050], ["michi s5", 6557361], ["michi m8", 6557394], ["cd11 mkii", 6571703],
-    ["avr5 ", 6473960], ["avr11 ", 6504708], ["avr21 ", 6504707], ["ava15", 6679268], ["avp45", 6679207], ["pa240", 6391969], ["radia a5+", 12972876], ["radia a15+", 6642223], ["radia a25+", 6642221], ["sa30 ", 6391974], ["radia sa35", 6622110], ["radia sa45", 6622108], ["radia st5", 6577695], ["radia cd5", 6571276],
+    ["avr5 ", 6473960], ["avr11 ", 6504708], ["avr21 ", 6504707], ["ava15", 6679268], ["avp45", 6679207], ["pa240", 6391969], ["radia a15+", 6642223], ["radia a25+", 6642221], ["sa30 ", 6391974], ["radia sa35", 6622110], ["radia sa45", 6622108], ["radia st5", 6577695], ["radia cd5", 6571276],
     // WiiM (Nov 15, 2026)
     ["wiim amp", 6684568], ["amp ultra", 6684569], ["b1 × wiim", 6596730], ["wiim ultra (streamer)", 6684567], ["wiim pro plus", 6685646], ["wiim pro (streamer)", 6684566], ["wiim mini", 6684570], ["wiim sound (speaker)", 6684943], ["wiim sound lite", 6684942],
     // Receivers
@@ -126,7 +122,7 @@
     if (/sub|sw\d|kube|kc62|kc92|dynamo|descend|depth 21|hts |pb-|pb17|sb-1|sb-2|sb-3|ms10|impact i|bps6|db[13]d|reference 8b|carbon special|\bt\/\d|t\/zero|ht\/1|classic 9[89]|planar pl/.test(t) && !/sb46/.test(t)) return "sub";
     if (/in-ceiling|in-wall|invisible|ceiling|lcr|mag\d|vx\d|vp\d|is[68]|ic\d|iw\d|cdt-|r-\d{4}-[wc]|-rt\b|-ls\b|rc6s|\bci\d|ccm|cwm|\bmc[468]|\bmw[46]|xtc8|xtw[56]|dc-\d|dw-\d|dw max|di \d|lcr-|helos|3xw|5xw|csa\b|2[68]0c\b|\d{3}w\b|\d{3}wl\b|\diw\b|studio 6|conceal|marine 6|i[cw]-d|installer/.test(t)) return "arch";
     if (/module|atmos|elevation|-sa |sa ii|es90|r900|240h|dm90|alteco|ss-cse|r8 meta|q8 meta|rp-500sa|r-40sa/.test(t)) return "module";
-    if (/center|vokal|htm|c100|c1\b|c2\b|c10\b|dc53|dc63|r400|r50c|r-50c|es35|245c|ss-cs8|q6 meta|r6 meta|rp-504c|c444|c210|dm30|reference [24] meta|c34a|c18\b|esl c\b/.test(t)) return "center";
+    if (/center|vokal|htm|c100|c1\b|c2\b|c10\b|dc53|dc63|r400|r50c|r-50c|r-30c|es35|245c|ss-cs8|q6 meta|r6 meta|rp-504c|c444|c210|dm30|reference [24] meta|c34a|c18\b|esl c\b/.test(t)) return "center";
     if (/tower|floor|f100|f200|f2\b|f1\b|f20|f10|\b60[3]\b|\b70[34]\b|r700|r600|es60|280f|260f|r-800f|r-600f|rp-8000|rp-6000|rp-5000|q7|q11|r7 meta|r11|r5 meta|oberon [57]|opticon [68]|dm70|dm60|ns-555|ns-f210|df63|df53|pinnacle|ss-cs3|prime tower|evolution tower|80[34] d4|reference [35] meta|blade|esl 1[135]a|esl x\b|ls60/.test(t)) return "tower";
     if (/soundbar|sb46|hw-q9|theater trio|ht-a[89]0|s95ar|s90tr|q85h|arc ultra|arc \(gen|bar 1[03]00|flexus core|core 300|ambeo soundbar|dragon|shockwafe|true x bar|dione/.test(t)) return "bar";
     return "bookshelf";
@@ -151,7 +147,7 @@
     "klipsch-rp2": "Klipsch RP-8000F II tower", "polk-reserve": "Polk Audio R700 tower", "deftech-dym": "Definitive Technology DM70 tower", "dali-oberon": "DALI Oberon 7 tower",
     "sonance-vp": "Sonance VP62 LCR in-wall", "sonance-is": "Sonance IS8 invisible in-ceiling", "svs-prime": "SVS Prime Tower",
     "klipsch-ref": "Klipsch R-800F tower", "polk-es": "Polk Audio ES60 tower", "sonos-arch": "Sonos Architectural in-ceiling", "sonance-vx": "Sonance VX62 in-wall",
-    "russound": "Russound 6.5 in in-ceiling", "jbl-stage2": "JBL Stage 2 280F tower", "sony-core": "Sony SS-CS3 tower", "sonance-mag": "Sonance MAG6R in-ceiling",
+    "jbl-stage2": "JBL Stage 2 280F tower", "sony-core": "Sony SS-CS3 tower", "sonance-mag": "Sonance MAG6R in-ceiling",
     "klipsch-ci": "Klipsch R-5502-W II in-wall", "polk-ci": "Polk Audio 265-RT in-wall", "deftech-ci": "Definitive Technology DC-65 MAX in-ceiling", "ml-ci": "MartinLogan Motion CI MC6-HT in-ceiling",
     "kef-ci": "KEF Ci160QR in-ceiling", "jbl-ci": "JBL Stage 250WL in-wall", "ml-xtci": "MartinLogan Motion XT CI XTW6 in-wall", "bw-ci600": "Bowers & Wilkins CCM664 in-ceiling", "bw-ci700": "Bowers & Wilkins CCM7.5 S2 in-ceiling",
     "bw-800": "Bowers & Wilkins 803 D4 tower", "kef-reference": "KEF Reference 5 Meta tower", "kef-blade": "KEF Blade One Meta tower", "ml-esl": "MartinLogan Renaissance ESL 15A tower",

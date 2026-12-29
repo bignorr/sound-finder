@@ -166,11 +166,6 @@
       ["R12SUB", "12 in in-wall / in-ceiling passive sub with enclosure.", "$1,595", "norrito"],
       ["VPSUB", "Visual Performance in-wall passive sub.", "$1,980", "norrito"],
     ],
-    "bars-t": [
-      ["SB46L", "3.0-channel passive soundbar, adjustable width for 70 to 80 in TVs. Needs an AVR or amp.", "$2,420", "open-box from $2,177.99"],
-      ["SB46-75", "3.0-channel passive soundbar, fixed width for a 75 in TV.", "$2,420", "open-box from $1,863.99"],
-      ["SB46M", "3.0-channel passive soundbar, adjustable medium width for 50 to 65 in TVs, 12 drivers.", "$2,120", "norrito"],
-    ],
     "yam-t": [
       ["NS-IC600", "6.5 in 2-way in-ceiling, pair. 558 reviews, 4.7 stars. On clearance, so it will not last; the cheapest brand-name ceiling pair on the floor while it does.", "$153.99 pair", "norrito; clearance, was $219.95"],
     ],
@@ -181,10 +176,6 @@
       ["Sonos Amp", "125 W x 2 into 8 ohms streaming amplifier; required, one per pair. HDMI ARC for TV sound.", "$699", "norrito"],
       ["Sonos Sub (Gen 3) / Sub Mini", "Wireless subs that pair with the Amp.", "$799 / $429", "norrito"],
     ],
-    "russ-t": [
-      ["6.5 in all-purpose in-ceiling", "Each. 0.75 in pivoting silk tweeter, polypropylene woofer, toolless install, paintable grille.", "$218 each", "confirmed; a second listing at $229"],
-      ["6.5 in enhanced-performance in-ceiling", "Each. The step-up driver set for a main room.", "$399 each", "confirmed"],
-    ],
     "amps-t": [
       ["UA 2-125", "2-channel 125 W into 8 ohms DSP amplifier, ultra-compact, SonARC app. Drives a pair of ceiling or outdoor speakers from a streamer.", "$999.99", ""],
       ["UA 2-125 ARC", "Same amp with HDMI eARC, sub out and wireless sub kit support. Turns two in-walls into TV sound with no receiver.", "$999.99 to $1,199.99", "two listings at norrito"],
@@ -194,7 +185,7 @@
     ],
   };
   const BRAND = { "klipsch-t": "Klipsch", "polk-t": "Polk Audio", "kef-t": "KEF", "ml-t": "MartinLogan", "deftech-t": "Definitive Technology", "bw-t": "Bowers & Wilkins", "jbl-t": "JBL",
-    "mag-t": "Sonance", "vx-t": "Sonance", "vp-t": "Sonance", "is-t": "Sonance", "russ-t": "Russound" };
+    "mag-t": "Sonance", "vx-t": "Sonance", "vp-t": "Sonance", "is-t": "Sonance" };
   // Not a room channel: subs, whole systems, amps, outdoor, on-wall, accessories, and one-speaker stereo rounds.
   const SKIP = /sub\b|subwoofer|system|soundbar|enclosure|back box|outdoor|on-wall|single-stereo|dual-stereo|stereo in-ceiling|\bSST\b|thin-line in single|retrofit|marine|rectangle single/i;
   // Build picks by brand: { m, pair, wall, ceil }. A row with no plain price ("verify", "price in cart") is left out until it has one.
