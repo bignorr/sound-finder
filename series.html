@@ -50,7 +50,7 @@
 .cmpgrid .track i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .cmpgrid .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
 .cmpgrid .n.top { color: var(--accent); font-weight: 700; }
-.rank .btn.cmp { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.rank .btn.cmp { justify-content: center; min-height: 36px; padding: 6px 12px; font-size: 14px; }
 .rank .btn.cmp[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 </style>
 </head>
@@ -68,7 +68,7 @@
   <section>
     <p class="eyebrow">Series guide</p>
     <h2>Every family in the builder, ranked.</h2>
-    <p class="muted">Ranked on sound and engineering with price set aside, so the order is roughly what your ears would say in a blind demo. Each family is scored 1 to 5 on five qualities; sort by any of them, filter by type, and tap Compare on two or three to see them side by side. Every family now carries a one-line "what you're paying for" and a "how long it lasts" line (materials and the maker's warranty, checked Nov 15, 2026). The <a href="brands.html">Brands</a> page has every line with norrito prices.</p>
+    <p class="muted">Ranked on sound and engineering, price set aside. Tap a family for the full story, or Compare on two or three to see them side by side. The <a href="brands.html">Brands</a> page has every in-wall and in-ceiling model.</p>
   </section>
 
   <section>
@@ -108,6 +108,7 @@
 
   <section>
     <div class="card" id="list"></div>
+    <button class="btn seeall" type="button" id="guideAll" hidden></button>
   </section>
   <div class="sticky-bar" id="cmpBar" hidden>
     <button class="btn primary" type="button" id="showCmp">Compare</button>
@@ -343,10 +344,13 @@
     return "<div class='scores'>" + QK.map(function (k) { return "<small>" + k[1] + "</small><span class='track'><i style='width:" + (q[k[0]] * 20) + "%'></i></span><span class='n'>" + q[k[0]] + "</span>"; }).join("") + "</div>";
   }
   function fmt(n) { return "$" + n.toLocaleString("en-US"); }
+  let showAll = false; const openIds = {}; // not saved: each visit starts on the short list
   function render() {
     let rows = S.filter(function (x) { return (st.form === "all" || x.q.form === st.form) && (st.tier === "all" || x.tier === st.tier); });
     if (st.sort === "price") rows = rows.slice().sort(function (a, b) { return a.pn - b.pn; });
     else if (st.sort !== "rank") rows = rows.slice().sort(function (a, b) { return (b.q[st.sort] - a.q[st.sort]) || (a.rank - b.rank); });
+    const total = rows.length; if (!showAll) rows = rows.slice(0, 8);
+    $("guideAll").hidden = total <= 8; $("guideAll").textContent = showAll ? "Back to the top 8" : "See all " + total + " families";
     $("list").innerHTML = rows.length ? rows.map(function (x) {
       const on = st.cmp.indexOf(x.id) >= 0;
       return "<div class='rank reveal' data-id='" + x.id + "'>" +
@@ -354,12 +358,14 @@
         "<div class='head'><b>" + esc(x.brand) + " " + esc(x.series) + "</b><span class='chip'>" + esc(x.tier) + "</span><span class='chip quiet'>" + (x.q.form === "arch" ? "In-wall / in-ceiling" : "Towers and bookshelf") + "</span><span class='price'>" + esc(x.price) + "</span></div>" +
         "<div class='body'>" + bars(x.q) +
         "<div class='tags'>" + x.q.best.map(function (t) { return "<span class='chip quiet'>" + esc(t) + "</span>"; }).join("") + "</div>" +
-        "<dl><dt>Paying for</dt><dd>" + esc(x.pay) + "</dd><dt>Stands out</dt><dd>" + esc(x.tech) + "</dd><dt>Sounds like</dt><dd>" + esc(x.sound) + "</dd><dt>Lasts</dt><dd>" + esc(x.lasts) + "</dd><dt class='coach'>Pitch</dt><dd class='coach'>" + esc(x.pitch) + "</dd></dl>" +
+        "<p class='small'>" + esc(x.sound) + "</p><details class='more' data-more='" + x.id + "'" + (openIds[x.id] ? " open" : "") + "><summary>Full story and pitch</summary><dl><dt>Paying for</dt><dd>" + esc(x.pay) + "</dd><dt>Stands out</dt><dd>" + esc(x.tech) + "</dd><dt>Lasts</dt><dd>" + esc(x.lasts) + "</dd><dt class='coach'>Pitch</dt><dd class='coach'>" + esc(x.pitch) + "</dd></dl></details>" +
         "<div class='row'><button type='button' class='btn cmp' data-id='" + x.id + "' aria-pressed='" + on + "'>" + (on ? "In comparison" : "Compare") + "</button></div>" +
         "</div></div>";
     }).join("") : "<p class='muted'>Nothing matches both filters.</p>";
     renderCompare();
   }
+  $("guideAll").addEventListener("click", function () { showAll = !showAll; render(); if (!showAll) $("list").scrollIntoView({ block: "start" }); });
+  $("list").addEventListener("toggle", function (e) { const d = e.target; if (d.dataset && d.dataset.more) openIds[d.dataset.more] = d.open; }, true);
   $("list").addEventListener("click", function (e) {
     const b = e.target.closest("button.cmp"); if (!b) return;
     const id = b.dataset.id; const i = st.cmp.indexOf(id);

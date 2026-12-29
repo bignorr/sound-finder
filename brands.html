@@ -40,7 +40,9 @@
 .use span { font-size: 14px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; }
 .jump a { font-size: 14px; font-weight: 600; color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
-.sec h3 { scroll-margin-top: 16px; }
+.sec { padding-block: 0; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.sec + .sec details.more { border-top: none; }
+.secbody { display: flex; flex-direction: column; gap: 16px; padding-block: 8px 24px; }
 </style>
 </head>
 <body>
@@ -477,6 +479,18 @@
       "<div class='d'>" + esc(d) + "</div>" + (b.comp ? "<div class='c'>" + esc(b.comp) + "</div>" : "") +
       "<div class='f'><a href='" + link + "' target='_blank' rel='noopener'>" + (b.sku ? "Open on norrito" : "Find on norrito") + "</a>" + (b.sku ? " <span class='muted'>SKU " + esc(b.sku) + "</span>" : "") + "</div></div>";
   }).join("") : "<p class='muted'>No soundbars loaded yet.</p>";
+  // Each brand folds away under its name; a jump link, or a link from the builder, opens the one it points to.
+  Array.prototype.forEach.call(document.querySelectorAll("section.sec"), function (sec) {
+    const eb = sec.querySelector(".eyebrow"); const n = sec.querySelectorAll(".trow").length;
+    const d = document.createElement("details"); d.className = "more";
+    d.innerHTML = "<summary>" + (eb ? eb.innerHTML : esc(sec.id)) + (n ? " <span class='muted small'>" + n + " models</span>" : "") + "</summary>";
+    const body = document.createElement("div"); body.className = "secbody"; while (sec.firstChild) body.appendChild(sec.firstChild);
+    if (eb) eb.remove(); d.appendChild(body); sec.appendChild(d);
+  });
+  function openHash() { const s = location.hash && document.getElementById(location.hash.slice(1)); const d = s && s.querySelector("details.more"); if (d) { d.open = true; s.scrollIntoView({ behavior: "instant" }); } }
+  window.addEventListener("hashchange", openHash);
+  document.querySelector(".jump").addEventListener("click", function (e) { const a = e.target.closest("a"); if (a && a.hash === location.hash) openHash(); });
+  openHash();
   if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 })();
 </script>

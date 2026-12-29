@@ -162,11 +162,12 @@ label.maxlbl input { width: 150px; }
 .tiers .eyebrow { margin: 0; }
 .tier { display: flex; flex-direction: column; gap: 8px; }
 .tier-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-.pickrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.pickrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .pickrow.on { border-color: var(--accent); background: var(--accent-soft); }
 .pickrow .model { font-weight: 600; }
 .pickrow .price { font-family: var(--font-display); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pickrow .btn { min-height: 40px; padding: 8px 14px; box-shadow: none; }
+.pickrow > div:first-child { grid-column: 1 / -1; }
+.pickrow .btn { justify-self: end; min-height: 40px; padding: 8px 14px; box-shadow: none; }
 .pickrow .vd { font-weight: 700; }
 .pickrow .vd.good { color: var(--good); }
 .pickrow .vd.soft { color: var(--accent); }
@@ -188,7 +189,10 @@ label.maxlbl input { width: 150px; }
 .thumb svg .in { stroke-width: 1.4; opacity: .6; }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 4px; }
 .thumb.fb img { display: none; }
-.sticky-bar .btn { padding: 10px 14px; min-height: 42px; font-size: 15px; }
+.sticky-bar .btn { padding: 10px 14px; min-height: 44px; font-size: 15px; }
+.sticky-bar .bt { display: flex; flex-direction: column; margin-right: auto; line-height: 1.1; }
+.sticky-bar .bt small { font-size: 12px; color: var(--muted); }
+.sticky-bar .bt b { font-family: var(--font-display); font-size: 24px; font-variant-numeric: tabular-nums; }
 .sticky-bar { position: sticky; bottom: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding-block: 12px; border-top: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; z-index: 5; }
 
 /* quality scores (guide + builder) */
@@ -364,3 +368,33 @@ details.obj .proof { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .storeb summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .storeb .sgroup { padding-top: 10px; }
 .storeb .row { gap: 10px; align-items: end; flex-wrap: wrap; }
+
+/* short lists: the reason a pick is there, the full-list button, and fold-away options */
+.why, .ser span.why { font-size: 13px; font-weight: 700; color: var(--good); }
+.btn.seeall { width: 100%; justify-content: center; }
+.ideas { padding: 14px; gap: 10px; }
+details.more { border-block: 1px solid var(--line); }
+details.more > summary { cursor: pointer; font-weight: 600; font-size: 15px; min-height: 48px; display: flex; align-items: center; gap: 6px; list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 20px; font-weight: 700; }
+details.more[open] > summary::after { content: "−"; }
+details.more > .ctl { padding-bottom: 16px; }
+details.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ser b { color: var(--fg); }
+.rank .scores .n { font-family: inherit; font-size: 13px; line-height: 1.2; }
+@media (max-width: 520px) { .rank { grid-template-columns: 30px 56px minmax(0, 1fr) !important; column-gap: 10px !important; } .rank > .n { grid-column: 1; grid-row: 1; } .rank > .thumb { grid-column: 2; grid-row: 1; } .rank > .head { grid-column: 3; } }
+.hero .eyebrow { font-size: 13px; }
+.ser .mini { align-items: center; }
+.ser .mini .dots { font-size: 0; }
+
+/* phone header: name and theme on top, every page link in full underneath. Only the links stay pinned when the page scrolls. */
+@media (max-width: 520px) {
+  .top { flex-wrap: wrap; gap: 6px; padding-block: 8px; top: calc(env(safe-area-inset-top, 0px) - 54px); }
+  .top .row { display: contents; }
+  .top .brand { flex: 1 1 calc(100% - 100px); text-align: left; order: 0; line-height: 40px; }
+  .top .btn { order: 2; flex: 1 1 0; justify-content: center; min-height: 40px; padding: 8px 4px; }
+  .top .btn.theme { order: 1; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; }
+  .top .btn.sgear { order: 1; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; }
+  .top .btn.mode { flex: 0 0 44px; width: 44px; height: 40px; padding: 0; }
+}

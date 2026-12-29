@@ -39,7 +39,7 @@
   <section>
     <p class="eyebrow">Speaker family builder</p>
     <h2>Budget, build size, brand. Pull the set.</h2>
-    <p class="muted">Speakers with a receiver, or a soundbar system. Start with what the customer wants to spend, size the build, and the app shows which brands can do it for the money, with the system total on every card. Every piece comes from one family so the voices match. Surrounds and heights can go in the wall or ceiling from the same brand, and every in-wall and in-ceiling here is sold and shipped by norrito. Prices are approximate list; the Find links open the norrito search for that model so you can confirm today's price and stock.</p>
+    <p class="muted">Set what they want to spend and the size of the build. You get a short list to pick from; every other option is one tap away. Prices are approximate list, so confirm today's price and stock.</p>
   </section>
 
   <section>
@@ -91,6 +91,14 @@
         <button type="button" data-v="inceiling" aria-pressed="false">In-ceiling</button>
       </div>
     </div>
+    <div class="ctl">
+      <span>Subwoofers</span>
+      <div class="chips" id="subsChips">
+        <button type="button" data-v="0" aria-pressed="false">None</button>
+        <button type="button" data-v="1" aria-pressed="true">1</button>
+        <button type="button" data-v="2" aria-pressed="false">2</button>
+      </div>
+    </div>
     <div class="ctl" id="heightsCtl">
       <span>Height channels</span>
       <div class="chips" id="heightsChips">
@@ -99,19 +107,12 @@
         <button type="button" data-v="4" aria-pressed="false">4</button>
       </div>
     </div>
+    <details class="more" id="sizeMore"><summary>Height and sub options <span class="muted small" id="sizeMoreNow"></span></summary>
     <div class="ctl" id="heightTypeCtl">
       <span>Height speakers</span>
       <div class="chips" id="heightTypeChips">
         <button type="button" data-v="series" aria-pressed="true">Series heights</button>
         <button type="button" data-v="inceiling" aria-pressed="false">In-ceiling</button>
-      </div>
-    </div>
-    <div class="ctl">
-      <span>Subwoofers</span>
-      <div class="chips" id="subsChips">
-        <button type="button" data-v="0" aria-pressed="false">None</button>
-        <button type="button" data-v="1" aria-pressed="true">1</button>
-        <button type="button" data-v="2" aria-pressed="false">2</button>
       </div>
     </div>
     <div class="ctl" id="subBrandCtl">
@@ -123,6 +124,7 @@
         <button type="button" data-v="ml" aria-pressed="false">MartinLogan</button>
       </div>
     </div>
+    </details>
   </section>
 
   <section id="barSec" hidden>
@@ -151,6 +153,7 @@
   </section>
 
   <section>
+    <details class="more" id="filterMore"><summary>Filter by brand or price level <span class="muted small" id="filterNow"></span></summary>
     <div class="ctl" id="brandCtl" hidden>
       <span>Brands that build it for the money</span>
       <div class="chips" id="brandChips"></div>
@@ -165,16 +168,19 @@
         <button type="button" data-v="reference" aria-pressed="false">Reference</button>
       </div>
     </div>
+    </details>
     <div class="ctl" id="formCtl">
-      <span>Physical or architectural</span>
+      <span>In the room, or in the wall</span>
       <div class="chips" id="formChips">
-        <button type="button" data-v="box" aria-pressed="true">Physical: towers and bookshelf</button>
-        <button type="button" data-v="arch" aria-pressed="false">Architectural: in-wall and in-ceiling</button>
+        <button type="button" data-v="box" aria-pressed="true">Towers and bookshelf</button>
+        <button type="button" data-v="arch" aria-pressed="false">In-wall and in-ceiling</button>
       </div>
     </div>
     <div class="ctl">
       <span id="seriesLabel">Series</span>
+      <div class="card alt ideas" id="fitIdeas" hidden></div>
       <div class="series" id="seriesList"></div>
+      <button class="btn seeall" type="button" id="seriesAll" hidden></button>
       <p class="muted small" id="overNote" hidden></p>
       <p class="muted small" id="unofferedNote" hidden></p>
     </div>
@@ -250,6 +256,7 @@
       <div id="sumFin"></div>
       <div class="inst"><span>Install, labor only <span class="muted small coach" id="instKind"></span></span><b id="sumInst"></b></div>
       <p class="muted small" id="sumNote"></p>
+      <button class="btn link" type="button" id="bbyBtn">Open series on norrito</button>
       <div class="cmpbar" id="cmpBar">
         <p class="small" id="cmpInfo"></p>
         <div class="row">
@@ -287,10 +294,10 @@
       </div>
     </div>
     <div class="sticky-bar">
-      <button class="btn primary" type="button" id="copyBtn">Copy finalized list</button>
-      <button class="btn coach" type="button" id="skuBtn">Copy SKUs</button>
-      <button class="btn coach" type="button" id="sowBtn">Draft SOW</button>
-      <button class="btn" type="button" id="bbyBtn">Open series on norrito</button>
+      <div class="bt"><small>System</small><b id="barTotal"></b></div>
+      <button class="btn primary" type="button" id="copyBtn" aria-label="Copy finalized list">Copy list</button>
+      <button class="btn coach" type="button" id="skuBtn" aria-label="Copy SKUs">SKUs</button>
+      <button class="btn coach" type="button" id="sowBtn" aria-label="Draft SOW">SOW</button>
     </div>
   </section>
 
@@ -701,7 +708,7 @@
   const state = { tier: "all", form: "box", series: "klipsch-rp2", fronts: "tower", around: 5, surroundType: "series", heights: 2, heightType: "series", subs: 1, avr: "auto",
     acc: { wire: true, subcable: true, hdmi: true, banana: true, surge: true }, room: "", budget: "all", max: 0, brand: "all",
     kind: "speakers", bar: "", barSub: 1, barRears: 1, barMount: "console", wiim: "auto", subBrand: "series", avrPick: "", avrBrand: "all", accPick: {}, bundle: "", swaps: {} };
-  const ui = { swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
+  const ui = { allSeries: false, allAvr: false, arrived: false, swapOpen: "", swapDraft: null, swapErr: "" }; // the speaker-swap form open on screen, and why its last save was refused; not saved
   // WiiM streaming amps (bars.js): a 2-channel alternative to a receiver for stereo and 2.1 music rooms.
   const WIIM = (window.SF_WIIM && window.SF_WIIM.amps) || null;
   // Package deals (bundles.js): a complete system or a receiver-plus-speakers package that prices lower than the lines add up to.
@@ -779,7 +786,7 @@
     if (q.get("kind") === "bar") { state.kind = "bar"; state.brand = "all"; }
     if (q.get("rears") === "0" || q.get("rears") === "1") state.barRears = parseInt(q.get("rears"), 10);
     const bq = q.get("budget");
-    if (bq && (bq === "all" || BUDGETS[bq])) { state.budget = bq; state.max = 0; state.brand = "all"; }
+    if (bq && (bq === "all" || BUDGETS[bq])) { state.budget = bq; state.max = 0; state.brand = "all"; ui.arrived = true; }
     const tier = q.get("tier");
     if (bq && BUDGETS[bq]) state.tier = "all"; // a real ceiling does the filtering; every price level that fits should show
     else if (tier && ["value", "mid", "premium", "reference"].indexOf(tier) >= 0) {
@@ -886,6 +893,7 @@
   const avrBtns = $("avrChips").querySelectorAll("button");
   // The picker: a tap takes that unit; a tap on the unit already picked goes back to Auto.
   $("avrTiers").addEventListener("click", function (e) {
+    if (e.target.closest("#avrAll")) { ui.allAvr = !ui.allAvr; if (!ui.allAvr) state.avrBrand = "all"; render(); if (!ui.allAvr) $("avrTiers").scrollIntoView({ block: "center" }); return; }
     const bb = e.target.closest("button[data-brand]"); if (bb) { state.avrBrand = bb.dataset.brand; persist(); render(); return; }
     const b = e.target.closest("button[data-pick]"); if (!b) return;
     state.avr = "auto"; state.avrPick = state.avrPick === b.dataset.pick ? "" : b.dataset.pick; persist(); render();
@@ -900,6 +908,75 @@
     if (e.target.closest("#bundleOff")) { state.bundle = ""; persist(); render(); return; }
     if (e.target.closest("#avrReset")) { state.avr = "auto"; state.avrPick = ""; persist(); render(); return; }
   });
+
+  // ---------- Short lists ----------
+  // The builder leads with a few picks, each with the reason it is there; "See all" opens the full list. Nothing is dropped from the full list.
+  // Best sound: the highest Guide score (out of 25). Best value: the highest score among the cheaper half. Ties go to the lower price.
+  function soundScore(s) { const q = (window.SF_QUAL || {})[s.id]; return q ? q.detail + q.bass + q.dyn + q.imaging + q.build : 0; }
+  function shortSeries(list, cap) {
+    if (list.length <= 4) return null;
+    const out = []; const add = function (s, why) { if (!s) return; const hit = out.find(function (x) { return x.s === s; }); if (hit) hit.why.push(why); else out.push({ s: s, why: [why] }); };
+    const byPrice = list.slice().sort(function (a, b) { return a.sys - b.sys; });
+    const top = byPrice[byPrice.length - 1];
+    if (isBar()) {
+      add(top, cap ? "Fills the budget" : "Top of the line");
+      add(byPrice.find(function (s) { return s.subIn && s.rearsIn; }), "Sub and rears in the box");
+      add(byPrice[0], "Lowest price");
+    } else {
+      const best = function (pool) { return pool.filter(soundScore).sort(function (a, b) { return soundScore(b) - soundScore(a) || a.sys - b.sys; })[0]; };
+      if (cap) add(top, "Fills the budget");
+      add(best(list), "Best sound");
+      add(best(byPrice.slice(0, Math.ceil(byPrice.length / 2))), "Best value");
+      add(byPrice[0], "Lowest price");
+    }
+    const id = isBar() ? state.bar : state.series; const cur = list.find(function (s) { return s.id === id; });
+    if (cur && !out.some(function (x) { return x.s === cur; })) out.unshift({ s: cur, why: ["On screen now"] });
+    return out;
+  }
+  // Nothing builds this size for the money: the closest sizes that do, most speakers first, each checked against the same totals. Never bigger than what was asked for.
+  function sizeText(l) { return (l.around + "." + l.subs + (l.heights ? "." + l.heights : "")) + (l.fronts === state.fronts ? "" : l.fronts === "bookshelf" ? " with bookshelves" : " with towers"); }
+  function fitIdeas(cap) {
+    const all = [];
+    [9, 7, 5, 3, 2].forEach(function (around) { if (around > state.around) return;
+      [4, 2, 0].forEach(function (heights) { if (heights > state.heights || (around < 5 && heights)) return;
+        [2, 1, 0].forEach(function (subs) { if (subs > state.subs || (state.subs && !subs)) return;
+          ["tower", "bookshelf"].forEach(function (fronts) { if (state.fronts === "bookshelf" && fronts === "tower") return;
+            all.push({ around: around, heights: heights, subs: subs, fronts: fronts, w: around * 10 + heights * 4 + subs * 3 + (fronts === state.fronts ? 1 : 0) }); }); }); }); });
+    all.sort(function (a, b) { return b.w - a.w; });
+    const pool = SERIES.filter(function (s) { return !s.lcr && (state.tier === "all" || s.tier === state.tier) && (state.form === "arch") === !!s.arch; });
+    const out = [];
+    for (let i = 0; i < all.length && out.length < 3; i++) {
+      const l = all[i]; if (out.some(function (x) { return x.l.around === l.around && x.l.heights === l.heights; })) continue; // three different layouts, not three versions of one
+      const n = withState(Object.assign(snapshot(), { around: l.around, heights: l.heights, subs: l.subs, fronts: l.fronts }), function () { return pool.filter(function (s) { return poweredAt(s) && systemTotal(s) <= cap; }).length; });
+      if (n) out.push({ l: l, n: n });
+    }
+    return out;
+  }
+  // The size they asked for, kept, on a receiver Auto will not choose by itself: one whose all-channel figure is not published, or rated below the family's level.
+  // An estimated figure drops with every channel driven, so it has to show at least twice the watts the speakers need, and the most headroom wins; the button and the receiver card both say there is a caveat.
+  function caveatIdea(cap) {
+    let best = null;
+    SERIES.filter(function (s) { return !s.lcr && (state.tier === "all" || s.tier === state.tier) && (state.form === "arch") === !!s.arch && poweredAt(s); }).forEach(function (s) {
+      avrChoices(s).forEach(function (x) { if (x.fits && x.p.ok && x.p.ratio >= 2 && !x.p.low && (!best || x.p.ratio > best.x.p.ratio || (x.p.ratio === best.x.p.ratio && x.total < best.x.total))) best = { s: s, x: x }; });
+    });
+    return best;
+  }
+  function barsThatFit(cap) { return withState(Object.assign(snapshot(), { kind: "bar" }), function () { return BARS.filter(function (s) { return systemTotal(s) <= cap; }).length; }); }
+  function renderIdeas(cap, none) {
+    const el = $("fitIdeas"); el.hidden = !(none && cap && !isBar()); if (el.hidden) { el.innerHTML = ""; return; }
+    const ideas = fitIdeas(cap), bars = barsThatFit(cap), cv = caveatIdea(cap);
+    el.innerHTML = "<p><b>Nothing at " + esc(configString()) + " fits " + money(cap) + (cv ? " with a receiver Auto will vouch for" : "") + ".</b>" + (cv ? "</p><p class='small'>Keep the size: <b>" + esc(cv.s.brand + " " + cv.s.series) + " with the " + esc(cv.x.c.a.brand + " " + (cv.x.c.a.short || cv.x.c.a.m)) + ", " + money(cv.x.total) + "</b>. Caveat: " + esc(cv.x.v.notes.join("; ")) + ". It gives " + Math.round(cv.x.p.cap) + " W and the speakers need " + Math.round(cv.x.p.need) + " W.</p><div class='chips'><button type='button' data-cv-s='" + esc(cv.s.id) + "' data-cv-a='" + esc(cv.x.c.a.brand + " " + cv.x.c.a.m) + "'>Use this build</button></div><p>" : " ") + (ideas.length || bars ? (cv ? "Or change the build:" : "These do:") : "Raise the ceiling to build it.") + "</p><div class='chips'>" +
+      ideas.map(function (x) { return "<button type='button' data-size='" + esc(JSON.stringify([x.l.around, x.l.subs, x.l.heights, x.l.fronts])) + "'>" + esc(sizeText(x.l)) + " (" + x.n + ")</button>"; }).join("") +
+      (bars ? "<button type='button' data-tobar='1'>Soundbar systems (" + bars + ")</button>" : "") + "</div>";
+  }
+  $("fitIdeas").addEventListener("click", function (e) {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cvS) { state.series = b.dataset.cvS; state.avr = "auto"; state.avrPick = b.dataset.cvA; }
+    else if (b.dataset.tobar) { state.kind = "bar"; state.brand = "all"; state.tier = "all"; state.bar = ""; }
+    else { const v = JSON.parse(b.dataset.size); state.around = v[0]; state.subs = v[1]; state.heights = v[2]; state.fronts = v[3]; reseatFamily(); }
+    persist(); render();
+  });
+  $("seriesAll").addEventListener("click", function () { ui.allSeries = !ui.allSeries; render(); if (!ui.allSeries) $("seriesLabel").scrollIntoView({ block: "center" }); });
 
   function renderSeries() {
     const list = $("seriesList");
@@ -928,27 +1005,35 @@
     const what = isBar() ? "soundbar systems" : "families";
     $("seriesLabel").textContent = isBar() ? (cap ? "Bars that fit, closest to the budget first" : "Soundbar systems") : (cap ? "Series that fit, closest to the budget first" : "Series");
     $("budgetNote").textContent = cap
-      ? fits.length + " of " + pool.length + " " + what + " come in at " + money(cap) + " or less" + (fits.length ? "." : (isBar() ? ". Try the bar without rears, or a higher ceiling." : ". Try bookshelf fronts, fewer speakers, one sub, or a higher ceiling."))
+      ? fits.length + " of " + pool.length + " " + what + " come in at " + money(cap) + " or less" + (fits.length ? "." : (isBar() ? ". Try the bar without rears, or a higher ceiling." : ". See what does below."))
       : (isBar() ? "Bar, sub, rears and the cables below, as you set them next." : "Speakers, the matched receiver and the cables below, for the build size you pick next.");
     $("overNote").hidden = !(cap && over.length);
     $("overNote").innerHTML = cap && over.length ? "Just over: " + over.map(function (s) { return "<button type='button' class='btn link' data-pick='" + s.id + "'>" + esc(s.brand + " " + s.series) + " " + money(s.sys) + "</button>"; }).join(" · ") : "";
     $("unofferedNote").hidden = !unpowered.length;
     $("unofferedNote").innerHTML = unpowered.length ? "Not offered at this size, because no amp in the line can power them to spec: " + unpowered.map(function (s) { return esc(s.brand + " " + s.series) + " (" + esc(offerReason(s)) + ")"; }).join("; ") + "." : "";
+    const now = []; if (state.brand !== "all") now.push(state.brand); if (state.tier !== "all") now.push(state.tier); $("filterNow").textContent = now.length ? "· " + now.join(", ") : "";
+    renderIdeas(cap, !fits.length);
+    $("seriesAll").hidden = true;
     if (!shown.length) {
       // Nothing builds at this size and ceiling. A selection this size's list does not hold (a passive front three left over from a 3.0 build, say) moves to the cheapest family it does hold; that one is flagged over.
       if (!isBar() && !pool.some(function (s) { return s.id === state.series; })) { const next = over[0] || pool[0] || SERIES.find(function (s) { return !s.lcr && (state.form === "arch") === !!s.arch; }); if (next) state.series = next.id; }
-      list.innerHTML = "<p class='muted small'>" + (cap ? "Nothing builds this size for " + money(cap) + ". Change the size above or raise the ceiling." : "No families match both filters.") + "</p>";
+      list.innerHTML = "<p class='muted small'>" + (cap && !isBar() ? "" : cap ? "Nothing builds this size for " + money(cap) + ". Change the size above or raise the ceiling." : "No families match both filters.") + "</p>";
       return;
     }
     if (isBar()) { if (!shown.some(function (s) { return s.id === state.bar; })) state.bar = shown[0].id; }
     // A family the customer tapped from "Just over" stays on screen, marked over, while the ceiling is on.
     else if (!shown.some(function (s) { return s.id === state.series; }) && !(cap && pool.some(function (s) { return s.id === state.series; }))) state.series = shown[0].id;
-    list.innerHTML = shown.map(function (s) {
+    const short = shortSeries(shown, cap);
+    const why = function (s) { const x = short && !ui.allSeries && short.find(function (y) { return y.s === s; }); return x ? "<span class='why'>" + esc(x.why.join(" · ")) + "</span>" : ""; };
+    $("seriesAll").hidden = !short;
+    $("seriesAll").textContent = ui.allSeries ? "Back to the short list" : "See all " + shown.length + " " + what;
+    if (short && !ui.allSeries) $("seriesLabel").textContent = isBar() ? "Short list: soundbar systems" : "Short list: speaker families";
+    list.innerHTML = (short && !ui.allSeries ? short.map(function (x) { return x.s; }) : shown).map(function (s) {
       if (s.bar) {
         const room = cap ? cap - s.sys : 0;
         const inBox = [s.subIn ? "sub" : null, s.rearsIn ? "rears" : null].filter(Boolean);
         return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.bar) + "'>" +
-          (IMG ? IMG.thumb(s.brand + " " + s.m, "bar") : "") + "<span class='txt'>" +
+          (IMG ? IMG.thumb(s.brand + " " + s.m, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · " + esc(s.cfg) + (s.atmos ? " · Atmos" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.m) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (room >= 300 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
           "<span>Bar " + money(s.price) + (inBox.length ? " with " + inBox.join(" and ") + " in the box" : "") + (!s.subIn && s.sub ? " · sub +" + money(s.sub.price) : "") + (!s.rearsIn && s.rears ? " · rears +" + money(s.rears.price) : "") + "</span>" +
@@ -958,7 +1043,7 @@
       if (s.lcr) {
         const roomL = cap ? cap - s.sys : 0;
         return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.series) + "'>" +
-          (IMG ? IMG.thumb(s.brand + " " + s.lcrModel, "bar") : "") + "<span class='txt'>" +
+          (IMG ? IMG.thumb(s.brand + " " + s.lcrModel, "bar") : "") + "<span class='txt'>" + why(s) +
           "<span class='tier'>" + esc(s.tier) + " · 3.0 LCR passive</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
           "<span class='sys'>System " + money(s.sys) + (cap ? (roomL >= 500 ? " · " + money(roomL) + " under" : " · fits") : "") + "</span>" +
           "<span>Speakers " + money(s.price) + " · amp " + money(passiveOptions(s)[0].price) + " and up</span></span></button>";
@@ -968,7 +1053,7 @@
       const mini = q ? "<span class='mini'><span>Detail</span>" + dots(q.detail) + "<span>Bass</span>" + dots(q.bass) + "<span>Dynamics</span>" + dots(q.dyn) + "</span>" : "";
       const room = cap ? cap - s.sys : 0;
       return "<button type='button' class='ser' data-id='" + s.id + "' aria-pressed='" + (s.id === state.series) + "'>" +
-        (IMG ? IMG.lead(s.id) : "") + "<span class='txt'>" +
+        (IMG ? IMG.lead(s.id) : "") + "<span class='txt'>" + why(s) +
         "<span class='tier'>" + esc(s.tier) + (s.arch ? " · in-wall / in-ceiling" : "") + "</span><b>" + esc(s.brand) + " " + esc(s.series) + "</b>" +
         "<span class='sys'>System " + money(s.sys) + " · " + configString() + (cap ? (room >= 500 ? " · " + money(room) + " under" : " · fits") : "") + "</span>" +
         "<span>" + (s.frontLabels ? s.frontLabels[0] : s.arch ? "In-wall" : "Towers") + " " + money(s.tower.pair) + " pair · " + (s.frontLabels ? s.frontLabels[1] : s.arch ? "In-ceiling" : "Bookshelf") + " " + money(s.bookshelf.pair) + " pair</span>" + mini + "</span></button>";
@@ -1332,7 +1417,7 @@
   }
   // One pick row: the unit, its verdict for these speakers, its power figures, the channels it leaves spare for more speakers, its whole-system
   // total with a budget on, and the pick button.
-  function pickRowHtml(x, rc, cap) {
+  function pickRowHtml(x, rc, cap, why) {
     const a = x.c.a; const key = a.brand + " " + a.m; const short = a.short || a.m.replace(/ \d+\.\d-ch.*$/, "");
     const on = !!rc && rc.brand + " " + rc.model === key; const picked = on && !!rc.picked;
     const p = x.p; const f1 = function (v) { return String(Math.round(v * 10) / 10); };
@@ -1341,12 +1426,33 @@
     const spare = x.spare ? "room for " + x.spare + " more speaker" + (x.spare > 1 ? "s" : "") : "";
     const meta = [verdict, esc(power), esc(spare), cap > 0 ? "system " + money(x.total) + (x.fits ? "" : ", over by " + money(x.over)) : "", picked ? "your pick" : on ? "in use" : ""].filter(Boolean).join(" · ");
     const act = "<button type='button' class='btn' data-pick='" + esc(key) + "'>" + (picked ? "Unpick" : x.fits ? "Pick" : "Pick over budget") + "</button>";
-    return "<div class='pickrow" + (on ? " on" : "") + "'><div><div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small'>" + meta + "</div></div>" +
+    return "<div class='pickrow" + (on ? " on" : "") + "'><div>" + (why ? "<div class='why'>" + esc(why) + "</div>" : "") + "<div class='model'>" + esc(a.brand + " " + short) + "</div><div class='muted small'>" + meta + "</div></div>" +
       "<div class='price'>" + money(a.price) + "</div>" + act + "</div>";
   }
   // The picker: a brand filter, then one group per tier rating, cheapest first. With a budget on, the units that fit come first; the rest of the tier
   // follows, flagged with the amount over. Those can be picked too: the build then shows the whole-system amount over the budget.
+  // The receiver short list: the one in use, the cheapest clean match, the cheapest clean match with channels to spare, and the cheapest clean match a level up.
+  // Clean = "Good match". Over-budget units are left to the full list, unless nothing fits.
+  function shortAvr(choices, rc) {
+    if (choices.length <= 4) return null;
+    const out = []; const add = function (x, why) { if (!x) return; const hit = out.find(function (y) { return y.x === x; }); if (hit) hit.why.push(why); else out.push({ x: x, why: [why] }); };
+    const inUse = rc && choices.find(function (x) { return x.c.a.brand + " " + x.c.a.m === rc.brand + " " + rc.model; });
+    add(inUse, rc && rc.picked ? "Your pick" : "Auto pick");
+    const price = function (a, b) { return a.c.a.price - b.c.a.price; };
+    let pool = choices.filter(function (x) { return x.fits && x.v.kind === "good"; });
+    if (!pool.length) pool = choices.filter(function (x) { return x.v.kind === "good"; });
+    pool.sort(price);
+    add(pool[0], "Lowest price, clean match");
+    add(choices.filter(function (x) { return x.v.kind === "soft" && x.p.ratio >= 2 && !x.p.low && x.fits && (!pool[0] || x.c.a.price < pool[0].c.a.price); }).sort(price)[0], "Lowest price, with a caveat");
+    add(pool.find(function (x) { return x.spare >= 2; }), "Room to add speakers");
+    const lvl = inUse ? TIER_ORDER.indexOf(inUse.c.lvl) : -1;
+    add(pool.find(function (x) { return TIER_ORDER.indexOf(x.c.lvl) > lvl; }), "Step up");
+    return out;
+  }
   function tierListHtml(choices, rc, cap) {
+    const short = shortAvr(choices, rc);
+    const toggle = short ? "<button type='button' class='btn seeall' id='avrAll'>" + (ui.allAvr ? "Back to the short list" : "See all " + choices.length + " receivers and amps") + "</button>" : "";
+    if (short && !ui.allAvr) return "<p class='eyebrow'>Short list</p>" + short.map(function (y) { return pickRowHtml(y.x, rc, cap, y.why.join(" · ")); }).join("") + toggle;
     const brands = [];
     choices.forEach(function (x) { if (brands.indexOf(x.c.a.brand) < 0) brands.push(x.c.a.brand); });
     brands.sort();
@@ -1365,7 +1471,7 @@
       const overRows = over.length ? "<p class='muted small'>Over " + money(cap) + ": these still work with your speakers. Picking one takes the whole system over the budget by the amount shown.</p>" + over.map(function (x) { return pickRowHtml(x, rc, cap); }).join("") : "";
       return "<div class='tier'><div class='tier-h'><b>" + esc(label) + "</b><span class='muted small'>" + count + "</span></div>" + rows + overRows + "</div>";
     }).join("");
-    return "<p class='eyebrow'>Pick one" + (cap > 0 ? " · fits " + money(cap) : "") + "</p>" + brandChips + groups;
+    return "<p class='eyebrow'>Every receiver and amp</p>" + toggle + brandChips + groups;
   }
   // Budget on Auto: the strongest unit that still fits once the speakers and the cables that suit it are paid for.
   // If nothing fits, the least expensive floor unit, flagged over budget.
@@ -1714,6 +1820,7 @@
     if (state.max > 0 && String($("budgetMax").value) !== String(state.max)) $("budgetMax").value = state.max;
     $("kindChips").querySelector("[data-v='bar']").disabled = !BARS.length;
     const bar = isBar();
+    if (ui.arrived) { ui.arrived = false; reseatFamily(); } // from the Finder: a family left over from the last customer moves when it is over this budget
     $("sizeSec").hidden = bar; $("barSec").hidden = !bar; $("formCtl").hidden = bar; $("avrCard").hidden = bar;
     renderSeries();
     if (bar) { renderBar(); persist(); return; }
@@ -1743,6 +1850,8 @@
     if (archMode) state.heightType = "inceiling";
     else if (icChip.hidden && state.heightType === "inceiling" && s.height) state.heightType = "series";
     syncHeightType();
+    $("sizeMore").hidden = $("heightTypeCtl").hidden && $("subBrandCtl").hidden;
+    $("sizeMoreNow").textContent = "· " + [$("heightTypeCtl").hidden ? "" : $("heightTypeChips").querySelector("[aria-pressed='true']"), $("subBrandCtl").hidden ? "" : $("subBrandChips").querySelector("[aria-pressed='true']")].filter(Boolean).map(function (b) { return b.textContent; }).join(", ");
     if (state.bundle && !bundlesFor(s).some(function (b) { return b.id === state.bundle; })) state.bundle = "";
     const base = build(); const r = asShown(base);
     if (lcr) $("bundleCard").hidden = true; else renderBundles(s, base);
@@ -1804,7 +1913,7 @@
     $("sumAvrLabel").textContent = rc ? (rc.sonos ? "Sonos Amp" + (rc.qty > 1 ? "s (" + rc.qty + ")" : "") : rc.brand + " " + rc.short) : ampIn ? ampIn.brand + " " + ampIn.m : "Receiver";
     $("sumAvr").textContent = rc ? money(rc.total) : ampIn ? "In the package" : "Customer's own";
     $("sumAcc").textContent = money(accSum);
-    $("sumTotal").textContent = money(grand);
+    $("sumTotal").textContent = money(grand); $("barTotal").textContent = money(grand);
     $("sumFin").innerHTML = SALES.monthlyHtml(grand) || "<p class='muted small'>No financing promo covers " + money(grand) + ". Check the promo table in Settings.</p>";
     const ik = installKind();
     $("sumInst").textContent = SALES.installText(ik);
@@ -1851,7 +1960,7 @@
     $("sumAvrLabel").textContent = "Receiver";
     $("sumAvr").textContent = "Not needed";
     $("sumAcc").textContent = money(accSum);
-    $("sumTotal").textContent = money(grand);
+    $("sumTotal").textContent = money(grand); $("barTotal").textContent = money(grand);
     $("sumFin").innerHTML = SALES.monthlyHtml(grand) || "<p class='muted small'>No financing promo covers " + money(grand) + ". Check the promo table in Settings.</p>";
     $("sumInst").textContent = SALES.installText("bar");
     $("instKind").textContent = "· " + SALES.installBand("bar").label;
